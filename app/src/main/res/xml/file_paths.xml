@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <cache-path
-        name="backup"
-        path="backup-and-restore/"/>
+    <cache-path name="cache" path="/" />
+    <files-path name="files" path="/" />
+
+    <!-- Đây là thư mục Cache dùng để Share Sticker cho Zalo -->
+    <cache-path name="shared_stickers" path="shared_stickers/" />
 </paths>

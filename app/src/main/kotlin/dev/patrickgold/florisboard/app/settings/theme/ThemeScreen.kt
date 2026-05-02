@@ -120,7 +120,5 @@ fun ThemeScreen() = FlorisScreen {
                 }
             }
         )
-
-        AddonManagementReferenceBox(type = ExtensionListScreenType.EXT_THEME)
     }
 }

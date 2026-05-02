@@ -24,14 +24,19 @@ import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Backspace
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -41,6 +46,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -58,6 +64,11 @@ import org.florisboard.lib.snygg.ui.SnyggBox
 import org.florisboard.lib.snygg.ui.SnyggColumn
 import org.florisboard.lib.snygg.ui.SnyggRow
 
+// Tạo danh sách các Tab
+enum class MediaTab {
+    EMOJI, STICKERS
+}
+
 @SuppressLint("MutableCollectionMutableState")
 @Composable
 fun MediaInputLayout(
@@ -71,22 +82,35 @@ fun MediaInputLayout(
         emojiLayoutDataMap = EmojiData.get(context, "ime/media/emoji/root.txt")
     }
 
+    // Biến lưu trạng thái Tab hiện tại (Mặc định là EMOJI)
+    var currentTab by remember { mutableStateOf(MediaTab.EMOJI) }
+
     SnyggColumn(
         elementName = FlorisImeUi.Media.elementName,
         modifier = modifier
             .fillMaxWidth()
             .height(FlorisImeSizing.imeUiHeight()),
     ) {
-        EmojiPaletteView(
-            modifier = Modifier.weight(1f),
-            fullEmojiMappings = emojiLayoutDataMap,
-        )
+        // KHU VỰC HIỂN THỊ NỘI DUNG CHÍNH (Đã được bọc lại để đổi Tab)
+        Box(modifier = Modifier.weight(1f)) {
+            if (currentTab == MediaTab.EMOJI) {
+                EmojiPaletteView(
+                    modifier = Modifier.fillMaxSize(),
+                    fullEmojiMappings = emojiLayoutDataMap,
+                )
+            } else {
+                StickerPaletteView() // GỌI GIAO DIỆN STICKER Ở ĐÂY
+            }
+        }
+
+        // KHU VỰC THANH CÔNG CỤ BÊN DƯỚI
         SnyggRow(
             elementName = FlorisImeUi.MediaBottomRow.elementName,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(FlorisImeSizing.keyboardRowBaseHeight * 0.8f),
         ) {
+            // Nút quay lại gõ chữ (ABC)
             KeyboardLikeButton(
                 elementName = FlorisImeUi.MediaBottomRowButton.elementName,
                 inputEventDispatcher = keyboardManager.inputEventDispatcher,
@@ -98,7 +122,32 @@ fun MediaInputLayout(
                     fontWeight = FontWeight.Bold,
                 )
             }
-            Spacer(modifier = Modifier.weight(1f))
+
+            // === HỆ THỐNG NÚT CHUYỂN TAB (THAY THẾ CHO SPACER CŨ) ===
+            Row(
+                modifier = Modifier.weight(1f),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                TextButton(onClick = { currentTab = MediaTab.EMOJI }) {
+                    Text(
+                        text = "😀 Emoji",
+                        fontWeight = if (currentTab == MediaTab.EMOJI) FontWeight.Bold else FontWeight.Normal,
+                        // Làm mờ tab không được chọn để tạo hiệu ứng Focus
+                        modifier = Modifier.alpha(if (currentTab == MediaTab.EMOJI) 1f else 0.4f)
+                    )
+                }
+                TextButton(onClick = { currentTab = MediaTab.STICKERS }) {
+                    Text(
+                        text = "⭐ Sticker",
+                        fontWeight = if (currentTab == MediaTab.STICKERS) FontWeight.Bold else FontWeight.Normal,
+                        modifier = Modifier.alpha(if (currentTab == MediaTab.STICKERS) 1f else 0.4f)
+                    )
+                }
+            }
+            // ========================================================
+
+            // Nút Xóa (Backspace)
             KeyboardLikeButton(
                 elementName = FlorisImeUi.MediaBottomRowButton.elementName,
                 inputEventDispatcher = keyboardManager.inputEventDispatcher,

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/ic_app_icon_background"/>
-    <foreground android:drawable="@drawable/ic_app_icon_foreground"/>
-    <monochrome android:drawable="@drawable/ic_app_icon_monochrome"/>
+    <!-- Lớp nền: Trỏ về file nền bạn đã tạo -->
+    <background android:drawable="@mipmap/ic_launcher_background" />
+
+    <!-- Lớp logo: Trỏ về file ảnh VStuKeyboard của bạn -->
+    <foreground android:drawable="@drawable/vs_keyboard_icon" />
 </adaptive-icon>
