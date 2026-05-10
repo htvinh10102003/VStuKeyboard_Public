@@ -27,3 +27,8 @@
 
 # @Serializable and @Polymorphic are used at runtime for polymorphic serialization.
 -keepattributes RuntimeVisibleAnnotations,AnnotationDefault
+
+# --- BẢO VỆ GOOGLE PLAY BILLING VÀ BỎ QUA CẢNH BÁO ---
+-keep class com.android.billingclient.** { *; }
+-dontwarn com.android.billingclient.**
+-ignorewarnings

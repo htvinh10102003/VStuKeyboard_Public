@@ -62,9 +62,18 @@ import dev.patrickgold.florisboard.lib.devtools.flogWarning
 import dev.patrickgold.florisboard.lib.util.InputMethodUtils
 import dev.patrickgold.florisboard.lib.util.debugSummarize
 import dev.patrickgold.florisboard.lib.util.launchActivity
+
+// --- IMPORT TRẠM PHÂN LUỒNG TỪ ĐIỂN VSTU ---
+import dev.patrickgold.florisboard.ime.dictionary.VStuDatabase
+import dev.patrickgold.florisboard.ime.dictionary.VStuDictionaryLoader
+import dev.patrickgold.florisboard.ime.dictionary.SmartSuggestionManager
+import kotlinx.coroutines.Dispatchers
+// ------------------------------------------
+
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import org.florisboard.lib.android.AndroidInternalR
 import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.android.showShortToastSync
@@ -278,8 +287,10 @@ class FlorisImeService : LifecycleInputMethodService() {
 
     override fun onCreate() {
         super.onCreate()
+        android.util.Log.e("VSTU_DICT", "🚀 BẮT ĐẦU CHẠY ONCREATE CỦA BÀN PHÍM!")
         FlorisImeServiceReference = WeakReference(this)
         systemLocalesFlow.value = resources.configuration.locales
+
 
         WindowCompat.setDecorFitsSystemWindows(window.window!!, false)
         windowController.onConfigurationChanged(resources.configuration)
@@ -311,6 +322,29 @@ class FlorisImeService : LifecycleInputMethodService() {
 
         @Suppress("DEPRECATION") // We do not retrieve the wallpaper but only listen to changes
         registerReceiver(wallpaperChangeReceiver, IntentFilter(Intent.ACTION_WALLPAPER_CHANGED))
+
+        lifecycleScope.launch(Dispatchers.IO) {
+            try {
+                android.util.Log.e("VSTU_DICT", "⏳ Bắt đầu kết nối Database...")
+                val db = VStuDatabase.getDatabase(this@FlorisImeService)
+
+                android.util.Log.e("VSTU_DICT", "⏳ Đang kiểm tra và nạp JSON...")
+                // Múc 74k từ từ JSON vào SQLite (chỉ chạy 1 lần duy nhất lúc mới cài app)
+                VStuDictionaryLoader.initializeIfNeeded(this@FlorisImeService, db)
+
+                android.util.Log.e("VSTU_DICT", "⏳ Đang kéo từ vựng lên RAM...")
+                // Kéo toàn bộ từ vựng từ SQLite nạp lên RAM (Cây Tiền Tố Trie)
+                val allWords = db.wordDao().getAllWords()
+                SmartSuggestionManager.buildDictionary(allWords)
+
+                android.util.Log.e("VSTU_DICT", "🔥 ĐÃ NẠP THÀNH CÔNG ${allWords.size} TỪ VÀO CỖ MÁY!")
+
+            } catch (e: Exception) {
+                android.util.Log.e("VSTU_DICT", "❌ LỖI RỒI ĐẠI VƯƠNG ƠI: ${e.message}")
+                e.printStackTrace()
+            }
+        }
+        // --- KẾT THÚC CẮM ĐIỆN ---
     }
 
     override fun onCreateInputView(): View? {
@@ -386,6 +420,7 @@ class FlorisImeService : LifecycleInputMethodService() {
             || prefs.physicalKeyboard.showOnScreenKeyboard.get()
     }
 
+
     override fun onUpdateSelection(
         oldSelStart: Int,
         oldSelEnd: Int,
@@ -395,6 +430,9 @@ class FlorisImeService : LifecycleInputMethodService() {
         candidatesEnd: Int,
     ) {
         flogInfo { "old={start=$oldSelStart,end=$oldSelEnd} new={start=$newSelStart,end=$newSelEnd} composing={start=$candidatesStart,end=$candidatesEnd}" }
+        if (!prefs.suggestion.enabled.get()) {
+            return
+        }
         super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
         activeState.batchEdit {
             activeState.isSelectionMode = (newSelEnd - newSelStart) != 0
@@ -441,6 +479,17 @@ class FlorisImeService : LifecycleInputMethodService() {
         } else {
             flogWarning(LogTopic.IMS_EVENTS) { "Ignoring (is already hidden)" }
         }
+
+        // --- ĐỒNG BỘ ĐIỂM USER XUỐNG DATABASE KHI ẨN BÀN PHÍM ---
+        lifecycleScope.launch(Dispatchers.IO) {
+            try {
+                val db = VStuDatabase.getDatabase(this@FlorisImeService)
+                SmartSuggestionManager.flushScoresToDatabase(db.wordDao())
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+        // --------------------------------------------------------
     }
 
     override fun onEvaluateFullscreenMode(): Boolean {

@@ -12,7 +12,20 @@
           "package_name": "com.hotavinh.vnkeyboard"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "734407017896-obs4e26glojt4gilki0u1pg1r9isgis5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hotavinh.vnkeyboard",
+            "certificate_hash": "01abb0e20ea3ce667c1f96aa35bc8350b951fcd4"
+          }
+        },
+        {
+          "client_id": "734407017896-5k88ev7u6clv77j1tn3qktufgj91eidm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBKrF1Jp83GsdgDQsKFjD5JHEsOjOPUyPY"
@@ -20,7 +33,49 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "734407017896-5k88ev7u6clv77j1tn3qktufgj91eidm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:734407017896:android:5d4fe0bd5a7297d4d3c99d",
+        "android_client_info": {
+          "package_name": "com.hotavinh.vnkeyboard.debug"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "734407017896-2bi970gl180oig2sq2hn95umfolr4ukl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hotavinh.vnkeyboard.debug",
+            "certificate_hash": "01abb0e20ea3ce667c1f96aa35bc8350b951fcd4"
+          }
+        },
+        {
+          "client_id": "734407017896-5k88ev7u6clv77j1tn3qktufgj91eidm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBKrF1Jp83GsdgDQsKFjD5JHEsOjOPUyPY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "734407017896-5k88ev7u6clv77j1tn3qktufgj91eidm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

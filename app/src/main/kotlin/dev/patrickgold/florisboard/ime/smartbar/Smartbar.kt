@@ -1,19 +1,3 @@
-/*
- * Copyright (C) 2021-2025 The FlorisBoard Contributors
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- * http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package dev.patrickgold.florisboard.ime.smartbar
 
 import androidx.compose.animation.AnimatedVisibility
@@ -37,6 +21,7 @@ import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Translate // 🔥 Import Icon Dịch thuật
 import androidx.compose.material.icons.filled.UnfoldLess
 import androidx.compose.material.icons.filled.UnfoldMore
 import androidx.compose.runtime.Composable
@@ -44,6 +29,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf // 🔥 Import State
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue // 🔥 Import State
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,6 +51,7 @@ import dev.patrickgold.florisboard.ime.smartbar.quickaction.QuickActionButton
 import dev.patrickgold.florisboard.ime.smartbar.quickaction.QuickActionsRow
 import dev.patrickgold.florisboard.ime.smartbar.quickaction.ToggleOverflowPanelAction
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
+import dev.patrickgold.florisboard.ime.translation.TranslationInputView // 🔥 Import Lõi Dịch UI
 import dev.patrickgold.florisboard.keyboardManager
 import dev.patrickgold.florisboard.nlpManager
 import dev.patrickgold.jetpref.datastore.model.collectAsState
@@ -161,6 +150,9 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
 
     val shouldAnimate by prefs.smartbar.sharedActionsExpandWithAnimation.collectAsState()
 
+    // 🔥 Biến trạng thái để Bật/Tắt màn hình Dịch
+    var showTranslation by remember { mutableStateOf(false) }
+
     @Composable
     fun SharedActionsToggle() {
         SnyggIconButton(
@@ -203,6 +195,20 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
             SnyggIcon(
                 modifier = Modifier.rotate(if (incognitoDisplayMode.value == IncognitoDisplayMode.DISPLAY_BEHIND_KEYBOARD) rotation else 0f),
                 imageVector = icon,
+            )
+        }
+    }
+
+    // 🔥 TẠO NÚT BẤM DỊCH THUẬT ĐỂ GỌI MÀN HÌNH DỊCH
+    @Composable
+    fun TranslateButton() {
+        SnyggIconButton(
+            elementName = FlorisImeUi.SmartbarSharedActionsToggle.elementName,
+            onClick = { showTranslation = true }, // Bấm vào là bật Dịch
+            modifier = Modifier.sizeIn(maxHeight = FlorisImeSizing.smartbarHeight).aspectRatio(1f)
+        ) {
+            SnyggIcon(
+                imageVector = Icons.Default.Translate,
             )
         }
     }
@@ -322,44 +328,58 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
             .fillMaxWidth()
             .height(FlorisImeSizing.smartbarHeight),
     ) {
-        when (smartbarLayout) {
-            SmartbarLayout.SUGGESTIONS_ONLY -> {
-                if (shouldShowInlineSuggestionsUi) {
-                    InlineSuggestionsUi(inlineSuggestions)
-                } else {
-                    CandidatesRow()
+        // 🔥 NẾU ĐANG BẬT DỊCH THÌ HIỂN THỊ Ô GÕ DỊCH, CHE ĐI CÁC THỨ KHÁC
+        if (showTranslation) {
+            TranslationInputView(
+                modifier = Modifier.fillMaxSize(),
+                onClose = { showTranslation = false } // Tắt dịch thuật
+            )
+        } else {
+            when (smartbarLayout) {
+                SmartbarLayout.SUGGESTIONS_ONLY -> {
+                    if (shouldShowInlineSuggestionsUi) {
+                        InlineSuggestionsUi(inlineSuggestions)
+                    } else {
+                        CandidatesRow()
+                    }
+                    TranslateButton() // 🔥 Chèn nút Dịch vào góc phải
                 }
-            }
 
-            SmartbarLayout.ACTIONS_ONLY -> {
-                if (shouldShowInlineSuggestionsUi) {
-                    InlineSuggestionsUi(inlineSuggestions)
-                } else {
-                    QuickActionsRow(FlorisImeUi.SmartbarSharedActionsRow.elementName)
+                SmartbarLayout.ACTIONS_ONLY -> {
+                    if (shouldShowInlineSuggestionsUi) {
+                        InlineSuggestionsUi(inlineSuggestions)
+                    } else {
+                        QuickActionsRow(FlorisImeUi.SmartbarSharedActionsRow.elementName)
+                    }
+                    TranslateButton() // 🔥 Chèn nút Dịch vào góc phải
                 }
-            }
 
-            SmartbarLayout.SUGGESTIONS_ACTIONS_SHARED -> {
-                if (!flipToggles) {
-                    SharedActionsToggle()
-                    CenterContent()
-                    StickyAction()
-                } else {
-                    StickyAction()
-                    CenterContent()
-                    SharedActionsToggle()
+                SmartbarLayout.SUGGESTIONS_ACTIONS_SHARED -> {
+                    if (!flipToggles) {
+                        SharedActionsToggle()
+                        CenterContent()
+                        TranslateButton() // 🔥 Chèn nút Dịch
+                        StickyAction()
+                    } else {
+                        StickyAction()
+                        TranslateButton() // 🔥 Chèn nút Dịch
+                        CenterContent()
+                        SharedActionsToggle()
+                    }
                 }
-            }
 
-            SmartbarLayout.SUGGESTIONS_ACTIONS_EXTENDED -> {
-                if (!flipToggles) {
-                    ExtendedActionsToggle()
-                    CenterContent()
-                    StickyAction()
-                } else {
-                    StickyAction()
-                    CenterContent()
-                    ExtendedActionsToggle()
+                SmartbarLayout.SUGGESTIONS_ACTIONS_EXTENDED -> {
+                    if (!flipToggles) {
+                        ExtendedActionsToggle()
+                        CenterContent()
+                        TranslateButton() // 🔥 Chèn nút Dịch
+                        StickyAction()
+                    } else {
+                        StickyAction()
+                        TranslateButton() // 🔥 Chèn nút Dịch
+                        CenterContent()
+                        ExtendedActionsToggle()
+                    }
                 }
             }
         }

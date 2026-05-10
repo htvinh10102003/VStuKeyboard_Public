@@ -1,32 +1,1192 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="floris_app_name">VStuKeyboard</string>
-    <string name="app_name">VStuKeyboard</string>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation"> <string name="floris_app_name">VStuKeyboard</string> <string name="app_name">VStuKeyboard</string>
+    <string name="key__phone_pause" comment="Label for the Pause key in the telephone keyboard layout">Tạm dừng</string>
+    <string name="key__phone_wait" comment="Label for the Wait key in the telephone keyboard layout">Chờ</string>
+    <string name="key_popup__threedots_alt" comment="Content description for the three-dots icon in a key popup">Biểu tượng ba chấm. Nếu hiển thị, có nghĩa là có thể nhấn giữ để dùng thêm chữ cái.</string>
 
-    <string name="settings__title">Cài đặt</string>
-    <string name="settings__preview_keyboard">Gõ thử bàn phím</string>
-    <string name="settings__help">Trợ giúp</string>
-    <string name="settings__default">Mặc định</string>
-    <string name="settings__system_default">Mặc định hệ thống</string>
+    <!-- One-handed strings -->
+    <string name="one_handed__close_btn_content_description" comment="Content description for the one-handed close button">Đóng chế độ một tay.</string>
+    <string name="one_handed__move_start_btn_content_description" comment="Content description for the one-handed move to left button">Di chuyển bàn phím sang trái.</string>
+    <string name="one_handed__move_end_btn_content_description" comment="Content description for the one-handed move to right button">Di chuyển bàn phím sang phải.</string>
+    <string name="tier_guest">Khách</string>
+    <string name="tier_standard">Tiêu chuẩn</string>
+    <string name="tier_plus">Cấp cao</string>
+    <string name="tier_pro">Chuyên nghiệp</string>
 
-    <string name="settings__home__title">Chào mừng đến với {app_name}</string>
-    <string name="settings__home__ime_not_enabled">VStuKeyboard chưa được kích hoạt trên hệ thống. Bấm vào đây để khắc phục.</string>
-    <string name="settings__home__ime_not_selected">VStuKeyboard chưa được chọn làm bàn phím mặc định. Bấm vào đây để chọn.</string>
+    <string name="sub_title">Nâng cấp tài khoản VStu</string>
+    <string name="sub_current_plan">Gói hiện tại của bạn:</string>
+    <string name="sub_limit_label">Đã dùng: %1$d / %2$s sticker</string>
+    <string name="sub_unlimited">Vô hạn</string>
+    <string name="sub_choose_plan">Chọn gói phù hợp với nhu cầu của bạn</string>
+    <string name="sub_price_free">Miễn phí</string>
+    <string name="sub_action_current">Đang sử dụng</string>
+    <string name="sub_action_upgrade">Nâng cấp ngay</string>
+    <string name="user_profile__tier_label">Gói cước</string>
+    <string name="sub_price_standard">Miễn phí</string>
+    <string name="sub_price_plus">99.000đ</string>
+    <string name="sub_price_pro">199.000đ</string>
+    <string name="sub_action_downgrade">Gói thấp hơn</string>
+    <string name="sticker_limit__dialog_title">Kho Sticker Đã Đầy!</string>
+    <string name="sticker_limit__dialog_desc">Bạn đã dùng hết lượt lưu trữ. Xem 1 quảng cáo để nhận thêm 1 slot, hoặc nâng cấp Pro để lưu trữ không giới hạn!</string>    <string name="sticker_limit__action_upgrade">Nâng cấp ngay</string>
+    <string name="sticker_limit__action_watch_ad">Xem Quảng Cáo (+1)</string>    <string name="sticker_limit__toast_loading_ad">Đang tải quảng cáo...</string>
+    <string name="sticker_limit__toast_reward_earned">Tuyệt! Bạn đã nhận thêm 1 slot.</string>
+    <string name="sticker_sync__title">Đang đồng bộ sticker…</string>
+    <string name="sticker_sync__desc">Vui lòng đợi trong giây lát để chúng tôi tải sticker của bạn từ đám mây về máy…</string>
 
-    <string name="settings__localization__title">Ngôn ngữ &amp; Bố cục (Layouts)</string>
-    <string name="settings__theme__title">Giao diện (Theme)</string>
-    <string name="settings__keyboard__title">Bàn phím</string>
-    <string name="settings__smartbar__title">Thanh công cụ (Smartbar)</string>
-    <string name="settings__typing__title">Gõ phím &amp; Chính tả</string>
-    <string name="settings__gestures__title">Cử chỉ &amp; Vuốt (Gliding)</string>
-    <string name="settings__clipboard__title">Bảng nhớ tạm (Clipboard)</string>
-    <string name="settings__media__title">Emoji &amp; Nhãn dán</string>
-    <string name="settings__other__title">Khác</string>
-    <string name="about__title">Giới thiệu</string>
+    <string name="feature_limit">Lưu tối đa %1$s Sticker</string>
+    <string name="feature_cloud_no">Không đồng bộ Cloud</string>
+    <string name="feature_cloud_yes">Đồng bộ Cloud vĩnh viễn</string>
+    <string name="feature_ads_no">Không quảng cáo</string>
+    <string name="feature_ads_yes">Có quảng cáo</string>
+    <string name="feature_support_std">Hỗ trợ tiêu chuẩn</string>
+    <string name="feature_support_pro">Hỗ trợ ưu tiên 24/7</string>
+    <!-- Media strings -->
+    <string name="settings__media__title">Biểu tượng cảm xúc</string>
+    <string name="media__tab__emojis" comment="Tab description for emojis in the media UI">Biểu tượng cảm xúc</string>
+    <string name="media__tab__stickers">Nhãn dán</string>
+    <string name="media__tab__emoticons" comment="Tab description for emoticons in the media UI">Biểu tượng mặt cười</string>
+    <string name="media__tab__kaomoji" comment="Tab description for kaomoji in the media UI">Kaomoji</string>
+    <string name="prefs__media__emoji_preferred_skin_tone">Tông màu da ưa thích cho biểu tượng cảm xúc</string>
+    <string name="prefs__media__emoji_preferred_hair_style">Kiểu tóc ưa thích cho biểu tượng cảm xúc</string>
+    <string name="prefs__media__emoji_history__title" comment="Preference group title">Lịch sử biểu tượng cảm xúc</string>
+    <string name="prefs__media__emoji_history_enabled" comment="Preference title">Bật lịch sử biểu tượng cảm xúc</string>
+    <string name="prefs__media__emoji_history_enabled__summary" comment="Preference summary">Lưu lại các biểu tượng đã dùng gần đây để truy cập nhanh</string>
+    <string name="prefs__media__emoji_history_pinned_update_strategy" comment="Preference title">Chiến lược cập nhật (Đã ghim)</string>
+    <string name="prefs__media__emoji_history_recent_update_strategy" comment="Preference title">Chiến lược cập nhật (Gần đây)</string>
+    <string name="prefs__media__emoji_history_max_size">Số lượng mục tối đa cần giữ</string>
+    <string name="prefs__media__emoji_history_pinned_reset">Đặt lại biểu tượng đã ghim</string>
+    <string name="prefs__media__emoji_history_reset">Đặt lại biểu tượng gần đây</string>
+    <string name="prefs__media__emoji_suggestion__title" comment="Preference group title">Gợi ý biểu tượng cảm xúc</string>
+    <string name="prefs__media__emoji_suggestion_enabled" comment="Preference title">Bật gợi ý biểu tượng cảm xúc</string>
+    <string name="prefs__media__emoji_suggestion_enabled__summary" comment="Preference summary">Cung cấp gợi ý biểu tượng khi bạn nhập</string>
+    <string name="prefs__media__emoji_suggestion_type" comment="Preference title">Loại kích hoạt</string>
+    <string name="prefs__media__emoji_suggestion_update_history" comment="Preference title">Cập nhật lịch sử biểu tượng</string>
+    <string name="prefs__media__emoji_suggestion_update_history__summary" comment="Preference summary">Chấp nhận biểu tượng được gợi ý sẽ thêm chúng vào lịch sử</string>
+    <string name="prefs__media__emoji_suggestion_candidate_show_name" comment="Preference title">Hiện tên biểu tượng</string>
+    <string name="prefs__media__emoji_suggestion_candidate_show_name__summary" comment="Preference summary">Gợi ý biểu tượng hiển thị kèm tên của biểu tượng</string>
+    <string name="prefs__media__emoji_suggestion_query_min_length" comment="Preference title">Độ dài truy vấn tối thiểu</string>
+    <string name="prefs__media__emoji_suggestion_candidate_max_count" comment="Preference title">Số lượng đề xuất tối đa</string>
 
-    <string name="crash_dialog__title">Báo cáo lỗi VStuKeyboard</string>
-    <string name="action__ok">Đồng ý</string>
+    <!-- Emoji strings -->
+    <string name="emoji__category__smileys_emotion" comment="Emoji category name">Mặt cười&amp;Cảm xúc</string>
+    <string name="emoji__category__people_body" comment="Emoji category name">Người&amp;Cơ thể</string>
+    <string name="emoji__category__animals_nature" comment="Emoji category name">Động vật&amp;Thiên nhiên</string>
+    <string name="emoji__category__food_drink" comment="Emoji category name">Đồ ăn&amp;Đồ uống</string>
+    <string name="emoji__category__travel_places" comment="Emoji category name">Du lịch&amp;Địa điểm</string>
+    <string name="emoji__category__activities" comment="Emoji category name">Hoạt động</string>
+    <string name="emoji__category__objects" comment="Emoji category name">Đồ vật</string>
+    <string name="emoji__category__symbols" comment="Emoji category name">Ký hiệu</string>
+    <string name="emoji__category__flags" comment="Emoji category name">Cờ</string>
+    <string name="emoji__history__empty_message" comment="Message if the emoji history is empty">Chưa có biểu tượng nào được dùng gần đây. Khi bạn bắt đầu gõ biểu tượng, chúng sẽ tự động xuất hiện ở đây.</string>
+    <string name="emoji__history__phone_locked_message" comment="Message to show if phone is locked">Để truy cập lịch sử biểu tượng, vui lòng mở khóa thiết bị trước.</string>
+    <string name="emoji__history__usage_tip" comment="Feature discoverability for actions of emoji history">Mẹo: Nhấn giữ biểu tượng trong lịch sử để ghim hoặc xóa!</string>
+    <string name="emoji__history__removal_success_message" comment="Toast message if user has used the delete action on an emoji in the emoji history">Đã xóa {emoji} khỏi lịch sử biểu tượng</string>
+    <string name="emoji__history__pinned">Đã ghim</string>
+    <string name="emoji__history__recent">Gần đây</string>
+
+    <!-- Quick action strings -->
+    <string name="quick_action__arrow_up" comment="Please mind the limited available space for the quick action strings">Mũi tên lên</string>
+    <string name="quick_action__arrow_up__tooltip">Thực hiện mũi tên lên</string>
+    <string name="quick_action__arrow_down" comment="Please mind the limited available space for the quick action strings">Mũi tên xuống</string>
+    <string name="quick_action__arrow_down__tooltip">Thực hiện mũi tên xuống</string>
+    <string name="quick_action__arrow_left" comment="Please mind the limited available space for the quick action strings">Mũi tên trái</string>
+    <string name="quick_action__arrow_left__tooltip">Thực hiện mũi tên trái</string>
+    <string name="quick_action__arrow_right" comment="Please mind the limited available space for the quick action strings">Mũi tên phải</string>
+    <string name="quick_action__arrow_right__tooltip">Thực hiện mũi tên phải</string>
+    <string name="quick_action__ime_hide_ui" comment="Please mind the limited available space for the quick action strings">Ẩn bàn phím</string>
+    <string name="quick_action__ime_hide_ui__tooltip">Thực hiện ẩn bàn phím</string>
+    <string name="quick_action__clipboard_clear_primary_clip" comment="Please mind the limited available space for the quick action strings">Xóa mục nháp chính</string>
+    <string name="quick_action__clipboard_clear_primary_clip__tooltip">Thực hiện xóa mục nháp chính</string>
+    <string name="quick_action__clipboard_copy" comment="Please mind the limited available space for the quick action strings">Sao chép</string>
+    <string name="quick_action__clipboard_copy__tooltip">Thực hiện sao chép vào bảng nháp</string>
+    <string name="quick_action__clipboard_cut" comment="Please mind the limited available space for the quick action strings">Cắt</string>
+    <string name="quick_action__clipboard_cut__tooltip">Thực hiện cắt vào bảng nháp</string>
+    <string name="quick_action__clipboard_paste" comment="Please mind the limited available space for the quick action strings">Dán</string>
+    <string name="quick_action__clipboard_paste__tooltip">Thực hiện dán từ bảng nháp</string>
+    <string name="quick_action__clipboard_select_all" comment="Please mind the limited available space for the quick action strings">Chọn tất cả</string>
+    <string name="quick_action__clipboard_select_all__tooltip">Thực hiện chọn tất cả</string>
+    <string name="quick_action__forward_delete" comment="Please mind the limited available space for the quick action strings">Xóa tiến</string>
+    <string name="quick_action__ime_ui_mode_clipboard" comment="Please mind the limited available space for the quick action strings">Bảng nháp</string>
+    <string name="quick_action__ime_ui_mode_clipboard__tooltip">Mở lịch sử bảng nháp</string>
+    <string name="quick_action__ime_ui_mode_media" comment="Please mind the limited available space for the quick action strings">Biểu tượng cảm xúc</string>
+    <string name="quick_action__ime_ui_mode_media__tooltip">Mở bảng biểu tượng cảm xúc</string>
+    <string name="quick_action__language_switch" comment="Please mind the limited available space for the quick action strings">Chuyển ngôn ngữ</string>
+    <string name="quick_action__language_switch__tooltip">Thực hiện chuyển ngôn ngữ</string>
+    <string name="quick_action__settings" comment="Please mind the limited available space for the quick action strings">Cài đặt</string>
+    <string name="quick_action__settings__tooltip">Mở cài đặt</string>
+    <string name="quick_action__undo" comment="Please mind the limited available space for the quick action strings">Hoàn tác</string>
+    <string name="quick_action__undo__tooltip">Hoàn tác thao tác vừa nhập</string>
+    <string name="quick_action__redo" comment="Please mind the limited available space for the quick action strings">Làm lại</string>
+    <string name="quick_action__redo__tooltip">Làm lại thao tác vừa nhập</string>
+    <string name="quick_action__toggle_actions_overflow" comment="Please mind the limited available space for the quick action strings">Thêm hành động</string>
+    <string name="quick_action__toggle_actions_overflow__tooltip">Hiện hoặc ẩn các hành động bổ sung</string>
+    <string name="quick_action__toggle_incognito_mode" comment="Please mind the limited available space for the quick action strings">Ẩn danh</string>
+    <string name="quick_action__toggle_incognito_mode__tooltip">Bật/tắt chế độ ẩn danh</string>
+    <string name="quick_action__toggle_autocorrect" comment="Please mind the limited available space for the quick action strings">Tự sửa</string>
+    <string name="quick_action__toggle_autocorrect__tooltip">Bật/tắt tự sửa</string>
+    <string name="quick_action__voice_input" comment="Please mind the limited available space for the quick action strings">Nhập bằng giọng nói</string>
+    <string name="quick_action__voice_input__tooltip" comment="IME stands for Input Method Editor and is indirectly equivalent to 'keyboard'.">Mở nhà cung cấp nhập giọng nói</string>
+    <string name="quick_action__floating_window_mode" comment="Please mind the limited available space for the quick action strings">Nổi</string>
+    <string name="quick_action__floating_window_mode__tooltip">Bật/tắt chế độ bàn phím nổi</string>
+    <string name="quick_action__one_handed_mode" comment="Please mind the limited available space for the quick action strings">Một tay</string>
+    <string name="quick_action__one_handed_mode__tooltip">Bật/tắt chế độ một tay</string>
+    <string name="quick_action__resize_mode" comment="Please mind the limited available space for the quick action strings">Đổi kích thước</string>
+    <string name="quick_action__resize_mode__tooltip">Bật/tắt chế độ đổi kích thước</string>
+    <string name="quick_action__drag_marker" comment="This action is only used as a placeholder in the actions editor drag and drop screen and only visible in debug mode">Điểm đánh dấu kéo</string>
+    <string name="quick_action__drag_marker__tooltip" comment="This action is only used as a placeholder in the actions editor drag and drop screen and only visible in debug mode">Vị trí điểm đánh dấu kéo hiện tại</string>
+    <string name="quick_action__noop" comment="Noop=no operation; this action is only used as a placeholder in the actions editor drag and drop screen">Không</string>
+    <string name="quick_action__noop__tooltip" comment="Noop=no operation; this action is only used as a placeholder in the actions editor drag and drop screen">Không thao tác</string>
+    <string name="quick_actions_overflow__customize_actions_button">Sắp xếp lại hành động</string>
+    <string name="quick_actions_editor__header">Tùy chỉnh thứ tự hành động</string>
+    <string name="quick_actions_editor__subheader_sticky_action">Hành động cố định ({n})</string>
+    <string name="quick_actions_editor__subheader_dynamic_actions">Hành động động ({n})</string>
+    <string name="quick_actions_editor__subheader_hidden_actions">Hành động ẩn ({n})</string>
+    <string name="select_subtype_panel__header">Chọn kiểu con</string>
+    <!-- Ném đống này vào trong thẻ <resources> -->
+    <string name="settings__home__language_dialog_title">Chọn Ngôn ngữ</string>
+    <string name="settings__home__language_dialog_close">Đóng</string>
+    <string name="user_profile__sync_stats">Đồng bộ &amp; Thống kê</string>
+    <string name="user_profile__login_desc">Đăng nhập để lưu Sticker và xem thống kê gõ phím.</string>
+    <string name="user_profile__login_btn">Đăng nhập bằng Google</string>
+    <string name="user_profile__logout">Đăng xuất</string>
+    <string name="user_profile__words_typed">Từ đã gõ</string>
+    <string name="user_profile__stickers">Sticker</string>
+    <string name="user_profile__default_name">Người dùng VStu</string>
+
+    <!-- Incognito mode strings -->
+    <string name="incognito_mode__toast_after_enabled">Chế độ ẩn danh đang bật\n\n{app_name} sẽ không học từ từ nội dung bạn nhập khi chế độ này đang hoạt động</string>
+    <string name="incognito_mode__toast_after_disabled">Chế độ ẩn danh hiện đã tắt theo mặc định</string>
+
+    <!-- Settings UI strings -->
+    <string name="settings__title" comment="Title of Settings">Cài đặt</string>
+    <string name="settings__preview_keyboard" comment="Hint for try your setup box">Thử thiết lập của bạn</string>
+    <string name="settings__help" comment="General label for help buttons in Settings">Trợ giúp</string>
+    <string name="settings__default" comment="General string which is used when a preference has the default value set">Mặc định</string>
+    <string name="settings__system_default" comment="General string which is used when a preference has the system default value set">Mặc định hệ thống</string>
+
+    <string name="settings__home__title" comment="Title of the Home screen">Chào mừng đến {app_name}</string>
+    <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when VStuKeyboard is not enabled in the system">{app_name} chưa được kích hoạt trong hệ thống và do đó sẽ không có sẵn như một phương thức nhập trong bộ chọn nhập liệu. Nhấn vào đây để khắc phục sự cố này.</string>
+    <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when VStuKeyboard is not selected as the default keyboard">{app_name} chưa được chọn làm phương thức nhập mặc định. Nhấn vào đây để khắc phục sự cố này.</string>
+
+    <string name="settings__localization__title" comment="Title of languages and Layout screen">Bố cục bàn phím</string>
+    <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Hiển thị tên ngôn ngữ bằng</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Hiển thị nhãn bàn phím theo ngôn ngữ của kiểu con</string>
+    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Kiểu con</string>
+    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Thêm kiểu con</string>
+    <string name="settings__localization__language_pack_title" comment="Title of the language pack manager screen for managing installed and custom language packs">Quản lý gói ngôn ngữ đã cài đặt</string>
+    <string name="settings__localization__language_pack_summary" comment="Summary of preference item for adding a new language pack">Thử nghiệm: quản lý tiện ích mở rộng hỗ trợ cho các ngôn ngữ cụ thể (hiện tại là tiếng Trung nhập dựa trên hình dạng)</string>
+    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Sửa kiểu con</string>
+    <string name="settings__localization__subtype_locale" comment="Label for locale dropdown in subtype dialog">Ngôn ngữ chính</string>
+    <string name="settings__localization__subtype_popup_mapping" comment="Label for popup mapping dropdown in subtype screen">Ánh xạ popup</string>
+    <string name="settings__localization__subtype_characters_layout" comment="Label for layout dropdown in subtype dialog">Bố cục ký tự</string>
+    <string name="settings__localization__subtype_suggestion_provider" comment="Label for suggestion provider dropdown in subtype dialog">Trình cung cấp gợi ý</string>
+    <string name="settings__localization__subtype_symbols_layout" comment="Label for layout dropdown in subtype dialog">Bố cục ký hiệu chính</string>
+    <string name="settings__localization__subtype_symbols2_layout" comment="Label for layout dropdown in subtype dialog">Bố cục ký hiệu phụ</string>
+    <string name="settings__localization__subtype_composer" comment="Label for composer dropdown in subtype dialog.">Trình soạn</string>
+    <string name="settings__localization__subtype_currency_set" comment="Label for currency set dropdown in subtype dialog. 'set' is used as a noun here and can be compared to a group of elements (in this case currency symbols).">Bộ tiền tệ</string>
+    <string name="settings__localization__subtype_numeric_layout" comment="Label for layout dropdown in subtype dialog">Bố cục số</string>
+    <string name="settings__localization__subtype_numeric_advanced_layout" comment="Label for layout dropdown in subtype dialog">Bố cục số (nâng cao)</string>
+    <string name="settings__localization__subtype_numeric_row_layout" comment="Label for layout dropdown in subtype dialog">Bố cục hàng số</string>
+    <string name="settings__localization__subtype_phone_layout" comment="Label for layout dropdown in subtype dialog">Bố cục điện thoại chính</string>
+    <string name="settings__localization__subtype_phone2_layout" comment="Label for layout dropdown in subtype dialog">Bố cục điện thoại phụ</string>
+    <string name="settings__localization__subtype_select_locale" comment="Subtype select language title">Chọn ngôn ngữ</string>
+    <string name="settings__localization__subtype_search_locale_placeholder" comment="Subtype search language placeholder">Tìm kiếm ngôn ngữ</string>
+    <string name="settings__localization__subtype_search_locale_not_found" comment="Subtype search language not found">Không tìm thấy ngôn ngữ khớp với "{search_term}".</string>
+    <string name="settings__localization__subtype_select_placeholder" comment="Subtype dialog select value placeholder (&amp;#8210; is a hyphen character)">‒ chọn ‒</string>
+    <string name="settings__localization__subtype_summary" comment="Subtype summary">{characters_name} / {symbols_name} / {currency_set_name}</string>
+    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Cài đặt mẫu được đề xuất</string>
+    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Không có cài đặt mẫu nào được đề xuất. Sử dụng nút bên dưới để xem tất cả cài đặt mẫu kiểu con.</string>
+    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Cài đặt mẫu kiểu con</string>
+    <string name="settings__localization__subtype_presets_view_all" comment="View all presets button">Hiện tất cả</string>
+    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Dường như bạn chưa cấu hình kiểu con nào. Kiểu con dự phòng Tiếng Anh/QWERTY sẽ được sử dụng!</string>
+    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Kiểu con này đã tồn tại!</string>
+    <string name="settings__localization__subtype_error_fields_no_value" comment="Error message shown in subtype editor if at least one field is set to '- select -' (means no value specified)">Ít nhất một trường chưa được chọn giá trị. Vui lòng chọn giá trị cho (các) trường đó.</string>
+    <string name="settings__localization__subtype_error_layout_not_installed" comment="Error message shown in subtype list when a layout is not installed, where %s will be replaced by the layout ID">{layout_id} (chưa cài đặt)</string>
+    <string name="settings__localization__group_layouts__label" comment="Label of layouts group">Bố cục</string>
+    <string name="settings__localization__subtype_delete_confirmation_title" comment="Title of the subtype delete confirmation dialog">Xác nhận xóa</string>
+    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Bạn có chắc chắn muốn xóa kiểu con này không?</string>
+
+    <string name="settings__theme__title" comment="Title of the Theme screen">Chủ đề</string>
+    <string name="pref__theme__mode__label" comment="Label of the theme mode preference">Chế độ chủ đề</string>
+    <string name="pref__theme__sunrise_time__label" comment="Label of the sunrise time preference">Giờ mặt trời mọc</string>
+    <string name="pref__theme__sunset_time__label" comment="Label of the sunset time preference">Giờ mặt trời lặn</string>
+    <string name="pref__theme__day" comment="Label of the day group (day means light theme)">Chủ đề ban ngày</string>
+    <string name="pref__theme__night" comment="Label of the night group (night means dark theme)">Chủ đề ban đêm</string>
+    <string name="pref__theme__theme_accent_color__label" comment="Label of accent color preference in Theme">
+Màu nhấn
+</string>
+    <string name="settings__theme_manager__title_manage" comment="Title of the theme manager screen for managing installed and custom themes">Quản lý chủ đề đã cài đặt</string>
+    <string name="pref__theme__source_assets" comment="Label for the theme source field">Tài nguyên ứng dụng VStuKeyboard</string>
+    <string name="pref__theme__source_internal" comment="Label for the theme source field">Bộ nhớ trong</string>
+    <string name="pref__theme__source_external" comment="Label for the theme source field">Nhà cung cấp bên ngoài</string>
+
+    <string name="settings__theme_manager__title_day" comment="Title of the theme manager screen for day theme selection">Chọn chủ đề ban ngày</string>
+    <string name="settings__theme_manager__title_night" comment="Title of the theme manager screen for night theme selection">Chọn chủ đề ban đêm</string>
+
+    <string name="settings__theme_editor__fine_tune__title">Trình chỉnh sửa tinh chỉnh</string>
+    <string name="settings__theme_editor__fine_tune__level">Mức chỉnh sửa</string>
+    <string name="settings__theme_editor__fine_tune__color_representation">Biểu diễn màu sắc</string>
+    <string name="settings__theme_editor__fine_tune__display_kbd_after_dialogs">Hiển thị bàn phím sau hộp thoại</string>
+    <string name="settings__theme_editor__add_rule">Thêm quy tắc</string>
+    <string name="settings__theme_editor__edit_rule">Sửa quy tắc</string>
+    <string name="settings__theme_editor__no_rules_defined">Bảng định kiểu này không có quy tắc nào được xác định. Thêm một quy tắc để bắt đầu tùy chỉnh bảng định kiểu này.</string>
+    <string name="settings__theme_editor__rule_already_exists">Quy tắc bảng định kiểu này đã được xác định.</string>
+    <string name="settings__theme_editor__rule_name">Phần tử / Chú thích</string>
+    <string name="settings__theme_editor__rule_codes">Mã phím mục tiêu</string>
+    <string name="settings__theme_editor__rule_groups">Nhóm</string>
+    <string name="settings__theme_editor__rule_modes">Chế độ mục tiêu (lớp)</string>
+    <string name="settings__theme_editor__rule_shift_states">Trạng thái shift mục tiêu</string>
+    <string name="settings__theme_editor__rule_selectors">Bộ chọn</string>
+    <string name="settings__theme_editor__add_code">Thêm mã phím</string>
+    <string name="settings__theme_editor__edit_code">Sửa mã phím</string>
+    <string name="settings__theme_editor__no_codes_defined">Áp dụng quy tắc cho tất cả các phần tử mục tiêu.</string>
+    <string name="settings__theme_editor__no_enum_value_to_add_anymore">Tất cả các giá trị có thể đã được thêm vào.</string>
+    <string name="settings__theme_editor__code_already_exists">Mã phím này đã được xác định.</string>
+    <string name="settings__theme_editor__code_invalid">Mã phím này không hợp lệ. Đảm bảo rằng mã phím nằm trong phạm vi từ {c_min} đến {c_max} cho các ký tự hoặc từ {i_min} đến {i_max} cho các phím đặc biệt nội bộ.</string>
+    <string name="settings__theme_editor__code_help_text">Ngoài ra, các liên kết sau sẽ giúp bạn tìm mã phím tương ứng:</string>
+    <string name="settings__theme_editor__code_placeholder">Mã</string>
+    <string name="settings__theme_editor__code_recording_help_text">Để tìm mã của một phím, hãy sử dụng nút bên cạnh trường nhập mã. Khi được kích hoạt, nó sẽ ghi lại lần nhấn phím tiếp theo và chèn mã vào trường nhập.</string>
+    <string name="settings__theme_editor__code_recording_started">Bắt đầu ghi mã phím</string>
+    <string name="settings__theme_editor__code_recording_stopped">Đã dừng ghi mã phím</string>
+    <string name="settings__theme_editor__code_recording_requires_default_ime_floris">{app_name} cần là bàn phím mặc định để ghi mã phím</string>
+    <string name="settings__theme_editor__code_recording_placeholder">Đang ghi…</string>
+    <string name="settings__theme_editor__add_property">Thêm thuộc tính</string>
+    <string name="settings__theme_editor__edit_property">Sửa thuộc tính</string>
+    <string name="settings__theme_editor__property_already_exists">Một thuộc tính với tên này đã tồn tại trong quy tắc hiện tại.</string>
+    <string name="settings__theme_editor__property_name">Tên thuộc tính</string>
+    <string name="settings__theme_editor__property_value">Giá trị thuộc tính</string>
+    <string name="settings__theme_editor__property_value_shape_apply_for_all_corners">Áp dụng cho tất cả các góc</string>
+    <string name="settings__theme_editor__property_value_color_dialog_title">Sửa chuỗi màu</string>
+    <string name="settings__theme_editor__file_selector_dialog_title">Chọn tệp</string>
+    <string name="settings__theme_editor__file_selector_no_files_text">Chưa có tệp nào được thêm vào tiện ích mở rộng này. Vui lòng sử dụng hành động "{action_title}" trong màn hình trước để nhập tệp.</string>
+    <string name="settings__theme_editor__component_meta_is_night_theme">Là chủ đề ban đêm</string>
+    <string name="settings__theme_editor__component_meta_is_borderless">Không viền</string>
+    <string name="settings__theme_editor__component_meta_stylesheet_path">Đường dẫn bảng định kiểu</string>
+    <string name="settings__theme_editor__component_meta_material_you__title">Material You</string>
+    <string name="settings__theme_editor__stylesheet_error_title">Lỗi bảng định kiểu</string>
+    <string name="settings__theme_editor__stylesheet_error_description">{app_name} có thể cố gắng tải bảng định kiểu một cách linh hoạt và thêm các lược đồ, quy tắc bị thiếu, hoặc xóa các quy tắc, thuộc tính hoặc giá trị không hợp lệ. Bạn có muốn {app_name} áp dụng những thay đổi này không?</string>
+    <string name="settings__theme_editor__component_meta_material_you__palette_style">Kiểu bảng màu</string>
+    <string name="settings__theme_editor__component_meta_material_you__color_contrast">Độ tương phản màu</string>
+    <string name="settings__theme_editor__component_meta_material_you__spec_version">Phiên bản đặc tả</string>
+
+    <string name="snygg__rule_annotation__defines">Biến</string>
+    <string name="snygg__rule_annotation__defines_description">Xác định các biến trong quy tắc này để tái sử dụng các màu hoặc kích thước chung trong bảng định kiểu của bạn.</string>
+    <string name="snygg__rule_annotation__font">Phông chữ</string>
+    <string name="snygg__rule_annotation__font_name">Tên phông chữ</string>
+
+    <string name="snygg__rule_element__root">Gốc</string>
+    <string name="snygg__rule_element__window">Cửa sổ</string>
+    <string name="snygg__rule_element__window_inner">Bên trong cửa sổ</string>
+
+    <string name="snygg__rule_element__window_move_handle">Tay cầm di chuyển cửa sổ</string>
+    <string name="snygg__rule_element__window_resize_action">Hành động thay đổi kích thước cửa sổ</string>
+    <string name="snygg__rule_element__window_resize_handle">Tay cầm thay đổi kích thước cửa sổ</string>
+    <string name="snygg__rule_element__window_resize_overlay_fixed">Lớp phủ thay đổi kích thước cửa sổ cố định</string>
+    <string name="snygg__rule_element__floating_dock_to_fixed_indicator">Chỉ báo neo nổi sang cố định</string>
+
+    <string name="snygg__rule_element__key">Phím</string>
+    <string name="snygg__rule_element__key_hint">Gợi ý phím</string>
+    <string name="snygg__rule_element__key_popup_box">Hộp popup phím</string>
+    <string name="snygg__rule_element__key_popup_element">Phần tử popup phím</string>
+    <string name="snygg__rule_element__key_popup_extended_indicator">Chỉ báo popup phím mở rộng</string>
+
+    <string name="snygg__rule_element__clipboard_header">Đầu đề bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_header_button">Nút đầu đề bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_header_text">Văn bản đầu đề bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_subheader">Phụ đề bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_content">Nội dung bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_filter_row">Hàng lọc bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_filter_chip">Chip lọc bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_filter_chip_icon">Biểu tượng chip lọc bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_filter_chip_text">Văn bản chip lọc bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_grid">Lưới bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_item">Mục bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_item_description">Mô tả mục bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_item_popup">Popup mục bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_item_timestamp">Dấu thời gian mục bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_item_actions">Hành động mục bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_item_action">Hành động mục bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_item_action_icon">Biểu tượng hành động mục bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_item_action_text">Văn bản hành động mục bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_clear_all_dialog">Hộp thoại xóa tất cả bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_clear_all_dialog_message">Tin nhắn hộp thoại xóa tất cả bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_clear_all_dialog_buttons">Nút hộp thoại xóa tất cả bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_clear_all_dialog_button">Nút hộp thoại xóa tất cả bảng nháp</string>
+    <string name="snygg__rule_element__clipboard_history_disabled_title">Tiêu đề lịch sử bảng nháp bị tắt</string>
+    <string name="snygg__rule_element__clipboard_history_disabled_message">Tin nhắn lịch sử bảng nháp bị tắt</string>
+    <string name="snygg__rule_element__clipboard_history_disabled_button">Nút lịch sử bảng nháp bị tắt</string>
+    <string name="snygg__rule_element__clipboard_history_locked_title">Tiêu đề lịch sử bảng nháp bị khóa</string>
+    <string name="snygg__rule_element__clipboard_history_locked_message">Tin nhắn lịch sử bảng nháp bị khóa</string>
+
+    <string name="snygg__rule_element__extracted_landscape_input_layout">Bố cục nhập ngang toàn màn hình</string>
+    <string name="snygg__rule_element__extracted_landscape_input_field">Trường nhập ngang toàn màn hình</string>
+    <string name="snygg__rule_element__extracted_landscape_input_action">Hành động nhập ngang toàn màn hình</string>
+
+    <string name="snygg__rule_element__glide_trail">Vệt lướt</string>
+
+    <string name="snygg__rule_element__incognito_mode_indicator">Chỉ báo chế độ ẩn danh</string>
+
+    <string name="snygg__rule_element__inline_autofill_chip">Chip tự động điền nội tuyến</string>
+
+    <string name="snygg__rule_element__media">Đa phương tiện</string>
+
+    <string name="snygg__rule_element__media_emoji_subheader">Phụ đề biểu tượng cảm xúc đa phương tiện</string>
+    <string name="snygg__rule_element__media_emoji_key">Phím biểu tượng cảm xúc đa phương tiện</string>
+    <string name="snygg__rule_element__media_emoji_key_popup_box">Hộp popup phím biểu tượng cảm xúc đa phương tiện</string>
+    <string name="snygg__rule_element__media_emoji_key_popup_element">Phần tử popup phím biểu tượng cảm xúc đa phương tiện</string>
+    <string name="snygg__rule_element__media_emoji_key_popup_extended_indicator">Chỉ báo popup phím biểu tượng cảm xúc mở rộng</string>
+    <string name="snygg__rule_element__media_emoji_tab">Tab biểu tượng cảm xúc đa phương tiện</string>
+
+    <string name="snygg__rule_element__media_bottom_row">Hàng dưới cùng đa phương tiện</string>
+    <string name="snygg__rule_element__media_bottom_row_button">Nút hàng dưới cùng đa phương tiện</string>
+
+    <string name="snygg__rule_element__one_handed_panel">Bảng một tay</string>
+    <string name="snygg__rule_element__one_handed_panel_button">Nút bảng một tay</string>
+
+    <string name="snygg__rule_element__smartbar">Thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_shared_actions_row">Hàng hành động dùng chung của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_shared_actions_toggle">Nút chuyển đổi hành động dùng chung của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_extended_actions_row">Hàng hành động mở rộng của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_extended_actions_toggle">Nút chuyển đổi hành động mở rộng của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_action_key">Phím hành động của thanh thông minh</string>
+
+    <string name="snygg__rule_element__smartbar_action_tile">Ô hành động của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_action_tile_icon">Biểu tượng ô hành động của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_action_tile_text">Văn bản ô hành động của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_actions_overflow">Tràn hành động của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_actions_overflow_customize_button">Nút tùy chỉnh tràn hành động của thanh thông minh</string>
+
+    <string name="snygg__rule_element__smartbar_actions_editor">Trình chỉnh sửa hành động của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_actions_editor_header">Đầu đề trình chỉnh sửa hành động của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_actions_editor_header_button">Nút đầu đề trình chỉnh sửa hành động của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_actions_editor_subheader">Phụ đề trình chỉnh sửa hành động của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_actions_editor_tile_grid">Lưới ô trình chỉnh sửa hành động của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_actions_editor_tile">Ô trình chỉnh sửa hành động của thanh thông minh</string>
+
+    <string name="snygg__rule_element__smartbar_candidates_row">Hàng ứng viên của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_candidate_word">Từ ứng viên của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_candidate_word_text">Văn bản từ ứng viên của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_candidate_word_secondary_text">Văn bản phụ của từ ứng viên</string>
+    <string name="snygg__rule_element__smartbar_candidate_clip">Clip ứng viên của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_candidate_clip_icon">Biểu tượng clip ứng viên của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_candidate_clip_text">Văn bản clip ứng viên của thanh thông minh</string>
+    <string name="snygg__rule_element__smartbar_candidate_spacer">Đệm ứng viên của thanh thông minh</string>
+
+    <string name="snygg__rule_element__subtype_panel">Bảng kiểu con</string>
+    <string name="snygg__rule_element__subtype_panel_header">Đầu đề bảng kiểu con</string>
+    <string name="snygg__rule_element__subtype_panel_list">Danh sách bảng kiểu con</string>
+    <string name="snygg__rule_element__subtype_panel_list_item">Mục danh sách bảng kiểu con</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Biểu tượng mục danh sách bảng kiểu con (đầu)</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_text">Văn bản mục danh sách bảng kiểu con</string>
+
+    <string name="snygg__rule_selector__pressed">Đã nhấn</string>
+    <string name="snygg__rule_selector__focus">Tiêu điểm</string>
+    <string name="snygg__rule_selector__hover">Di chuột qua</string>
+    <string name="snygg__rule_selector__disabled">Bị vô hiệu</string>
+
+    <string name="snygg__property_name__background">Nền</string>
+    <string name="snygg__property_name__foreground">Tiền cảnh</string>
+    <string name="snygg__property_name__background_image">Ảnh nền</string>
+    <string name="snygg__property_name__content_scale">Tỷ lệ nội dung</string>
+    <string name="snygg__property_name__border_color">Màu viền</string>
+    <string name="snygg__property_name__border_style">Kiểu viền</string>
+    <string name="snygg__property_name__border_width">Độ rộng viền</string>
+    <string name="snygg__property_name__font_family">Họ phông chữ</string>
+    <string name="snygg__property_name__font_size">Cỡ chữ</string>
+    <string name="snygg__property_name__font_style">Kiểu chữ</string>
+    <string name="snygg__property_name__font_weight">Độ đậm chữ</string>
+    <string name="snygg__property_name__letter_spacing">Khoảng cách chữ</string>
+    <string name="snygg__property_name__line_height">Chiều cao dòng</string>
+    <string name="snygg__property_name__margin">Lề</string>
+    <string name="snygg__property_name__padding">Đệm</string>
+    <string name="snygg__property_name__shadow_color">Màu bóng</string>
+    <string name="snygg__property_name__shadow_elevation">Độ cao bóng</string>
+    <string name="snygg__property_name__shape">Hình dạng</string>
+    <string name="snygg__property_name__clip">Cắt xén</string>
+    <string name="snygg__property_name__src">Nguồn</string>
+    <string name="snygg__property_name__text_align">Căn chỉnh văn bản</string>
+    <string name="snygg__property_name__text_decoration_line">Đường trang trí văn bản</string>
+    <string name="snygg__property_name__text_max_lines">Số dòng tối đa của văn bản</string>
+    <string name="snygg__property_name__text_overflow">Tràn văn bản</string>
+    <string name="snygg__property_name__var_primary">Màu chính</string>
+    <string name="snygg__property_name__var_primary_variant">Màu chính (biến thể)</string>
+    <string name="snygg__property_name__var_secondary">Màu phụ</string>
+    <string name="snygg__property_name__var_secondary_variant">Màu phụ (biến thể)</string>
+    <string name="snygg__property_name__var_background">Nền chung</string>
+    <string name="snygg__property_name__var_surface">Bề mặt chung</string>
+    <string name="snygg__property_name__var_surface_variant">Bề mặt chung (biến thể)</string>
+    <string name="snygg__property_name__var_on_primary">Tiền cảnh của màu chính</string>
+    <string name="snygg__property_name__var_on_secondary">Tiền cảnh của màu phụ</string>
+    <string name="snygg__property_name__var_on_background">Tiền cảnh của nền</string>
+    <string name="snygg__property_name__var_on_surface">Tiền cảnh của bề mặt</string>
+    <string name="snygg__property_name__var_on_surface_variant">Tiền cảnh của bề mặt (biến thể)</string>
+    <string name="snygg__property_name__var_shape">Hình dạng chung</string>
+    <string name="snygg__property_name__var_shape_variant">Hình dạng chung (biến thể)</string>
+
+    <string name="snygg__property_value__explicit_inherit">Kế thừa</string>
+    <string name="snygg__property_value__defined_var">Tham chiếu biến</string>
+    <string name="snygg__property_value__yes">Có</string>
+    <string name="snygg__property_value__no">Không</string>
+    <string name="snygg__property_value__solid_color">Màu đơn sắc</string>
+    <string name="snygg__property_value__material_you_light_color">Màu Material You (Sáng)</string>
+    <string name="snygg__property_value__material_you_dark_color">Màu Material You (Tối)</string>
+    <string name="snygg__property_value__font_family_generic">Họ phông chữ (chung)</string>
+    <string name="snygg__property_value__font_family_custom">Họ phông chữ (tùy chỉnh)</string>
+    <string name="snygg__property_value__font_style">Kiểu chữ</string>
+    <string name="snygg__property_value__font_weight">Độ đậm chữ</string>
+    <string name="snygg__property_value__padding">Đệm hoặc Lề</string>
+    <string name="snygg__property_value__rectangle_shape">Hình chữ nhật</string>
+    <string name="snygg__property_value__circle_shape">Hình tròn</string>
+    <string name="snygg__property_value__cut_corner_shape_dp">Hình cắt góc (dp)</string>
+    <string name="snygg__property_value__cut_corner_shape_percent">Hình cắt góc (%)</string>
+    <string name="snygg__property_value__rounded_corner_shape_dp">Hình bo tròn góc (dp)</string>
+    <string name="snygg__property_value__rounded_corner_shape_percent">Hình bo tròn góc (%)</string>
+    <string name="snygg__property_value__dp_size">Kích thước (dp)</string>
+    <string name="snygg__property_value__sp_size">Kích thước (sp)</string>
+    <string name="snygg__property_value__percentage_size">Kích thước (%)</string>
+    <string name="snygg__property_value__content_scale">Tỷ lệ nội dung</string>
+    <string name="snygg__property_value__text_align">Căn chỉnh văn bản</string>
+    <string name="snygg__property_value__text_decoration_line">Đường trang trí văn bản</string>
+    <string name="snygg__property_value__text_max_lines">Số dòng tối đa của văn bản</string>
+    <string name="snygg__property_value__text_overflow">Tràn văn bản</string>
+    <string name="snygg__property_value__uri">Tham chiếu URI</string>
+
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Âm thanh và Rung</string>
+    <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Phản hồi âm thanh / Âm thanh</string>
+    <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Bật phản hồi âm thanh</string>
+    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Không bao giờ phát âm thanh cho sự kiện nhập, bất kể cài đặt hệ thống</string>
+    <string name="pref__input_feedback__audio_volume__label" comment="Preference title">Âm lượng cho sự kiện nhập</string>
+    <string name="pref__input_feedback__audio_feat_key_press__label" comment="Preference title">Âm thanh khi nhấn phím</string>
+    <string name="pref__input_feedback__audio_feat_key_long_press__label" comment="Preference title">Âm thanh khi nhấn giữ phím</string>
+    <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Âm thanh khi hành động lặp lại của phím</string>
+    <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Âm thanh khi vuốt cử chỉ</string>
+    <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Âm thanh khi vuốt di chuyển cử chỉ</string>
+    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Phản hồi xúc giác / Rung</string>
+    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Bật phản hồi xúc giác</string>
+    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Không bao giờ rung cho sự kiện nhập, bất kể cài đặt hệ thống</string>
+    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Chế độ rung</string>
+    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Thời lượng rung</string>
+    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Cường độ rung</string>
+    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Tính năng này yêu cầu bộ rung phần cứng, dường như thiết bị này không có</string>
+    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Tính năng này yêu cầu hỗ trợ điều khiển biên độ phần cứng, thiết bị của bạn không có</string>
+    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Rung khi nhấn phím</string>
+    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Rung khi nhấn giữ phím</string>
+    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Rung khi hành động lặp lại của phím</string>
+    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Rung khi vuốt cử chỉ</string>
+    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Rung khi vuốt di chuyển cử chỉ</string>
+    <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">ví dụ: phím, nút, tab biểu tượng</string>
+    <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">ví dụ: menu popup</string>
+    <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">ví dụ: phím xóa</string>
+    <string name="pref__input_feedback__any_feat_gesture_swipe__summary" comment="Preference summary">chưa triển khai</string>
+    <string name="pref__input_feedback__any_feat_gesture_moving_swipe__summary" comment="Preference summary">ví dụ: vuốt điều khiển con trỏ</string>
+
+    <string name="settings__keyboard__title" comment="Title of Keyboard preferences screen">Bàn phím</string>
+    <string name="pref__keyboard__number_row__label" comment="Preference title">Hàng số</string>
+    <string name="pref__keyboard__number_row__summary" comment="Preference summary">Hiển thị hàng số phía trên bố cục ký tự</string>
+    <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">Hàng số có gợi ý</string>
+    <string name="pref__keyboard__hinted_symbols_mode__label" comment="Preference title">Ký hiệu có gợi ý</string>
+    <string name="pref__keyboard__utility_key_enabled__label" comment="Preference title">Hiện phím tiện ích</string>
+    <string name="pref__keyboard__utility_key_enabled__summary" comment="Preference summary">Hiển thị một phím tiện ích có thể cấu hình bên cạnh phím cách</string>
+    <string name="pref__keyboard__utility_key_action__label" comment="Preference title">Hành động phím tiện ích</string>
+    <string name="pref__keyboard__space_bar_mode__label" comment="Preference title">Nhãn phím cách</string>
+    <string name="pref__keyboard__capitalization_behavior__label" comment="Preference title">Hành vi viết hoa</string>
+    <string name="pref__keyboard__font_size_multiplier__label" comment="Preference title">Hệ số cỡ chữ</string>
+    <string name="pref__keyboard__group_layout__label" comment="Preference group title">Bố cục</string>
+    <string name="pref__keyboard__landscape_input_ui_mode__label" comment="Preference value">Nhập toàn màn hình ngang</string>
+    <string name="pref__keyboard__key_spacing__label" comment="Preference title">Hệ số khoảng cách phím</string>
+    <string name="pref__keyboard__group_keypress__label" comment="Preference group title">Nhấn phím</string>
+    <string name="pref__keyboard__popup_enabled__label" comment="Preference title">Hiển thị popup</string>
+    <string name="pref__keyboard__popup_enabled__summary" comment="Preference summary">Hiển thị popup khi bạn nhấn một phím</string>
+    <string name="pref__keyboard__merge_hint_popups_enabled__label" comment="Preference title">Dấu phụ bao gồm popup ký hiệu</string>
+    <string name="pref__keyboard__merge_hint_popups_enabled__summary" comment="Preference summary">Thêm popup ký hiệu vào dấu phụ của bố cục mặc định</string>
+    <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Độ trễ nhấn giữ phím</string>
+    <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">Phím cách chuyển sang ký tự</string>
+    <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">Tự động chuyển về chế độ ký tự khi đang ở ký hiệu hoặc số</string>
+    <string name="pref__keyboard__incognito_indicator__label" comment="Preference title">Chỉ báo ẩn danh</string>
+
+    <!-- Smartbar strings -->
+    <string name="settings__smartbar__title" comment="Title of Smartbar screen">Thanh thông minh</string>
+    <string name="pref__smartbar__enabled__label" comment="Preference title">Bật Thanh thông minh</string>
+    <string name="pref__smartbar__enabled__summary" comment="Preference summary">Sẽ hiển thị ở trên cùng của bàn phím</string>
+    <string name="pref__smartbar__layout__label" comment="Preference title">Bố cục</string>
+    <string name="pref__smartbar__group_layout_specific__label" comment="Preference group title">Tùy chọn cụ thể cho bố cục</string>
+    <string name="pref__smartbar__flip_toggles__label" comment="Preference title">Đảo nút chuyển đổi</string>
+    <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">Đảo các nút chuyển đổi trong hàng hành động</string>
+    <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">Tự động mở rộng/thu gọn</string>
+    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">Tự động mở rộng/thu gọn hàng hành động dùng chung dựa trên trạng thái hiện tại</string>
+    <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">Vị trí hàng hành động</string>
+
+    <!-- Typing strings -->
+    <string name="settings__typing__title" comment="Title of Typing screen">Gõ phím</string>
+    <string name="pref__suggestion__title" comment="Preference group title">Gợi ý</string>
+    <string name="pref__suggestion__enabled__label" comment="Preference title">Hiển thị gợi ý</string>
+    <string name="pref__suggestion__enabled__summary" comment="Preference summary">Cung cấp gợi ý trong khi bạn gõ</string>
+    <string name="pref__suggestion__display_mode__label" comment="Preference title">Chế độ hiển thị gợi ý</string>
+    <string name="pref__suggestion__block_possibly_offensive__label" comment="Preference title">Chặn từ có thể xúc phạm</string>
+    <string name="pref__suggestion__block_possibly_offensive__summary" comment="Preference summary">Ngăn các từ có thể xúc phạm xuất hiện trong gợi ý khi bạn gõ</string>
+    <string name="pref__suggestion__api30_inline_suggestions_enabled__label" comment="Preference title">Gợi ý tự động điền hệ thống</string>
+    <string name="pref__suggestion__api30_inline_suggestions_enabled__summary" comment="Preference summary">Hiển thị gợi ý nội tuyến được cung cấp bởi dịch vụ tự động điền</string>
+    <string name="pref__suggestion__incognito_mode__label" comment="Label of Incognito mode preference in Typing">Chế độ ẩn danh</string>
+    <string name="pref__correction__title" comment="Preference group title">Sửa lỗi</string>
+    <string name="pref__correction__auto_capitalization__label" comment="Preference title">Tự động viết hoa</string>
+    <string name="pref__correction__auto_capitalization__summary" comment="Preference summary">Viết hoa các từ dựa trên ngữ cảnh nhập hiện tại</string>
+    <string name="pref__correction__auto_space_punctuation__label" comment="Preference title">Tự động cách sau dấu câu</string>
+    <string name="pref__correction__auto_space_punctuation__summary" comment="Preference summary">Tự động chèn dấu cách sau dấu câu</string>
+    <string name="pref__correction__remember_caps_lock_state__label" comment="Preference title">Nhớ trạng thái caps lock</string>
+    <string name="pref__correction__remember_caps_lock_state__summary" comment="Preference summary">Caps lock sẽ vẫn bật khi chuyển sang trường văn bản khác</string>
+    <string name="pref__correction__double_space_period__label" comment="Preference title">Dấu chấm khi gõ hai lần cách</string>
+    <string name="pref__correction__double_space_period__summary" comment="Preference summary">Nhấn hai lần phím cách sẽ chèn dấu chấm theo sau là dấu cách</string>
+    <string name="pref__spelling__title" comment="Preference group title">Chính tả</string>
+    <string name="pref__spelling__active_spellchecker__summary_disabled">Đã tắt trên toàn hệ thống. Sẽ không có đường gạch đỏ nào xuất hiện trong trường văn bản cho các từ sai. Nhấn để thay đổi.</string>
+    <string name="pref__spelling__active_spellchecker__summary_none">Chưa đặt dịch vụ kiểm tra chính tả nội tuyến. Nhấn để thay đổi.</string>
+    <string name="pref__spelling__language_mode__label" comment="Label of Language mode pref">Ngôn ngữ</string>
+    <string name="pref__spelling__use_contacts__label" comment="Label of Use contact list pref">Sử dụng tên từ danh bạ</string>
+    <string name="pref__spelling__use_contacts__summary" comment="Summary of Use contact list pref">Tra cứu tên từ danh sách liên lạc của bạn</string>
+    <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Sử dụng mục từ điển người dùng</string>
+    <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Tra cứu các mục từ từ điển người dùng</string>
+
+    <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">Từ điển người dùng</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">Bật từ điển người dùng hệ thống</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Gợi ý các từ được lưu trong từ điển người dùng hệ thống</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">Quản lý từ điển người dùng hệ thống</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Thêm, xem và xóa các mục cho từ điển người dùng hệ thống</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Bật từ điển người dùng nội bộ</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Gợi ý các từ được lưu trong từ điển người dùng nội bộ</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Quản lý từ điển người dùng nội bộ</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Thêm, xem và xóa các mục cho từ điển người dùng nội bộ</string>
+    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Từ điển người dùng nội bộ</string>
+    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">Từ điển người dùng hệ thống</string>
+    <string name="settings__udm__no_words_in_dictionary" comment="String to show if no words are present in the dictionary">Từ điển người dùng này không chứa từ nào.</string>
+    <string name="settings__udm__word_summary_freq" comment="Summary label for a word entry. The decimal placeholder inserts the frequency for the word it summarizes.">Tần suất: {freq}</string>
+    <string name="settings__udm__word_summary_freq_shortcut" comment="Summary label for a word entry. The first placeholder inserts the frequency for the word it summarizes, the second placeholder the shortcut defined.">Tần suất: {freq} | Phím tắt: {shortcut}</string>
+    <string name="settings__udm__all_languages" comment="Label of the For all languages entry in the language list">Cho tất cả ngôn ngữ</string>
+    <string name="settings__udm__open_system_manager_ui" comment="Label of the Open system manager UI menu option">Mở giao diện quản lý hệ thống</string>
+    <string name="settings__udm__dictionary_import_success" comment="Message for dictionary import success">Đã nhập từ điển người dùng thành công!</string>
+    <string name="settings__udm__dictionary_export_success" comment="Message for dictionary export success">Đã xuất từ điển người dùng thành công!</string>
+    <string name="settings__udm__dialog__title_add" comment="Label for the title (when in adding mode) in the user dictionary add/edit dialog">Thêm từ</string>
+    <string name="settings__udm__dialog__title_edit" comment="Label for the title (when in editing mode) in the user dictionary add/edit dialog">Sửa từ</string>
+    <string name="settings__udm__dialog__word_label" comment="Label for the word in the user dictionary add/edit dialog">Từ</string>
+    <string name="settings__udm__dialog__word_error_empty" comment="Error label for the word in the user dictionary add/edit dialog">Vui lòng nhập một từ</string>
+    <string name="settings__udm__dialog__word_error_invalid" comment="Error label for the word in the user dictionary add/edit dialog">Vui lòng nhập từ khớp với {regex}</string>
+    <string name="settings__udm__dialog__freq_label" comment="Label for the frequency in the user dictionary add/edit dialog. The two decimal placeholders are the minimum and maximum frequency, both inclusive.">Tần suất (từ {f_min} đến {f_max})</string>
+    <string name="settings__udm__dialog__freq_error_empty" comment="Error label for the frequency in the user dictionary add/edit dialog">Vui lòng nhập giá trị tần suất</string>
+    <string name="settings__udm__dialog__freq_error_invalid" comment="Error label for the frequency in the user dictionary add/edit dialog">Vui lòng nhập một số hợp lệ trong phạm vi quy định</string>
+    <string name="settings__udm__dialog__shortcut_label" comment="Label for the shortcut in the user dictionary add/edit dialog">Phím tắt (tùy chọn)</string>
+    <string name="settings__udm__dialog__shortcut_error_invalid" comment="Error label for the shortcut in the user dictionary add/edit dialog">Vui lòng nhập phím tắt khớp với {regex}</string>
+    <string name="settings__udm__dialog__locale_label" comment="Label for the language code in the user dictionary add/edit dialog">Mã ngôn ngữ (tùy chọn)</string>
+    <string name="settings__udm__dialog__locale_error_invalid" comment="Error label for the language code in the user dictionary add/edit dialog">Mã ngôn ngữ này không đúng cú pháp mong đợi. Mã phải chỉ là ngôn ngữ (ví dụ: en), ngôn ngữ và quốc gia (ví dụ: en_US) hoặc ngôn ngữ, quốc gia và chữ viết (ví dụ: en_US-script).</string>
+
+    <string name="settings__gestures__title" comment="Title of Gestures screen">Cử chỉ &amp; Gõ lướt</string>
+    <string name="pref__glide__title" comment="Preference group title">Gõ lướt</string>
+    <string name="pref__glide__enabled__label" comment="Preference title">Bật gõ lướt</string>
+    <string name="pref__glide__enabled__summary" comment="Preference summary">Gõ một từ bằng cách lướt ngón tay qua các chữ cái của nó</string>
+    <string name="pref__glide__show_trail__label" comment="Preference title">Hiện vệt lướt</string>
+    <string name="pref__glide__show_trail__summary" comment="Preference summary">Sẽ biến mất sau mỗi từ</string>
+    <string name="pref__glide_trail_fade_duration">Thời gian mờ vệt lướt</string>
+    <string name="pref__glide_preview_refresh_delay">Độ trễ làm mới xem trước</string>
+    <string name="pref__glide__show_preview">Hiện xem trước khi gõ lướt</string>
+    <string name="pref__glide__immediate_backspace_deletes_word__label">Luôn xóa từ</string>
+    <string name="pref__glide__immediate_backspace_deletes_word__summary">Nhấn xóa ngay sau khi lướt sẽ xóa toàn bộ từ</string>
+    <string name="pref__gestures__general_title" comment="Preference group title">Cử chỉ chung</string>
+    <string name="pref__gestures__space_bar_title" comment="Preference group title">Cử chỉ phím cách</string>
+    <string name="pref__gestures__other_title" comment="Preference group title">Cử chỉ khác / Ngưỡng cử chỉ</string>
+    <string name="pref__gestures__swipe_up__label" comment="Preference title">Vuốt lên</string>
+    <string name="pref__gestures__swipe_down__label" comment="Preference title">Vuốt xuống</string>
+    <string name="pref__gestures__swipe_left__label" comment="Preference title">Vuốt trái</string>
+    <string name="pref__gestures__swipe_right__label" comment="Preference title">Vuốt phải</string>
+    <string name="pref__gestures__space_bar_swipe_up__label" comment="Preference title">Vuốt lên phím cách</string>
+    <string name="pref__gestures__space_bar_swipe_left__label" comment="Preference title">Vuốt trái phím cách</string>
+    <string name="pref__gestures__space_bar_swipe_right__label" comment="Preference title">Vuốt phải phím cách</string>
+    <string name="pref__gestures__space_bar_long_press__label" comment="Preference title">Nhấn giữ phím cách</string>
+    <string name="pref__gestures__delete_key_swipe_left__label" comment="Preference title">Vuốt trái phím xóa</string>
+    <string name="pref__gestures__delete_key_long_press__label" comment="Preference title">Nhấn giữ phím xóa</string>
+    <string name="pref__gestures__swipe_velocity_threshold__label" comment="Preference title">Ngưỡng tốc độ vuốt</string>
+    <string name="pref__gestures__swipe_distance_threshold__label" comment="Preference title">Ngưỡng khoảng cách vuốt</string>
+
+    <string name="settings__other__title" comment="Title of Other settings">Khác</string>
+    <string name="pref__other__settings_theme__label" comment="Label of Settings theme preference in Other">Chủ đề cài đặt</string>
+    <string name="pref__other__settings_theme__auto_amoled" comment="Possible value of Settings theme preference in Other">Mặc định hệ thống (AMOLED)</string>
+    <string name="pref__other__settings_theme__light" comment="Possible value of Settings theme preference in Other">Sáng</string>
+    <string name="pref__other__settings_theme__dark" comment="Possible value of Settings theme preference in Other">Tối</string>
+    <string name="pref__other__settings_theme__amoled_dark" comment="Possible value of Settings theme preference in Other">Tối AMOLED</string>
+    <string name="pref__other__settings_accent_color__label" comment="Label of accent color preference in Other">
+Màu nhấn cho cài đặt
+</string>
+    <string name="pref__other__settings_language__label" comment="Label of Settings language preference in Other">Ngôn ngữ cài đặt</string>
+    <string name="pref__other__show_app_icon__label" comment="Label of Show app icon preference in Other">Hiện biểu tượng ứng dụng trong trình khởi chạy</string>
+    <string name="pref__other__show_app_icon__summary_atleast_q" comment="Summary of Show app icon preference in Other for Android 10+">Luôn bật trên Android 10+ do hạn chế của hệ thống</string>
+
+    <!-- About UI strings -->
+    <string name="about__title" comment="Title of About activity">Giới thiệu</string>
+    <string name="about__app_icon_content_description" comment="Content description of app icon in About">Biểu tượng ứng dụng của VStuKeyboard</string>
+    <string name="about__view_licenses" comment="Label of View licenses button in About">Giấy phép mã nguồn mở</string>
+    <string name="about__view_privacy_policy" comment="Label of View privacy policy button in About">Chính sách quyền riêng tư</string>
+    <string name="about__view_source_code" comment="Label of View source code button in About">Mã nguồn</string>
+
+    <string name="about__license__title" comment="Title of Open-source licenses dialog">Giấy phép mã nguồn mở</string>
+
+    <string name="about__version__title" comment="Preference title">Phiên bản</string>
+    <string name="about__version_copied__title" comment="Title of the toast for copying the version string">Đã sao chép phiên bản vào bảng nháp</string>
+    <string name="about__version_copied__error" comment="Title of the error toast for copying the version string">Đã xảy ra lỗi: {error_message}</string>
+    <string name="about__changelog__title" comment="Preference title">Nhật ký thay đổi</string>
+    <string name="about__changelog__summary" comment="Preference summary">Có gì mới</string>
+    <string name="about__repository__title" comment="Preference title">Kho lưu trữ (GitHub)</string>
+    <string name="about__repository__summary" comment="Preference summary">Mã nguồn, thảo luận, vấn đề và thông tin</string>
+    <string name="about__privacy_policy__title" comment="Preference title">Chính sách quyền riêng tư</string>
+    <string name="about__privacy_policy__summary" comment="Preference summary">Chính sách quyền riêng tư cho dự án này</string>
+    <string name="about__project_license__title" comment="Preference title">Giấy phép dự án</string>
+    <string name="about__project_license__summary" comment="Preference summary">VStuKeyboard được cấp phép theo {license_name}</string>
+    <string name="about__project_license__error_license_text_failed" comment="Error text for license text loading failure">Lỗi: Không tải được văn bản giấy phép.\n-> Lý do: {error_message}</string>
+    <string name="about__project_license__error_reason_asset_manager_null" comment="Error text if asset manager is null">Tham chiếu trình quản lý tài sản rỗng</string>
+    <string name="about__third_party_licenses__title" comment="Preference title">Giấy phép bên thứ ba</string>
+    <string name="about__third_party_licenses__summary" comment="Preference summary">Giấy phép của các thư viện bên thứ ba được bao gồm trong ứng dụng này</string>
+
+    <!-- Setup UI strings -->
+    <string name="setup__title" comment="Title of Setup">Chào mừng!</string>
+    <string name="setup__intro_message" comment="Short intro message welcoming new users">Cảm ơn bạn đã sử dụng {app_name}! Thiết lập nhanh này sẽ hướng dẫn bạn các bước cần thiết để sử dụng {app_name} trên thiết bị của bạn.</string>
+    <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Chính sách quyền riêng tư</string>
+    <string name="setup__footer__repository" comment="Repository label for URL">Kho lưu trữ</string>
+
+    <string name="setup__enable_ime__title">Kích hoạt {app_name}</string>
+    <string name="setup__enable_ime__description">Android yêu cầu mọi bàn phím tùy chỉnh phải được kích hoạt riêng trước khi bạn có thể sử dụng. Mở Cài đặt hệ thống <i>Ngôn ngữ &amp; Nhập liệu</i>, sau đó kích hoạt "{app_name}".</string>
+    <string name="setup__enable_ime__open_settings_btn">Mở Cài đặt hệ thống</string>
+
+    <string name="setup__select_ime__title">Chọn {app_name}</string>
+    <string name="setup__select_ime__description">{app_name} hiện đã được kích hoạt trong hệ thống của bạn. Để sử dụng, hãy chuyển sang {app_name} bằng cách chọn nó trong hộp thoại chọn phương thức nhập!</string>
+    <string name="setup__select_ime__switch_keyboard_btn">Chuyển đổi Bàn phím</string>
+
+    <string name="setup__grant_notification_permission__title">Cho phép Thông báo Báo cáo Sự cố</string>
+    <string name="setup__grant_notification_permission__description">Từ Android 13 trở lên, ứng dụng phải xin phép để gửi thông báo. Trong VStuKeyboard, điều này chỉ được sử dụng để mở màn hình báo cáo sự cố khi xảy ra lỗi. Quyền này có thể thay đổi bất cứ lúc nào trong cài đặt hệ thống.
+</string>
+    <string name="setup__grant_notification_permission__btn">Cấp quyền</string>
+
+    <string name="setup__finish_up__title">Hoàn tất</string>
+    <string name="setup__finish_up__description_p1">{app_name} hiện đã được kích hoạt trong hệ thống và sẵn sàng để bạn tùy chỉnh.</string>
+    <string name="setup__finish_up__description_p2">Nếu bạn gặp bất kỳ sự cố, lỗi, treo máy hoặc chỉ muốn đưa ra đề xuất, hãy xem kho lưu trữ dự án từ màn hình giới thiệu!</string>
+    <string name="setup__finish_up__finish_btn">Bắt đầu Tùy chỉnh</string>
+
+    <!-- Physical keyboard -->
+    <string name="physical_keyboard__title">Bàn phím vật lý</string>
+    <string name="physical_keyboard__system_settings__title">Cài đặt bàn phím vật lý hệ thống</string>
+    <string name="physical_keyboard__system_settings__summary">Bố cục, phím tắt và phím bổ trợ</string>
+    <string name="physical_keyboard__system_settings__summary_not_attached">Chỉ khả dụng khi bàn phím được gắn vào</string>
+    <string name="physical_keyboard__show_on_screen_keyboard__title">Hiện bàn phím trên màn hình</string>
+    <string name="physical_keyboard__show_on_screen_keyboard__summary">Hiển thị bàn phím trên màn hình khi đang sử dụng bàn phím vật lý</string>
+
+    <!-- Back up  Restore -->
+    <string name="backup_and_restore__title">Sao lưu &amp; Khôi phục</string>
+    <string name="backup_and_restore__back_up__title">Sao lưu dữ liệu</string>
+    <string name="backup_and_restore__back_up__summary">Tạo một bản sao lưu các tùy chọn và tùy chỉnh</string>
+    <string name="backup_and_restore__back_up__destination">Chọn đích đến sao lưu</string>
+    <string name="backup_and_restore__back_up__destination_file_sys">Hệ thống tệp cục bộ</string>
+    <string name="backup_and_restore__back_up__destination_share_intent">Ứng dụng bên thứ ba qua menu chia sẻ</string>
+    <string name="backup_and_restore__back_up__files">Chọn những gì cần sao lưu</string>
+    <string name="backup_and_restore__back_up__files_jetpref_datastore">Tùy chọn</string>
+    <string name="backup_and_restore__back_up__files_ime_keyboard">Tiện ích mở rộng bàn phím</string>
+    <string name="backup_and_restore__back_up__files_ime_spelling">Tiện ích mở rộng chính tả / từ điển</string>
+    <string name="backup_and_restore__back_up__files_ime_theme">Tiện ích mở rộng chủ đề</string>
+    <string name="backup_and_restore__back_up__files_clipboard_history">Lịch sử bảng nháp</string>
+    <string name="backup_and_restore__back_up__files_clipboard_history__clipboard_text_items">Mục văn bản</string>
+    <string name="backup_and_restore__back_up__files_clipboard_history__clipboard_image_items">Hình ảnh</string>
+    <string name="backup_and_restore__back_up__files_clipboard_history__clipboard_video_items">Video</string>
+    <string name="backup_and_restore__back_up__success">Đã xuất bản sao lưu thành công!</string>
+    <string name="backup_and_restore__back_up__failure">Không xuất được bản sao lưu: {error_message}</string>
+    <string name="backup_and_restore__restore__title">Khôi phục dữ liệu</string>
+    <string name="backup_and_restore__restore__summary">Khôi phục các tùy chọn và tùy chỉnh từ bản sao lưu</string>
+    <string name="backup_and_restore__restore__files">Chọn những gì cần khôi phục</string>
+    <string name="backup_and_restore__restore__metadata">Bản sao lưu đã chọn</string>
+    <string name="backup_and_restore__restore__metadata_warn_different_version">Bản sao lưu này được tạo ở phiên bản khác với phiên bản hiện tại, thường được hỗ trợ. Tuy nhiên, hãy lưu ý rằng có thể xảy ra sự cố nhỏ hoặc một số tùy chọn có thể không được chuyển đúng cách do khác biệt về tính năng.</string>
+    <string name="backup_and_restore__restore__metadata_warn_different_vendor">Bản sao lưu này được tạo trong ứng dụng bên thứ ba, thường không được hỗ trợ. Có thể xảy ra mất dữ liệu, hãy tự chịu rủi ro khi khôi phục!</string>
+    <string name="backup_and_restore__restore__metadata_error_invalid_metadata">Bản sao lưu này chứa siêu dữ liệu không hợp lệ. Có thể nó đã bị hỏng hoặc bị chỉnh sửa kém. Không thể khôi phục từ bản sao lưu này, vui lòng chọn một bản khác.</string>
+    <string name="backup_and_restore__restore__metadata_error_nothing_to_restore">Bản sao lưu này không chứa tệp nào để khôi phục, vui lòng chọn một bản khác.</string>
+    <string name="backup_and_restore__restore__mode">Chế độ khôi phục</string>
+    <string name="backup_and_restore__restore__mode_merge">Hợp nhất với dữ liệu hiện tại</string>
+    <string name="backup_and_restore__restore__mode_erase_and_overwrite">Xóa và ghi đè dữ liệu hiện tại</string>
+    <string name="backup_and_restore__restore__success">Đã khôi phục dữ liệu thành công!</string>
+    <string name="backup_and_restore__restore__failure">Không khôi phục được dữ liệu: {error_message}</string>
+
+    <!-- Crash Dialog strings -->
+    <string name="crash_dialog__title" comment="Title of crash dialog">Báo cáo lỗi VStuKeyboard</string>
+    <string name="crash_dialog__description" comment="Description of crash dialog">Xin lỗi vì sự bất tiện, VStuKeyboard đã gặp sự cố do lỗi không mong muốn.</string>
+    <string name="crash_dialog__report_instructions" comment="Issue tracker report instructions for the crash dialog. The %s placeholder is the name of the crash report template and always in English/LTR.">Nếu bạn muốn báo cáo lỗi này, trước tiên hãy kiểm tra trình theo dõi vấn đề trên GitHub xem sự cố của bạn đã được báo cáo chưa.\nNếu chưa, hãy sao chép nhật ký sự cố được tạo và mở một vấn đề mới. Sử dụng mẫu "%s" và điền mô tả, các bước tái hiện, rồi dán nhật ký sự cố vào cuối. Điều này giúp VStuKeyboard tốt hơn và ổn định hơn cho mọi người. Cảm ơn bạn!</string>
+    <string name="crash_dialog__bug_report_template" comment="Name of the template to use in the GitHub issue tracker (is always in English)" translatable="false">Crash report</string>
+    <string name="crash_dialog__copy_to_clipboard" comment="Label of Copy to clipboard button in crash dialog">Sao chép vào bảng nháp hệ thống</string>
+    <string name="crash_dialog__copy_to_clipboard_success" comment="Label of Copy to clipboard success message in crash dialog">Đã sao chép vào bảng nháp hệ thống</string>
+    <string name="crash_dialog__copy_to_clipboard_failure" comment="Label of Copy to clipboard failure message in crash dialog">Không thể sao chép vào bảng nháp hệ thống: Không tìm thấy thực thể quản lý bảng nháp</string>
+    <string name="crash_dialog__open_issue_tracker" comment="Label of Open issue tracker button in crash dialog">Mở trình theo dõi vấn đề (github.com)</string>
+    <string name="crash_dialog__close" comment="Label of Close button in crash dialog">Đóng</string>
+    <string name="crash_notification_channel__title" comment="Title of crash notification channel">Báo cáo lỗi VStuKeyboard</string>
+    <string name="crash_once_notification__title" comment="Title of the notification for a single crash">VStuKeyboard đã ngừng hoạt động…</string>
+    <string name="crash_once_notification__body" comment="Body of the notification for a single crash">Nhấn để xem chi tiết lỗi</string>
+    <string name="crash_multiple_notification__title" comment="Title of the notification for consecutive crashes">VStuKeyboard dường như liên tục ngừng hoạt động…</string>
+    <string name="crash_multiple_notification__body" comment="Body of the notification for consecutive crashes">Đang quay lại bàn phím trước để ngăn vòng lặp sự cố vô hạn. Nhấn để xem chi tiết lỗi</string>
+
+    <!-- Clipboard strings -->
+    <string name="clipboard__header_title">Bảng nháp</string>
+    <string name="clipboard__disabled__title">Lịch sử bảng nháp hiện đang bị tắt</string>
+    <string name="clipboard__disabled__message">Lịch sử bảng nháp của {app_name} cho phép bạn nhanh chóng lưu trữ và truy cập văn bản cũng như hình ảnh bạn sao chép, với khả năng ghim mục, cấu hình tự động dọn dẹp và đặt giới hạn số mục tối đa.</string>
+    <string name="clipboard__disabled__enable_button">Bật lịch sử bảng nháp</string>
+    <string name="clipboard__empty__title">Bảng nháp của bạn trống</string>
+    <string name="clipboard__empty__message">Khi bạn sao chép đoạn văn bản hoặc hình ảnh, chúng sẽ xuất hiện ở đây.</string>
+    <string name="clipboard__locked__title">Bảng nháp của bạn bị khóa</string>
+    <string name="clipboard__locked__message">Để truy cập lịch sử bảng nháp, vui lòng mở khóa thiết bị trước.</string>
+    <string name="clipboard__group_pinned">Đã ghim</string>
+    <string name="clipboard__group_recent">Gần đây</string>
+    <string name="clipboard__group_other">Khác</string>
+    <string name="clipboard__item_description_email">Email</string>
+    <string name="clipboard__item_description_url">URL</string>
+    <string name="clipboard__item_description_phone">Điện thoại</string>
+    <string name="clip__clear_history">Xóa lịch sử</string>
+    <string name="clip__unpin_item">Bỏ ghim mục</string>
+    <string name="clip__pin_item">Ghim mục</string>
+    <string name="clip__delete_item">Xóa</string>
+    <string name="clip__paste_item">Dán</string>
+    <string name="clip__back_to_text_input">Quay lại nhập văn bản</string>
+    <string name="clip__cant_paste">Ứng dụng này không cho phép dán nội dung này.</string>
+    <string name="clipboard__cleared_primary_clip">Đã xóa mục nháp chính</string>
+    <string name="clipboard__cleared_history">Đã xóa lịch sử</string>
+    <string name="clipboard__cleared_full_history">Đã xóa toàn bộ lịch sử</string>
+    <string name="clipboard__confirm_clear_unfiltered_history__message">Bạn có chắc chắn muốn xóa toàn bộ lịch sử bảng nháp không? Thao tác này sẽ ảnh hưởng đến tất cả các mục, ngoại trừ các mục đã ghim.</string>
+    <string name="clipboard__confirm_clear_filtered_history__message">Bạn có chắc chắn muốn xóa lịch sử bảng nháp không? Thao tác này sẽ ảnh hưởng đến tất cả các mục hiện đang được lọc, ngoại trừ các mục đã ghim.</string>
+    <string name="settings__clipboard__title">Bảng nháp</string>
+    <string name="pref__clipboard__use_internal_clipboard__label">Sử dụng bảng nháp nội bộ</string>
+    <string name="pref__clipboard__use_internal_clipboard__summary">Sử dụng bảng nháp nội bộ thay vì bảng nháp hệ thống</string>
+    <string name="pref__clipboard__sync_from_system_clipboard__label">Đồng bộ từ bảng nháp hệ thống</string>
+    <string name="pref__clipboard__sync_to_system_clipboard__label">Đồng bộ sang bảng nháp hệ thống</string>
+    <string name="pref__clipboard__group_clipboard_suggestion__label">Gợi ý bảng nháp</string>
+    <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Gợi ý nội dung bảng nháp</string>
+    <string name="pref__clipboard__suggestion_enabled__summary" comment="Preference summary">Gợi ý nội dung bảng nháp đã sao chép trước đó</string>
+    <string name="pref__clipboard__num_history_grid_columns__label">Số cột lưới</string>
+    <string name="pref__clipboard__suggestion_timeout__label" comment="Preference title; Translators: This should form a sentence together with `pref__clipboard__suggestion_timeout__summary` and is the first part">Giới hạn gợi ý bảng nháp trong</string>
+    <string name="pref__clipboard__suggestion_timeout__summary" comment="Preference summary; Translators: This should form a sentence together with `pref__clipboard__suggestion_timeout__label` and is the second part">Các mục được sao chép trong {v} giây gần đây</string>
+    <string name="pref__clipboard__group_clipboard_history__label">Lịch sử bảng nháp</string>
+    <string name="pref__clipboard__enable_clipboard_history__label">Bật lịch sử bảng nháp</string>
+    <string name="pref__clipboard__enable_clipboard_history__summary">Lưu giữ các mục trong bảng nháp để truy cập nhanh</string>
+    <string name="pref__clipboard__clean_up_old__label">Dọn dẹp mục cũ</string>
+    <string name="pref__clipboard__clean_up_after__label">Dọn dẹp mục cũ sau</string>
+    <string name="pref__clipboard__auto_clean_sensitive__label">Tự động dọn mục nhạy cảm</string>
+    <string name="pref__clipboard__auto_clean_sensitive_after__label">Tự động dọn mục nhạy cảm sau</string>
+    <string name="pref__clipboard__limit_history_size__label">Giới hạn kích thước lịch sử</string>
+    <string name="pref__clipboard__max_history_size__label">Kích thước lịch sử tối đa</string>
+    <string name="pref__clipboard__history_hide_on_paste__label">Ẩn lịch sử khi dán</string>
+    <string name="pref__clipboard__history_hide_on_next_text_field__label">Ẩn lịch sử khi sang trường văn bản tiếp theo</string>
+    <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__label">Xóa mục nháp chính ảnh hưởng đến lịch sử</string>
+    <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__summary">Xóa mục nháp chính cũng sẽ xóa nó khỏi lịch sử, nếu không được ghim</string>
+    <string name="send_to_clipboard__unknown_error">Đã xảy ra lỗi không xác định. Vui lòng thử lại!</string>
+    <string name="send_to_clipboard__type_not_supported_error">Loại phương tiện này không được hỗ trợ.</string>
+    <string name="send_to_clipboard__description__copied_image_to_clipboard">Đã sao chép hình ảnh bên dưới vào bảng nháp.</string>
+
+    <!-- Devtools strings -->
+    <string name="devtools__title" comment="Title of Devtools screen. Translators: treat this string as 'Developer tools' for translation, except a similar short term is available for your language.">Công cụ phát triển</string>
+    <string name="devtools__enabled__label" comment="Label of Enable developer tools in Devtools">Bật công cụ phát triển</string>
+    <string name="devtools__enabled__summary" comment="Summary of Enable developer tools in Devtools">Các công cụ được thiết kế dành riêng cho gỡ lỗi và khắc phục sự cố</string>
+    <string name="devtools__show_primary_clip__label" comment="Label of Show primary clip in Devtools">Hiện mục nháp chính</string>
+    <string name="devtools__show_primary_clip__summary" comment="Summary of Show primary clip in Devtools">Phủ nội dung mục nháp chính hiện tại của bảng nháp</string>
+    <string name="devtools__show_input_state_overlay__label" comment="Label of Show input cache overlay in Devtools">Hiện lớp phủ trạng thái nhập</string>
+    <string name="devtools__show_input_state_overlay__summary" comment="Summary of Show input cache overlay in Devtools">Phủ trạng thái nhập hiện tại để gỡ lỗi</string>
+    <string name="devtools__show_spelling_overlay__label" comment="Label of Show spelling overlay in Devtools">Hiện lớp phủ chính tả</string>
+    <string name="devtools__show_spelling_overlay__summary" comment="Summary of Show spelling overlay in Devtools">Phủ kết quả chính tả hiện tại để gỡ lỗi</string>
+    <string name="devtools__show_inline_autofill_overlay__label">Hiện lớp phủ tự động điền nội tuyến</string>
+    <string name="devtools__show_inline_autofill_overlay__summary">Phủ kết quả tự động điền nội tuyến hiện tại để gỡ lỗi</string>
+    <string name="devtools__show_key_touch_boundaries__label" comment="Label of Show key touch boundaries in Devtools">Hiện ranh giới chạm phím</string>
+    <string name="devtools__show_key_touch_boundaries__summary" comment="Summary of Show key touch boundaries in Devtools">Phác thảo ranh giới chạm phím bằng màu đỏ</string>
+    <string name="devtools__show_drag_and_drop_helpers__label" comment="Label of Show drag and drop helpers in Devtools">Hiện trợ giúp kéo &amp; thả</string>
+    <string name="devtools__show_drag_and_drop_helpers__summary" comment="Summary of Show drag and drop helpers in Devtools">Hiển thị các trợ giúp thường ẩn trong màn hình kéo&amp;thả để gỡ lỗi</string>
+    <string name="devtools__clear_udm_internal_database__label" comment="Label of Clear internal user dictionary database in Devtools">Xóa cơ sở dữ liệu từ điển người dùng nội bộ</string>
+    <string name="devtools__clear_udm_internal_database__summary" comment="Summary of Clear internal user dictionary database in Devtools">Xóa tất cả các từ khỏi bảng cơ sở dữ liệu từ điển</string>
+    <string name="devtools__reset_quick_actions_to_default__label">Đặt lại hành động nhanh của Thanh thông minh</string>
+    <string name="devtools__reset_quick_actions_to_default__summary">Đặt lại hành động nhanh của Thanh thông minh về sắp xếp mặc định</string>
+    <string name="devtools__reset_quick_actions_to_default__toast_success">Đã đặt lại thành công hành động nhanh về mặc định</string>
+    <string name="devtools__reset_flag__label" comment="Label of Reset flag preferences in Devtools">Đặt lại cờ "{flag_name}"</string>
+    <string name="devtools__reset_flag_is_ime_set_up__summary" comment="Summary of Reset is IME set up flag in Devtools">Hành động gỡ lỗi để hiển thị lại màn hình thiết lập</string>
+    <string name="devtools__test_crash_report__label" comment="Label of Test Crash Report in Devtools">Kiểm tra màn hình báo cáo sự cố</string>
+    <string name="devtools__test_crash_report__summary" comment="Summary of Test Crash Report in Devtools">Hành động gỡ lỗi để cố ý tạo ra sự cố</string>
+    <string name="devtools__group_ime_window_tools__title" comment="Title of IME window tools group in Devtools">Công cụ cửa sổ IME</string>
+    <string name="devtools__show_window_resize_handle_boundaries__label">Hiện ranh giới tay cầm thay đổi kích thước cửa sổ</string>
+    <string name="devtools__show_window_resize_handle_boundaries__summary">Hiển thị ranh giới tay cầm thay đổi kích thước cửa sổ để gỡ lỗi</string>
+    <string name="devtools__reset_window_config__label">Đặt lại cấu hình cửa sổ</string>
+    <string name="devtools__reset_window_config__summary">Đặt lại cấu hình cửa sổ (chế độ cố định/nổi, đệm, lề) về mặc định</string>
+    <string name="devtools__reset_window_config__toast_success">Đã đặt lại thành công cấu hình cửa sổ về mặc định</string>
+    <string name="devtools__reset_window_config__toast_failure">Không đặt lại được cấu hình cửa sổ về mặc định: {message}</string>
+    <string name="devtools__group_android__title" comment="Title of Android group in Devtools">Công cụ hệ thống Android</string>
+    <string name="devtools__android_settings_global__title" comment="Title of Android settings (global) screen">Cài đặt Android toàn cục</string>
+    <string name="devtools__android_settings_secure__title" comment="Title of Android settings (secure) screen">Cài đặt Android bảo mật</string>
+    <string name="devtools__android_settings_system__title" comment="Title of Android settings (system) screen">Cài đặt Android hệ thống</string>
+    <string name="devtools__android_locales__title" comment="Title of Android locales screen">Ngôn ngữ hệ thống</string>
+    <string name="devtools__debuglog__title">Nhật ký gỡ lỗi</string>
+    <string name="devtools__debuglog__copied_to_clipboard">Đã sao chép nhật ký gỡ lỗi vào bảng nháp</string>
+    <string name="devtools__debuglog__copy_log">Sao chép nhật ký</string>
+    <string name="devtools__debuglog__copy_for_github">Sao chép nhật ký (định dạng GitHub)</string>
+    <string name="devtools__debuglog__loading">Đang tải…</string>
+
+    <!-- Extension strings -->
+    <string name="ext__home__title">Tiện ích &amp; bổ trợ</string>
+    <string name="ext__list__ext_theme">Tiện ích chủ đề</string>
+    <string name="ext__list__ext_keyboard">Tiện ích bàn phím</string>
+    <string name="ext__list__ext_languagepack">Tiện ích gói ngôn ngữ</string>
+    <string name="ext__meta__authors">Tác giả</string>
+    <string name="ext__meta__components">Thành phần đi kèm</string>
+    <string name="ext__meta__components_theme">Chủ đề đi kèm</string>
+    <string name="ext__meta__components_language_pack">Gói ngôn ngữ đi kèm</string>
+    <string name="ext__meta__components_none_found">Kho lưu trữ tiện ích này không chứa thành phần đi kèm nào.</string>
+    <string name="ext__meta__description">Mô tả</string>
+    <string name="ext__meta__homepage">Trang chủ</string>
+    <string name="ext__meta__id">ID</string>
+    <string name="ext__meta__issue_tracker">Trình theo dõi vấn đề</string>
+    <string name="ext__meta__keywords">Từ khóa</string>
+    <string name="ext__meta__label">Nhãn</string>
+    <string name="ext__meta__license">Giấy phép</string>
+    <string name="ext__meta__maintainers">Người bảo trì</string>
+    <string name="ext__meta__maintainers_by">Bởi: {maintainers}</string>
+    <string name="ext__meta__title">Tiêu đề</string>
+    <string name="ext__meta__version">Phiên bản</string>
+    <string name="ext__error__not_found_title">Không tìm thấy tiện ích</string>
+    <string name="ext__error__not_found_description">Không tìm thấy tiện ích nào có ID "{id}".</string>
+    <string name="ext__editor__title_create_any">Tạo tiện ích</string>
+    <string name="ext__editor__title_create_keyboard">Tạo tiện ích bàn phím</string>
+    <string name="ext__editor__title_create_theme">Tạo tiện ích chủ đề</string>
+    <string name="ext__editor__title_edit_any">Sửa tiện ích</string>
+    <string name="ext__editor__title_edit_keyboard">Sửa tiện ích bàn phím</string>
+    <string name="ext__editor__title_edit_theme">Sửa tiện ích chủ đề</string>
+    <string name="ext__editor__metadata__title">Quản lý siêu dữ liệu</string>
+    <string name="ext__editor__metadata__title_invalid">Siêu dữ liệu không hợp lệ</string>
+    <string name="ext__editor__metadata__message_invalid">Siêu dữ liệu cho tiện ích này không hợp lệ, vui lòng kiểm tra trình chỉnh sửa siêu dữ liệu để biết chi tiết!</string>
+    <string name="ext__editor__dependencies__title">Quản lý phụ thuộc</string>
+    <string name="ext__editor__files__title">Quản lý tệp lưu trữ</string>
+    <string name="ext__editor__files__type_fonts">Phông chữ</string>
+    <string name="ext__editor__files__type_images">Hình ảnh</string>
+    <string name="ext__editor__create_component__title">Tạo thành phần</string>
+    <string name="ext__editor__create_component__title_theme">Tạo chủ đề</string>
+    <string name="ext__editor__create_component__from_empty">Trống</string>
+    <string name="ext__editor__create_component__from_existing">Từ hiện có</string>
+    <string name="ext__editor__create_component__from_empty_warning">Việc tạo và cấu hình một thành phần trống có thể khó khăn nếu bạn mới sử dụng {app_name} hoặc nếu bạn không quen với các chi tiết cụ thể. Hãy cân nhắc sao chép một thành phần hiện có và sửa đổi theo ý bạn nếu rơi vào trường hợp đó.</string>
+    <string name="ext__editor__edit_component__title">Sửa thành phần</string>
+    <string name="ext__editor__edit_component__title_theme">Sửa thành phần chủ đề</string>
+    <string name="ext__export__success">Đã xuất tiện ích thành công!</string>
+    <string name="ext__export__failure">Không xuất được tiện ích: {error_message}</string>
+    <string name="ext__import__success">Đã nhập tiện ích thành công!</string>
+    <string name="ext__import__failure">Không nhập được tiện ích: {error_message}</string>
+    <string name="ext__import__ext_any" comment="Title of Importer screen for import of any supported VStuKeyboard extension">Nhập tiện ích</string>
+    <string name="ext__import__ext_keyboard" comment="Title of Importer screen for keyboard extension import">Nhập tiện ích bàn phím</string>
+    <string name="ext__import__ext_theme" comment="Title of Importer screen for theme extension import">Nhập tiện ích chủ đề</string>
+    <string name="ext__import__ext_languagepack" comment="Title of Importer screen for language pack extension import">Nhập tiện ích gói ngôn ngữ</string>
+    <string name="ext__import__file_skip" comment="Label when a file cannot be imported in the current context. The actual reason string is in a separate text view below this string.">Tệp không thể được nhập. Lý do:</string>
+    <string name="ext__import__file_skip_unsupported" comment="Reason string when file is unsupported">Loại tệp không được hỗ trợ hoặc không nhận dạng được.</string>
+    <string name="ext__import__file_skip_ext_core" comment="Reason string when ext has core extension ID">Không thể thay thế hoặc cập nhật các gói tiện ích mặc định được cung cấp kèm tài sản lõi của ứng dụng. Hãy cân nhắc cập nhật chính ứng dụng nếu bạn định sử dụng phiên bản mới hơn của gói tiện ích lõi.</string>
+    <string name="ext__import__file_skip_ext_corrupted" comment="Reason string when file seems to be ext but is corrupted">Tệp có vẻ là kho lưu trữ tiện ích nhưng phân tích dữ liệu lưu trữ thất bại. Có thể kho lưu trữ bị hỏng hoặc tệp này hoàn toàn không phải là tiện ích.</string>
+    <string name="ext__import__file_skip_ext_incorrect_type" comment="Reason string when file is of incorrect extension serial type">Yêu cầu kho lưu trữ tiện ích có loại tuần tự "{expected_serial_type}" nhưng lại là "{actual_serial_type}".</string>
+    <string name="ext__import__file_skip_ext_not_supported" comment="Reason string when file is loaded in incorrect context">Yêu cầu tệp phương tiện (hình ảnh, âm thanh, phông chữ, v.v.) nhưng lại tìm thấy kho lưu trữ tiện ích.</string>
+    <string name="ext__import__file_skip_media_not_supported" comment="Reason string when file is loaded in incorrect context">Yêu cầu kho lưu trữ tiện ích nhưng lại tìm thấy tệp phương tiện (hình ảnh, âm thanh, phông chữ, v.v.).</string>
+    <string name="ext__import__error_unexpected_exception" comment="Label when an error occurred during import. The error message will be appended below this text view">Đã xảy ra lỗi không mong muốn trong quá trình nhập. Các chi tiết sau đã được cung cấp:</string>
+    <string name="ext__validation__enter_package_name">Vui lòng nhập tên gói</string>
+    <string name="ext__validation__error_package_name">Tên gói không khớp với biểu thức chính quy {id_regex}</string>
+    <string name="ext__validation__enter_version">Vui lòng nhập phiên bản</string>
+    <string name="ext__validation__enter_title">Vui lòng nhập tiêu đề</string>
+    <string name="ext__validation__enter_maintainer">Vui lòng nhập ít nhất một người bảo trì hợp lệ</string>
+    <string name="ext__validation__enter_license">Vui lòng nhập mã định danh giấy phép</string>
+    <string name="ext__validation__enter_component_id">Vui lòng nhập ID thành phần</string>
+    <string name="ext__validation__error_component_id">Vui lòng nhập ID thành phần khớp với {component_id_regex}</string>
+    <string name="ext__validation__enter_component_label">Vui lòng nhập nhãn thành phần</string>
+    <string name="ext__validation__hint_component_label_to_long">Nhãn thành phần của bạn khá dài, có thể bị cắt xén trong giao diện</string>
+    <string name="ext__validation__error_author">Vui lòng nhập ít nhất một tác giả hợp lệ</string>
+    <string name="ext__validation__error_stylesheet_path_blank">Đường dẫn bảng định kiểu không được để trống</string>
+    <string name="ext__validation__error_stylesheet_path">Vui lòng nhập đường dẫn bảng định kiểu hợp lệ khớp với {stylesheet_path_regex}</string>
+    <string name="ext__validation__enter_property">Vui lòng nhập tên biến</string>
+    <string name="ext__validation__error_property">Vui lòng nhập tên biến hợp lệ khớp với {variable_name_regex}</string>
+    <string name="ext__validation__enter_color">Vui lòng nhập chuỗi màu</string>
+    <string name="ext__validation__error_color">Vui lòng nhập chuỗi màu hợp lệ</string>
+    <string name="ext__validation__enter_dp_size">Vui lòng nhập kích thước dp</string>
+    <string name="ext__validation__enter_valid_number">Vui lòng nhập một số hợp lệ</string>
+    <string name="ext__validation__enter_positive_number">Vui lòng nhập một số dương (>=0)</string>
+    <string name="ext__validation__enter_percent_size">Vui lòng nhập kích thước phần trăm</string>
+    <string name="ext__validation__enter_number_between_0_100">Vui lòng nhập một số dương từ 0 đến 100</string>
+    <string name="ext__validation__hint_value_above_50_percent">Bất kỳ giá trị nào trên 50% sẽ hoạt động như thể bạn đặt 50%, hãy cân nhắc giảm kích thước phần trăm của bạn</string>
+    <string name="ext__update_box__internet_permission_hint">Vì ứng dụng này không có quyền Internet, việc cập nhật cho các tiện ích đã cài đặt phải được kiểm tra thủ công.</string>
+    <string name="ext__update_box__search_for_updates">Tìm kiếm Bản cập nhật</string>
+    <string name="ext__addon_management_box__managing_placeholder">Đang quản lý {extensions}</string>
+    <string name="ext__addon_management_box__addon_manager_info">Tất cả các tác vụ liên quan đến nhập, xuất, tạo, tùy chỉnh và gỡ bỏ tiện ích có thể được xử lý thông qua trình quản lý bổ trợ tập trung.</string>
+    <string name="ext__addon_management_box__go_to_page">Đi tới {ext_home_title}</string>
+    <string name="ext__home__info">Bạn có thể tải xuống và cài đặt các tiện ích từ Cửa hàng Tiện ích VStuKeyboard hoặc nhập bất kỳ tệp tiện ích nào bạn đã tải về từ internet.</string>
+    <string name="ext__home__visit_store">Truy cập Cửa hàng Tiện ích</string>
+    <string name="ext__home__manage_extensions">Quản lý tiện ích đã cài đặt</string>
+    <string name="ext__list__view_details">Xem chi tiết</string>
+    <string name="ext__check_updates__title">Kiểm tra Bản cập nhật</string>
+
+    <!-- Action strings -->
+    <string name="action__add">Thêm</string>
+    <string name="action__apply">Áp dụng</string>
+    <string name="action__back_up">Sao lưu</string>
     <string name="action__cancel">Hủy</string>
-    <string name="action__save">Lưu</string>
+    <string name="action__create">Tạo</string>
+    <string name="action__default">Mặc định</string>
     <string name="action__delete">Xóa</string>
-</resources>
+    <string name="action__delete_confirm_title">Xác nhận xóa</string>
+    <string name="action__delete_confirm_message">Bạn có chắc chắn muốn xóa "{name}" không? Hành động này không thể hoàn tác sau khi thực hiện.</string>
+    <string name="action__reset">Đặt lại</string>
+    <string name="action__reset_confirm_title">Xác nhận đặt lại</string>
+    <string name="action__reset_confirm_message">Bạn có chắc chắn muốn đặt lại "{name}" không? Hành động này không thể hoàn tác sau khi thực hiện.</string>
+    <string name="action__discard">Hủy bỏ</string>
+    <string name="action__discard_confirm_title">Các thay đổi chưa được lưu</string>
+    <string name="action__discard_confirm_message">Bạn có chắc chắn muốn hủy bỏ các thay đổi chưa được lưu không? Hành động này không thể hoàn tác sau khi thực hiện.</string>
+    <string name="action__edit">Sửa</string>
+    <string name="action__export">Xuất</string>
+    <string name="action__export_file">Nhập tệp</string>
+    <string name="action__export_files">Nhập các tệp</string>
+    <string name="action__import">Nhập</string>
+    <string name="action__import_file">Nhập tệp</string>
+    <string name="action__import_files">Nhập các tệp</string>
+    <string name="action__no">Không</string>
+    <string name="action__ok">OK</string>
+    <string name="action__done">Xong</string>
+    <string name="action__restore">Khôi phục</string>
+    <string name="action__save">Lưu</string>
+    <string name="action__select">Chọn</string>
+    <string name="action__select_dir">Chọn thư mục</string>
+    <string name="action__select_dirs">Chọn các thư mục</string>
+    <string name="action__select_file">Chọn tệp</string>
+    <string name="action__select_files">Chọn các tệp</string>
+    <string name="action__yes">Có</string>
+
+    <!-- Error strings (generic) -->
+    <string name="error__title">Lỗi</string>
+    <string name="error__details">Chi tiết</string>
+    <string name="error__invalid">Không hợp lệ</string>
+    <string name="error__snackbar_message">Đã xảy ra sự cố</string>
+    <string name="error__snackbar_message_template">Đã xảy ra sự cố: {error_message}</string>
+
+    <!-- General strings -->
+    <string name="general__example_given" comment="This string is used where an example will be inserted in the {example} block. When translating, use the abbreviation used in your language for 'example given'.">ví dụ: {example}</string>
+    <string name="general__no_browser_app_found_for_url">Không tìm thấy ứng dụng trình duyệt nào để xử lý URL {url}</string>
+    <string name="general__select_dropdown_value_placeholder">- chọn -</string>
+    <string name="general__unlimited">Không giới hạn</string>
+    <string name="general__file_name">Tên tệp</string>
+    <string name="general__properties">Thuộc tính</string>
+    <string name="general__auto" comment="Generic shorthand for 'Automatic' value">Tự động</string>
+
+    <!-- Screen orientation strings -->
+    <string name="screen_orientation__portrait">Dọc</string>
+    <string name="screen_orientation__landscape">Ngang</string>
+    <string name="screen_orientation__vertical">Dọc</string>
+    <string name="screen_orientation__horizontal">Ngang</string>
+
+    <!-- State strings -->
+    <string name="state__disabled">Tắt</string>
+    <string name="state__enabled">Bật</string>
+    <string name="state__no_dir_selected">Chưa chọn thư mục</string>
+    <string name="state__no_dirs_selected">Chưa chọn thư mục nào</string>
+    <string name="state__no_file_selected">Chưa chọn tệp</string>
+    <string name="state__no_files_selected">Chưa chọn tệp nào</string>
+
+    <!-- Enum label and description strings -->
+    <string name="enum__candidates_display_mode__classic" comment="Enum value label">Cổ điển (3 cột)</string>
+    <string name="enum__candidates_display_mode__dynamic" comment="Enum value label">Độ rộng động</string>
+    <string name="enum__candidates_display_mode__dynamic_scrollable" comment="Enum value label">Độ rộng động &amp; có thể cuộn</string>
+
+    <string name="enum__capitalization_behavior__capslock_by_double_tap" comment="Enum value label">Bật Capslock bằng cách nhấn đúp phím shift</string>
+    <string name="enum__capitalization_behavior__capslock_by_cycle" comment="Enum value label">Chuyển sang bước viết hoa tiếp theo mỗi lần nhấn phím shift</string>
+
+    <string name="enum__clipboard_sync_behavior__no_events" comment="Enum value label">Không sự kiện nào</string>
+    <string name="enum__clipboard_sync_behavior__no_events__description" comment="Enum value description">Không có sự kiện nào được đồng bộ theo hướng này. Ở chế độ này, đồng bộ loại trừ nội dung văn bản.</string>
+    <string name="enum__clipboard_sync_behavior__only_clear_events" comment="Enum value label">Chỉ sự kiện xóa</string>
+    <string name="enum__clipboard_sync_behavior__only_clear_events__description" comment="Enum value description">Chỉ các sự kiện xóa dữ liệu clip mới được đồng bộ theo hướng này. Ở chế độ này, đồng bộ loại trừ nội dung văn bản.</string>
+    <string name="enum__clipboard_sync_behavior__only_set_events" comment="Enum value label">Chỉ sự kiện thiết lập</string>
+    <string name="enum__clipboard_sync_behavior__only_set_events__description" comment="Enum value description">Chỉ các sự kiện thiết lập dữ liệu clip mới được đồng bộ theo hướng này. Ở chế độ này, đồng bộ bao gồm nội dung văn bản.</string>
+    <string name="enum__clipboard_sync_behavior__all_events" comment="Enum value label">Tất cả sự kiện</string>
+    <string name="enum__clipboard_sync_behavior__all_events__description" comment="Enum value description">Cả hai sự kiện thiết lập và xóa dữ liệu clip đều được đồng bộ theo hướng này. Ở chế độ này, đồng bộ bao gồm nội dung văn bản.</string>
+
+    <string name="enum__color_representation__hex" comment="Enum value label">Thập lục phân</string>
+    <string name="enum__color_representation__rgb" comment="Enum value label">Đỏ Lục Lam</string>
+    <string name="enum__color_representation__hsv" comment="Enum value label">Sắc thái Độ bão hòa Giá trị</string>
+
+    <string name="enum__display_kbd_after_dialogs__always" comment="Enum value label">Luôn hiển thị</string>
+    <string name="enum__display_kbd_after_dialogs__always__description" comment="Enum value description">Luôn hiển thị bàn phím sau khi đóng bất kỳ hộp thoại chỉnh sửa nào</string>
+    <string name="enum__display_kbd_after_dialogs__never" comment="Enum value label">Không bao giờ hiển thị</string>
+    <string name="enum__display_kbd_after_dialogs__never__description" comment="Enum value description">Không bao giờ hiển thị bàn phím sau khi đóng bất kỳ hộp thoại chỉnh sửa nào</string>
+    <string name="enum__display_kbd_after_dialogs__remember" comment="Enum value label">Nhớ trạng thái cuối</string>
+    <string name="enum__display_kbd_after_dialogs__remember__description" comment="Enum value description">Chỉ hiển thị bàn phím sau khi đóng bất kỳ hộp thoại chỉnh sửa nào nếu trước đó nó đang hiển thị</string>
+
+    <string name="enum__display_language_names_in__system_locale" comment="Enum value label">Ngôn ngữ hệ thống</string>
+    <string name="enum__display_language_names_in__system_locale__description" comment="Enum value description">Tên ngôn ngữ trên toàn bộ ứng dụng và giao diện bàn phím được hiển thị bằng ngôn ngữ được đặt cho toàn bộ thiết bị</string>
+    <string name="enum__display_language_names_in__native_locale" comment="Enum value label">Ngôn ngữ bản địa</string>
+    <string name="enum__display_language_names_in__native_locale__description" comment="Enum value description">Tên ngôn ngữ trên toàn bộ ứng dụng và giao diện bàn phím được hiển thị bằng chính ngôn ngữ đó</string>
+
+    <string name="enum__emoji_history_update_strategy__auto_sort_prepend" comment="Enum value label">Tự động sắp xếp (thêm vào đầu)</string>
+    <string name="enum__emoji_history_update_strategy__auto_sort_prepend__description" comment="Enum value description">Tự động sắp xếp lại biểu tượng khi sử dụng biểu tượng. Biểu tượng mới được thêm vào đầu.</string>
+    <string name="enum__emoji_history_update_strategy__auto_sort_append" comment="Enum value label">Tự động sắp xếp (thêm vào cuối)</string>
+    <string name="enum__emoji_history_update_strategy__auto_sort_append__description" comment="Enum value description">Tự động sắp xếp lại biểu tượng khi sử dụng biểu tượng. Biểu tượng mới được thêm vào cuối.</string>
+    <string name="enum__emoji_history_update_strategy__manual_sort_prepend" comment="Enum value label">Sắp xếp thủ công (thêm vào đầu)</string>
+    <string name="enum__emoji_history_update_strategy__manual_sort_prepend__description" comment="Enum value description">Không tự động sắp xếp lại biểu tượng khi sử dụng. Biểu tượng mới được thêm vào đầu.</string>
+    <string name="enum__emoji_history_update_strategy__manual_sort_append" comment="Enum value label">Sắp xếp thủ công (thêm vào cuối)</string>
+    <string name="enum__emoji_history_update_strategy__manual_sort_append__description" comment="Enum value description">Không tự động sắp xếp lại biểu tượng khi sử dụng. Biểu tượng mới được thêm vào cuối.</string>
+
+    <string name="enum__emoji_skin_tone__default" comment="Enum value label">{emoji} Tông màu da mặc định</string>
+    <string name="enum__emoji_skin_tone__light_skin_tone" comment="Enum value label">{emoji} Tông màu da sáng</string>
+    <string name="enum__emoji_skin_tone__medium_light_skin_tone" comment="Enum value label">{emoji} Tông màu da sáng vừa</string>
+    <string name="enum__emoji_skin_tone__medium_skin_tone" comment="Enum value label">{emoji} Tông màu da trung bình</string>
+    <string name="enum__emoji_skin_tone__medium_dark_skin_tone" comment="Enum value label">{emoji} Tông màu da tối vừa</string>
+    <string name="enum__emoji_skin_tone__dark_skin_tone" comment="Enum value label">{emoji} Tông màu da tối</string>
+
+    <string name="enum__emoji_hair_style__default" comment="Enum value label">{emoji} Tóc mặc định</string>
+    <string name="enum__emoji_hair_style__red_hair" comment="Enum value label">{emoji} Tóc đỏ</string>
+    <string name="enum__emoji_hair_style__curly_hair" comment="Enum value label">{emoji} Tóc xoăn</string>
+    <string name="enum__emoji_hair_style__white_hair" comment="Enum value label">{emoji} Tóc trắng</string>
+    <string name="enum__emoji_hair_style__bald" comment="Enum value label">{emoji} Hói</string>
+
+    <string name="enum__emoji_suggestion_type__leading_colon">Dấu hai chấm dẫn đầu</string>
+    <string name="enum__emoji_suggestion_type__leading_colon__description" comment="Keep the :emoji_name while translating, this is a syntax guide">Gợi ý biểu tượng bằng cú pháp :tên_biểu_tượng</string>
+    <string name="enum__emoji_suggestion_type__inline_text">Văn bản nội tuyến</string>
+    <string name="enum__emoji_suggestion_type__inline_text__description">Gợi ý biểu tượng đơn giản bằng cách gõ tên biểu tượng như một từ</string>
+
+    <string name="enum__extended_actions_placement__above_candidates" comment="Enum value label">Phía trên ứng viên</string>
+    <string name="enum__extended_actions_placement__above_candidates__description" comment="Enum value description">Đặt hàng hành động mở rộng giữa giao diện ứng dụng và hàng ứng viên</string>
+    <string name="enum__extended_actions_placement__below_candidates" comment="Enum value label">Phía dưới ứng viên</string>
+    <string name="enum__extended_actions_placement__below_candidates__description" comment="Enum value description">Đặt hàng hành động mở rộng giữa hàng ứng viên và bàn phím văn bản</string>
+    <string name="enum__extended_actions_placement__overlay_app_ui" comment="Enum value label">Phủ lên giao diện ứng dụng</string>
+    <string name="enum__extended_actions_placement__overlay_app_ui__description" comment="Enum value description">Đặt hàng hành động mở rộng như một lớp phủ phía trên giao diện ứng dụng, không ảnh hưởng đến chiều cao giao diện bàn phím. Lưu ý rằng vị trí này có thể khiến trường nhập của ứng dụng bị che một phần</string>
+
+    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">Sử dụng bộ rung trực tiếp</string>
+    <string name="enum__haptic_vibration_mode__use_vibrator_directly__description" comment="Enum value description">{app_name} tương tác trực tiếp với bộ rung phần cứng mặc định. Điều này cho phép kiểm soát nhiều hơn về thời lượng và cường độ rung, nhưng rung có thể không mượt và tối ưu bằng cách sử dụng giao diện phản hồi xúc giác</string>
+    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">Sử dụng giao diện phản hồi xúc giác</string>
+    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface__description" comment="Enum value description">{app_name} sử dụng giao diện phản hồi xúc giác để kích hoạt một chuỗi rung xác định trước cho các lần nhấn phím. Điều này có thể hoạt động cực kỳ tốt trên một số thiết bị, nhưng hoàn toàn thất bại hoặc hoạt động rất kém trên các thiết bị khác</string>
+
+    <string name="enum__key_hint_mode__accent_priority" comment="Enum value label">Ưu tiên dấu phụ</string>
+    <string name="enum__key_hint_mode__accent_priority__description" comment="Enum value description">Ký tự ban đầu được chọn sau khi nhấn giữ luôn là dấu phụ chính, hoặc ký hiệu gợi ý nếu không có dấu phụ chính</string>
+    <string name="enum__key_hint_mode__hint_priority" comment="Enum value label">Ưu tiên gợi ý</string>
+    <string name="enum__key_hint_mode__hint_priority__description" comment="Enum value description">Ký tự ban đầu được chọn sau khi nhấn giữ luôn là ký hiệu gợi ý, hoặc dấu phụ chính nếu không có ký hiệu gợi ý</string>
+    <string name="enum__key_hint_mode__smart_priority" comment="Enum value label">Ưu tiên thông minh</string>
+    <string name="enum__key_hint_mode__smart_priority__description" comment="Enum value description">Ký tự ban đầu được chọn sau khi nhấn giữ được quyết định động là dấu phụ chính hoặc ký hiệu gợi ý, dựa trên ngôn ngữ và bố cục hiện tại</string>
+
+    <string name="enum__incognito_display_mode__replace_shared_actions_toggle" comment="Enum value label">Thay thế biểu tượng chuyển đổi hành động dùng chung bằng chỉ báo ẩn danh</string>
+    <string name="enum__incognito_display_mode__display_behind_keyboard" comment="Enum value label">Hiển thị chỉ báo ẩn danh phía sau bàn phím</string>
+
+    <string name="enum__incognito_mode__force_off" comment="Enum value label">Luôn tắt</string>
+    <string name="enum__incognito_mode__force_off__description" comment="Enum value description">Chế độ ẩn danh sẽ luôn bị tắt, bất kể các tùy chọn được truyền từ ứng dụng đích. Hành động nhanh ẩn danh trong Thanh thông minh sẽ không khả dụng với tùy chọn này.</string>
+    <string name="enum__incognito_mode__force_on" comment="Enum value label">Luôn bật</string>
+    <string name="enum__incognito_mode__force_on__description" comment="Enum value description">Chế độ ẩn danh sẽ luôn được bật, bất kể các tùy chọn được truyền từ ứng dụng đích. Hành động nhanh ẩn danh trong Thanh thông minh sẽ không khả dụng với tùy chọn này.</string>
+    <string name="enum__incognito_mode__dynamic_on_off" comment="Enum value label">Động bật/tắt</string>
+    <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">Tùy chọn được khuyến nghị. Chế độ ẩn danh sẽ được bật hoặc tắt động thông qua các tùy chọn được truyền từ ứng dụng đích hoặc bằng cách chuyển đổi thủ công qua hành động nhanh ẩn danh trong Thanh thông minh.</string>
+
+    <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">Phát âm thanh động cho các sự kiện nhập, tùy thuộc vào cài đặt hệ thống</string>
+    <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Luôn phát âm thanh cho các sự kiện nhập, bất kể cài đặt hệ thống</string>
+    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">Rung động cho các sự kiện nhập, tùy thuộc vào cài đặt hệ thống</string>
+    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">Luôn rung cho các sự kiện nhập, bất kể cài đặt hệ thống</string>
+
+    <string name="enum__input_shift_state__unshifted" comment="Enum value label">Chưa shift</string>
+    <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">Shift (thủ công)</string>
+    <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">Shift (tự động)</string>
+    <string name="enum__input_shift_state__caps_lock" comment="Enum value label">Caps lock</string>
+
+    <string name="enum__ime_window_mode__fixed" comment="Enum value label">Cố định</string>
+    <string name="enum__ime_window_mode__floating" comment="Enum value label">Nổi</string>
+
+    <string name="enum__keyboard_mode__characters" comment="Enum value label">Ký tự</string>
+    <string name="enum__keyboard_mode__symbols" comment="Enum value label">Ký hiệu</string>
+    <string name="enum__keyboard_mode__symbols2" comment="Enum value label">Ký hiệu 2</string>
+    <string name="enum__keyboard_mode__numeric" comment="Enum value label">Số</string>
+    <string name="enum__keyboard_mode__numeric_advanced" comment="Enum value label">Số nâng cao</string>
+    <string name="enum__keyboard_mode__phone" comment="Enum value label">Điện thoại</string>
+    <string name="enum__keyboard_mode__phone2" comment="Enum value label">Điện thoại 2</string>
+
+    <string name="enum__landscape_input_ui_mode__never_show" comment="Enum value label">Không bao giờ hiển thị</string>
+    <string name="enum__landscape_input_ui_mode__always_show" comment="Enum value label">Luôn hiển thị</string>
+    <string name="enum__landscape_input_ui_mode__dynamically_show" comment="Enum value label">Hiển thị động</string>
+
+    <string name="enum__shape_corner__top_start" comment="Enum value label">Trên cùng bên đầu</string>
+    <string name="enum__shape_corner__top_end" comment="Enum value label">Trên cùng bên cuối</string>
+    <string name="enum__shape_corner__bottom_end" comment="Enum value label">Dưới cùng bên cuối</string>
+    <string name="enum__shape_corner__bottom_start" comment="Enum value label">Dưới cùng bên đầu</string>
+
+    <string name="enum__smartbar_layout__suggestions_only" comment="Enum value label">Chỉ gợi ý</string>
+    <string name="enum__smartbar_layout__suggestions_only__description" comment="Enum value description">Chỉ hiển thị hàng ứng viên, không có hàng hành động/nút chuyển đổi hay hành động cố định</string>
+    <string name="enum__smartbar_layout__actions_only" comment="Enum value label">Chỉ hành động</string>
+    <string name="enum__smartbar_layout__actions_only__description" comment="Enum value description">Chỉ hiển thị hàng hành động, không có hàng ứng viên hoặc hành động cố định rõ ràng</string>
+    <string name="enum__smartbar_layout__suggestions_action_shared" comment="Enum value label">Gợi ý &amp; Hành động dùng chung</string>
+    <string name="enum__smartbar_layout__suggestions_action_shared__description" comment="Enum value description">Hàng ứng viên và hành động có thể chuyển đổi dùng chung, với hành động cố định</string>
+    <string name="enum__smartbar_layout__suggestions_actions_extended" comment="Enum value label">Gợi ý &amp; Hành động mở rộng</string>
+    <string name="enum__smartbar_layout__suggestions_actions_extended__description" comment="Enum value description">Hàng ứng viên tĩnh và hàng hành động có thể chuyển đổi bổ sung, với hành động cố định</string>
+
+    <string name="enum__snygg_level__basic" comment="Enum value label">Cơ bản</string>
+    <string name="enum__snygg_level__basic__description" comment="Enum value description">Chỉ hiển thị các thuộc tính màu, các thuộc tính và quy tắc được dịch.</string>
+    <string name="enum__snygg_level__advanced" comment="Enum value label">Nâng cao</string>
+    <string name="enum__snygg_level__advanced__description" comment="Enum value description">Tất cả các thuộc tính được hiển thị, các thuộc tính và quy tắc được dịch.</string>
+    <string name="enum__snygg_level__developer" comment="Enum value label">Nhà phát triển</string>
+    <string name="enum__snygg_level__developer__description" comment="Enum value description">Tất cả các thuộc tính được hiển thị, các thuộc tính và quy tắc được hiển thị như được viết trong chính tệp bảng định kiểu.</string>
+
+    <string name="enum__space_bar_mode__nothing" comment="Enum value label">Không nhãn</string>
+    <string name="enum__space_bar_mode__current_language" comment="Enum value label">Ngôn ngữ hiện tại</string>
+    <string name="enum__space_bar_mode__space_bar_key" comment="Enum value label">␣</string>
+
+    <string name="enum__spelling_language_mode__use_system_languages" comment="Enum value label">Sử dụng ngôn ngữ hệ thống</string>
+    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Sử dụng kiểu con bàn phím</string>
+
+    <string name="enum__swipe_action__no_action" comment="Enum value label">Không hành động</string>
+    <string name="enum__swipe_action__cycle_to_previous_keyboard_mode" comment="Enum value label">Chuyển sang chế độ bàn phím trước đó</string>
+    <string name="enum__swipe_action__cycle_to_next_keyboard_mode" comment="Enum value label">Chuyển sang chế độ bàn phím tiếp theo</string>
+    <string name="enum__swipe_action__delete_character" comment="Enum value label">Xóa ký tự trước con trỏ</string>
+    <string name="enum__swipe_action__delete_characters_precisely" comment="Enum value label">Xóa chính xác các ký tự</string>
+    <string name="enum__swipe_action__delete_word" comment="Enum value label">Xóa từ trước con trỏ</string>
+    <string name="enum__swipe_action__delete_words_precisely" comment="Enum value label">Xóa chính xác các từ</string>
+    <string name="enum__swipe_action__hide_keyboard" comment="Enum value label">Ẩn bàn phím</string>
+    <string name="enum__swipe_action__insert_space" comment="Enum value label">Chèn dấu cách</string>
+    <string name="enum__swipe_action__move_cursor_up" comment="Enum value label">Di chuyển con trỏ lên</string>
+    <string name="enum__swipe_action__move_cursor_down" comment="Enum value label">Di chuyển con trỏ xuống</string>
+    <string name="enum__swipe_action__move_cursor_left" comment="Enum value label">Di chuyển con trỏ sang trái</string>
+    <string name="enum__swipe_action__move_cursor_right" comment="Enum value label">Di chuyển con trỏ sang phải</string>
+    <string name="enum__swipe_action__move_cursor_start_of_line" comment="Enum value label">Di chuyển con trỏ đến đầu dòng</string>
+    <string name="enum__swipe_action__move_cursor_end_of_line" comment="Enum value label">Di chuyển con trỏ đến cuối dòng</string>
+    <string name="enum__swipe_action__move_cursor_start_of_page" comment="Enum value label">Di chuyển con trỏ đến đầu trang</string>
+    <string name="enum__swipe_action__move_cursor_end_of_page" comment="Enum value label">Di chuyển con trỏ đến cuối trang</string>
+    <string name="enum__swipe_action__switch_to_clipboard_context" comment="Enum value label">Mở trình quản lý/lịch sử bảng nháp</string>
+    <string name="enum__swipe_action__switch_to_media_context" comment="Enum value label">Mở bảng biểu tượng cảm xúc</string>
+    <string name="enum__swipe_action__shift" comment="Enum value label">Shift</string>
+    <string name="enum__swipe_action__redo" comment="Enum value label">Làm lại</string>
+    <string name="enum__swipe_action__undo" comment="Enum value label">Hoàn tác</string>
+    <string name="enum__swipe_action__select_characters_precisely" comment="Enum value label">Chọn chính xác các ký tự</string>
+    <string name="enum__swipe_action__select_words_precisely" comment="Enum value label">Chọn chính xác các từ</string>
+    <string name="enum__swipe_action__show_input_method_picker" comment="Enum value label">Hiển thị bộ chọn phương thức nhập</string>
+    <string name="enum__swipe_action__switch_to_prev_keyboard" comment="Enum value label">Chuyển sang bàn phím trước đó</string>
+    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Chuyển sang kiểu con trước đó</string>
+    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Chuyển sang kiểu con tiếp theo</string>
+    <string name="enum__swipe_action__toggle_smartbar_visibility" comment="Enum value label">Chuyển đổi hiển thị thanh thông minh</string>
+    <string name="enum__swipe_action__toggle_compact_layout" comment="Enum value label">Chuyển đổi bố cục thu gọn</string>
+
+    <string name="enum__theme_mode__always_day" comment="Enum value label">Luôn ban ngày</string>
+    <string name="enum__theme_mode__always_night" comment="Enum value label">Luôn ban đêm</string>
+    <string name="enum__theme_mode__follow_system" comment="Enum value label">Theo hệ thống</string>
+    <string name="enum__theme_mode__follow_time" comment="Enum value label">Theo thời gian</string>
+
+    <string name="enum__utility_key_action__switch_to_emojis" comment="Enum value label">Chuyển sang biểu tượng cảm xúc</string>
+    <string name="enum__utility_key_action__switch_language" comment="Enum value label">Chuyển ngôn ngữ</string>
+    <string name="enum__utility_key_action__switch_keyboard_app" comment="Enum value label">Chuyển ứng dụng bàn phím</string>
+    <string name="enum__utility_key_action__dynamic_switch_language_emojis" comment="Enum value label">Động: Chuyển sang biểu tượng cảm xúc / Chuyển ngôn ngữ</string>
+
+    <!-- Unit strings (symbols) -->
+    <string name="unit__hours__symbol" translatable="false">{v} giờ</string>
+    <string name="unit__minutes__symbol" translatable="false">{v} phút</string>
+    <string name="unit__seconds__symbol" translatable="false">{v} giây</string>
+    <string name="unit__milliseconds__symbol" translatable="false">{v} ms</string>
+    <string name="unit__percent__symbol" translatable="false">{v}%</string>
+    <string name="unit__display_pixel__symbol" translatable="false">{v} dp</string>
+    <string name="unit__display_pixel_per_seconds__symbol" translatable="false">{v} dp/s</string>
+
+    <string name="sticker_manager__title">Quản lý Sticker</string>
+    <string name="sticker_manager__default_pack_name">Mặc định</string>
+    <string name="sticker_manager__add_new">+ Thêm bộ</string>
+    <string name="sticker_manager__delete_pack_button">Xóa bộ \'%s\'</string>
+    <string name="sticker_manager__empty_state">Bộ này chưa có sticker nào.\nBấm + để tạo mới!</string>
+    <string name="sticker_manager__add_pack_title">Thêm Bộ Sticker Mới</string>
+    <string name="sticker_manager__add_pack_hint">Tên bộ (VD: Meme, Gấu chó...)</string>
+    <string name="sticker_manager__delete_pack_title">Xóa bộ Sticker?</string>
+    <string name="sticker_manager__delete_pack_message">Bạn có chắc muốn xóa bộ \'%s\' và toàn bộ sticker bên trong không?</string>
+    <string name="sticker_manager__save_location_title">Lưu vào bộ nào?</string>
+    <string name="sticker_manager__move_to_pack">Chuyển sang bộ khác...</string>
+    <string name="sticker_manager__delete_sticker">Xóa Sticker</string>
+    <string name="sticker_manager__move_title">Di chuyển Sticker</string>
+    <string name="sticker_manager__move_no_other_packs">Không có bộ nào khác để di chuyển.</string>
+    <string name="sticker_manager__downloading_ai_title">Đang tải dữ liệu AI (Một lần duy nhất)</string>
+    <string name="sticker_manager__processing_title">Đang xử lý...</string>
+    <string name="sticker_manager__processing_message">Trí tuệ nhân tạo đang tách phông nền ⚡</string>
+    <string name="sticker_manager__toast_error">Lỗi xử lý ảnh!</string>
+    <string name="sticker_manager__toast_ai_failed">Tải AI thất bại, hãy thử lại!</string>
+    <string name="sticker_manager__toast_play_services_error">Lỗi Google Play Services!</string>
+
+    <!-- Unit strings (written words) --> <plurals name="unit__hours__written"> <item quantity="one">{v} giờ</item> <item quantity="other">{v} giờ</item> </plurals> <plurals name="unit__minutes__written"> <item quantity="one">{v} phút</item> <item quantity="other">{v} phút</item> </plurals> <plurals name="unit__seconds__written"> <item quantity="one">{v} giây</item> <item quantity="other">{v} giây</item> </plurals> <plurals name="unit__items__written"> <item quantity="one">{v} mục</item> <item quantity="other">{v} mục</item> </plurals> <plurals name="unit__characters__written"> <item quantity="one">{v} ký tự</item> <item quantity="other">{v} ký tự</item> </plurals> <plurals name="unit__candidates__written"> <item quantity="one">{v} ứng viên</item> <item quantity="other">{v} ứng viên</item> </plurals></resources>

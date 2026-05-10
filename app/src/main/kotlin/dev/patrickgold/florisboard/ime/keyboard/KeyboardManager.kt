@@ -1,22 +1,7 @@
-/*
- * Copyright (C) 2021-2025 The FlorisBoard Contributors
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- * http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package dev.patrickgold.florisboard.ime.keyboard
 
 import android.content.Context
+import dev.patrickgold.florisboard.app.settings.VStuUserManager
 import android.icu.lang.UCharacter
 import android.view.KeyEvent
 import android.widget.Toast
@@ -125,6 +110,7 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
 
     init {
         scope.launch(Dispatchers.Main.immediate) {
+            VStuUserManager.loadLocalWordCount(context)
             resources.anyChangedVersion.collectIn(scope) {
                 updateActiveEvaluators {
                     keyboardCache.clear()
@@ -181,8 +167,7 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
             val state = activeState.snapshot()
             val subtype = subtypeManager.activeSubtype
             val mode = state.keyboardMode
-            // We need to reset the snapshot input shift state for non-character layouts, because the shift mechanic
-            // only makes sense for the character layouts.
+
             if (mode != KeyboardMode.CHARACTERS) {
                 state.inputShiftState = InputShiftState.UNSHIFTED
             }
@@ -231,9 +216,6 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         nlpManager.suggest(subtypeManager.activeSubtype, content)
     }
 
-    /**
-     * @return If the language switch should be shown.
-     */
     fun shouldShowLanguageSwitch(): Boolean {
         return subtypeManager.subtypes.size > 1
     }
@@ -283,12 +265,19 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
     }
 
     fun commitCandidate(candidate: SuggestionCandidate) {
+        val selectedWord = candidate.text.toString()
+
         scope.launch {
             candidate.sourceProvider?.notifySuggestionAccepted(subtypeManager.activeSubtype, candidate)
         }
         when (candidate) {
             is ClipboardSuggestionCandidate -> editorInstance.commitClipboardItem(candidate.clipboardItem)
-            else -> editorInstance.commitCompletion(candidate)
+            else -> {
+                editorInstance.commitCompletion(candidate)
+                if (selectedWord.isNotBlank()) {
+                    nlpManager.learnWordAndCombo(selectedWord)
+                }
+            }
         }
     }
 
@@ -296,12 +285,6 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         editorInstance.commitGesture(fixCase(word))
     }
 
-    /**
-     * Changes a word to the current case.
-     * eg if [KeyboardState.isUppercase] is true, abc -> ABC
-     *    if [caps]     is true, abc -> Abc
-     *    otherwise            , abc -> abc
-     */
     fun fixCase(word: String): String {
         return when(activeState.inputShiftState) {
             InputShiftState.CAPS_LOCK -> {
@@ -314,9 +297,6 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         }
     }
 
-    /**
-     * Handles [KeyCode] arrow and move events, behaves differently depending on text selection.
-     */
     fun handleArrow(code: Int, count: Int = 1) = editorInstance.apply {
         val isShiftPressed = activeState.isManualSelectionMode || inputEventDispatcher.isPressed(KeyCode.SHIFT)
         val content = activeContent
@@ -381,9 +361,6 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         }
     }
 
-    /**
-     * Handles a [KeyCode.CLIPBOARD_SELECT] event.
-     */
     private fun handleClipboardSelect() {
         val activeSelection = editorInstance.activeContent.selection
         activeState.isManualSelectionMode = if (activeSelection.isSelectionMode) {
@@ -411,9 +388,6 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         }
     }
 
-    /**
-     * Handles a [KeyCode.DELETE] event.
-     */
     private fun handleBackwardDelete(unit: OperationUnit) {
         if (inputEventDispatcher.isPressed(KeyCode.SHIFT)) {
             return handleForwardDelete(unit)
@@ -427,9 +401,6 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         editorInstance.deleteBackwards(unit)
     }
 
-    /**
-     * Handles a [KeyCode.FORWARD_DELETE] event.
-     */
     private fun handleForwardDelete(unit: OperationUnit) {
         activeState.batchEdit {
             it.isManualSelectionMode = false
@@ -440,9 +411,6 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         editorInstance.deleteForwards(unit)
     }
 
-    /**
-     * Handles a [KeyCode.ENTER] event.
-     */
     private fun handleEnter() {
         val info = editorInstance.activeInfo
         val isShiftPressed = inputEventDispatcher.isPressed(KeyCode.SHIFT)
@@ -466,10 +434,6 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         }
     }
 
-    /**
-     * Handles a [KeyCode.LANGUAGE_SWITCH] event. Also handles if the language switch should cycle
-     * FlorisBoard internal or system-wide.
-     */
     private fun handleLanguageSwitch() {
         when (prefs.keyboard.utilityKeyAction.get()) {
             UtilityKeyAction.DYNAMIC_SWITCH_LANGUAGE_EMOJIS,
@@ -478,9 +442,6 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         }
     }
 
-    /**
-     * Handles a [KeyCode.SHIFT] down event.
-     */
     private fun handleShiftDown(data: KeyData) {
         val prefs = prefs.keyboard.capitalizationBehavior
         when (prefs.get()) {
@@ -506,9 +467,6 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         }
     }
 
-    /**
-     * Handles a [KeyCode.SHIFT] up event.
-     */
     private fun handleShiftUp(data: KeyData) {
         if (activeState.inputShiftState != InputShiftState.CAPS_LOCK && !inputEventDispatcher.isAnyPressed() &&
             !inputEventDispatcher.isUninterruptedEventSequence(data)) {
@@ -516,42 +474,42 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         }
     }
 
-    /**
-     * Handles a [KeyCode.CAPS_LOCK] event.
-     */
     private fun handleCapsLock() {
         activeState.inputShiftState = InputShiftState.CAPS_LOCK
     }
 
-    /**
-     * Handles a [KeyCode.SHIFT] cancel event.
-     */
     private fun handleShiftCancel() {
         activeState.inputShiftState = InputShiftState.UNSHIFTED
     }
 
-    /**
-     * Handles a hardware [KeyEvent.KEYCODE_SPACE] event. Same as [handleSpace],
-     * but skips handling changing to characters keyboard and double space periods.
-     */
     fun handleHardwareKeyboardSpace() {
+        val textBeforeCount = editorInstance.activeContent.textBeforeSelection?.toString() ?: ""
+        if (textBeforeCount.isNotEmpty() && !textBeforeCount.last().isWhitespace()) {
+            VStuUserManager.incrementWordCount(appContext)        }
+
         val candidate = nlpManager.getAutoCommitCandidate()
         candidate?.let { commitCandidate(it) }
-        // Skip handling changing to characters keyboard and double space periods
-        // TODO: this is whether we commit space after selecting candidate. Should be determined by SuggestionProvider
-        if (!subtypeManager.activeSubtype.primaryLocale.supportsAutoSpace &&
-                candidate != null) { /* Do nothing */ } else {
+        if (!subtypeManager.activeSubtype.primaryLocale.supportsAutoSpace && candidate != null) {
+        } else {
             editorInstance.commitText(KeyCode.SPACE.toChar().toString())
         }
     }
 
-    /**
-     * Handles a [KeyCode.SPACE] event. Also handles the auto-correction of two space taps if
-     * enabled by the user.
-     */
     private fun handleSpace(data: KeyData) {
+        val textBeforeCount = editorInstance.activeContent.textBeforeSelection?.toString() ?: ""
+        if (textBeforeCount.isNotEmpty() && !textBeforeCount.last().isWhitespace()) {
+            VStuUserManager.incrementWordCount(appContext)        }
+
         val candidate = nlpManager.getAutoCommitCandidate()
         candidate?.let { commitCandidate(it) }
+
+        if (candidate == null) {
+            val textBefore = editorInstance.activeContent.textBeforeSelection?.toString() ?: ""
+            val lastWord = textBefore.trim().split(Regex("\\s+")).lastOrNull()
+            if (!lastWord.isNullOrBlank()) {
+                nlpManager.learnWordAndCombo(lastWord)
+            }
+        }
         if (prefs.keyboard.spaceBarSwitchesToCharacters.get()) {
             when (activeState.keyboardMode) {
                 KeyboardMode.NUMERIC_ADVANCED,
@@ -559,7 +517,7 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
                 KeyboardMode.SYMBOLS2 -> {
                     activeState.keyboardMode = KeyboardMode.CHARACTERS
                 }
-                else -> { /* Do nothing */ }
+                else -> { }
             }
         }
         if (prefs.correction.doubleSpacePeriod.get()) {
@@ -572,16 +530,12 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
                 }
             }
         }
-        // TODO: this is whether we commit space after selecting candidate. Should be determined by SuggestionProvider
-        if (!subtypeManager.activeSubtype.primaryLocale.supportsAutoSpace &&
-                candidate != null) { /* Do nothing */ } else {
+        if (!subtypeManager.activeSubtype.primaryLocale.supportsAutoSpace && candidate != null) {
+        } else {
             editorInstance.commitText(KeyCode.SPACE.toChar().toString())
         }
     }
 
-    /**
-     * Handles a [KeyCode.TOGGLE_INCOGNITO_MODE] event.
-     */
     private suspend fun handleToggleIncognitoMode() {
         prefs.suggestion.forceIncognitoModeFromDynamic.set(!prefs.suggestion.forceIncognitoModeFromDynamic.get())
         val newState = !activeState.isIncognitoMode
@@ -602,9 +556,6 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         )
     }
 
-    /**
-     * Handles a [KeyCode.TOGGLE_AUTOCORRECT] event.
-     */
     private fun handleToggleAutocorrect() {
         lastToastReference.get()?.cancel()
         lastToastReference = WeakReference(
@@ -612,9 +563,6 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         )
     }
 
-    /**
-     * Handles a [KeyCode.KANA_SWITCHER] event
-     */
     private fun handleKanaSwitch() {
         activeState.batchEdit {
             it.isKanaKata = !it.isKanaKata
@@ -622,9 +570,6 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         }
     }
 
-    /**
-     * Handles a [KeyCode.KANA_HIRA] event
-     */
     private fun handleKanaHira() {
         activeState.batchEdit {
             it.isKanaKata = false
@@ -632,9 +577,6 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         }
     }
 
-    /**
-     * Handles a [KeyCode.KANA_KATA] event
-     */
     private fun handleKanaKata() {
         activeState.batchEdit {
             it.isKanaKata = true
@@ -642,9 +584,6 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         }
     }
 
-    /**
-     * Handles a [KeyCode.KANA_HALF_KATA] event
-     */
     private fun handleKanaHalfKata() {
         activeState.batchEdit {
             it.isKanaKata = true
@@ -652,23 +591,14 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
         }
     }
 
-    /**
-     * Handles a [KeyCode.CHAR_WIDTH_SWITCHER] event
-     */
     private fun handleCharWidthSwitch() {
         activeState.isCharHalfWidth = !activeState.isCharHalfWidth
     }
 
-    /**
-     * Handles a [KeyCode.CHAR_WIDTH_SWITCHER] event
-     */
     private fun handleCharWidthFull() {
         activeState.isCharHalfWidth = false
     }
 
-    /**
-     * Handles a [KeyCode.CHAR_WIDTH_SWITCHER] event
-     */
     private fun handleCharWidthHalf() {
         activeState.isCharHalfWidth = true
     }

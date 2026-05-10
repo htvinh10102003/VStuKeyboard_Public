@@ -1,7 +1,50 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="floris_app_name">VStuKeyboard</string>
     <string name="app_name">VStuKeyboard</string>
+    <!-- Ném đống này vào trong thẻ <resources> -->
+    <string name="settings__home__language_dialog_title">Select Language</string>
+    <string name="settings__home__language_dialog_close">Close</string>
+    <string name="user_profile__sync_stats">Sync &amp; Stats</string>
+    <string name="user_profile__login_desc">Sign in to save Stickers and view typing stats.</string>
+    <string name="user_profile__login_btn">Sign in with Google</string>
+    <string name="user_profile__logout">Sign out</string>
+    <string name="user_profile__words_typed">Words typed</string>
+    <string name="user_profile__stickers">Stickers</string>
+    <string name="user_profile__default_name">VStu User</string>
+    <string name="tier_guest">Guest</string>
+    <string name="tier_standard">Standard</string>
+    <string name="tier_plus">Plus</string>
+    <string name="tier_pro">Pro</string>
 
+    <string name="sub_title">Upgrade VStu Account</string>
+    <string name="sub_current_plan">Your current plan:</string>
+    <string name="sub_limit_label">Used: %1$d / %2$s stickers</string>
+    <string name="sub_unlimited">Unlimited</string>
+    <string name="sub_choose_plan">Choose the plan that fits your needs</string>
+    <string name="sub_price_free">Free</string>
+    <string name="sub_action_current">Current Plan</string>
+    <string name="sub_action_upgrade">Upgrade Now</string>
+    <string name="user_profile__tier_label">Plan</string>
+    <string name="sub_price_standard">Free</string>
+    <string name="sub_price_plus">$3.99</string>
+    <string name="sub_price_pro">$7.49</string>
+    <string name="sub_action_downgrade">Lower Plan</string>
+
+    <string name="feature_limit">Store up to %1$s Stickers</string>
+    <string name="feature_cloud_no">No Cloud Sync</string>
+    <string name="feature_cloud_yes">Permanent Cloud Sync</string>
+    <string name="feature_ads_no">No Ads</string>
+    <string name="feature_ads_yes">Contains Ads</string>
+    <string name="feature_support_std">Standard Support</string>
+    <string name="feature_support_pro">24/7 Priority Support</string>
+    <string name="sticker_sync__title">Syncing Stickers</string>
+    <string name="sticker_sync__desc">Please wait a moment while we download your stickers from the cloud...</string>
+
+    <string name="sticker_limit__dialog_title">Storage Full!</string>
+    <string name="sticker_limit__dialog_desc">You have reached the sticker limit. Watch a short ad to get 1 more slot, or upgrade to Pro for unlimited storage!</string>    <string name="sticker_limit__action_upgrade">Upgrade Now</string>
+    <string name="sticker_limit__action_watch_ad">Watch Ad (+1)</string>
+    <string name="sticker_limit__toast_loading_ad">Loading ad...</string>
+    <string name="sticker_limit__toast_reward_earned">Awesome! You received 1 extra slot.</string>
     <string name="key__phone_pause" comment="Label for the Pause key in the telephone keyboard layout">Pause</string>
     <string name="key__phone_wait" comment="Label for the Wait key in the telephone keyboard layout">Wait</string>
     <string name="key_popup__threedots_alt" comment="Content description for the three-dots icon in a key popup">Three-dot icon. If visible, indicates that more letters can be used if longer pressed.</string>
@@ -129,7 +172,7 @@
     <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when VStuKeyboard is not enabled in the system">VStuKeyboard is not enabled in the system and thus won\'t be available as an input method in the input picker. Click here to resolve this issue.</string>
     <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when VStuKeyboard is not selected as the default keyboard">VStuKeyboard is not selected as the default input method. Click here to resolve this issue.</string>
 
-    <string name="settings__localization__title" comment="Title of languages and Layout screen">Languages &amp; Layouts</string>
+    <string name="settings__localization__title" comment="Title of languages and Layout screen">Layouts keyboard</string>
     <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Display language names in</string>
     <string name="settings__localization__display_keyboard_labels_in_subtype_language" comment="Label of Display keyboard labels in subtype language preference">Display keyboard labels in subtype language</string>
     <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Subtypes</string>
@@ -627,6 +670,28 @@
     <string name="setup__finish_up__description_p1">{app_name} is now enabled in the system and ready to be customized by you.</string>
     <string name="setup__finish_up__description_p2">If you encounter any issues, bugs, crashes or just want to make a suggestion, check out the project repository from the about screen!</string>
     <string name="setup__finish_up__finish_btn">Start Customizing</string>
+
+    <!-- Sticker Manager -->
+    <string name="sticker_manager__title">Sticker Manager</string>
+    <string name="sticker_manager__default_pack_name">Default</string>
+    <string name="sticker_manager__add_new">+ Add pack</string>
+    <string name="sticker_manager__delete_pack_button">Delete \'%s\'</string>
+    <string name="sticker_manager__empty_state">No stickers in this pack yet.\nTap + to create one!</string>
+    <string name="sticker_manager__add_pack_title">Add New Sticker Pack</string>
+    <string name="sticker_manager__add_pack_hint">Pack name (e.g. Meme, Pets...)</string>
+    <string name="sticker_manager__delete_pack_title">Delete Sticker Pack?</string>
+    <string name="sticker_manager__delete_pack_message">Are you sure you want to delete \'%s\' and all stickers inside?</string>
+    <string name="sticker_manager__save_location_title">Save to which pack?</string>
+    <string name="sticker_manager__move_to_pack">Move to another pack...</string>
+    <string name="sticker_manager__delete_sticker">Delete Sticker</string>
+    <string name="sticker_manager__move_title">Move Sticker</string>
+    <string name="sticker_manager__move_no_other_packs">No other packs available to move.</string>
+    <string name="sticker_manager__downloading_ai_title">Downloading AI Data (One-time)</string>
+    <string name="sticker_manager__processing_title">Processing...</string>
+    <string name="sticker_manager__processing_message">AI is removing the background ⚡</string>
+    <string name="sticker_manager__toast_error">Error processing image!</string>
+    <string name="sticker_manager__toast_ai_failed">Failed to download AI model!</string>
+    <string name="sticker_manager__toast_play_services_error">Google Play Services error!</string>
 
     <!-- Physical keyboard -->
     <string name="physical_keyboard__title">Physical keyboard</string>

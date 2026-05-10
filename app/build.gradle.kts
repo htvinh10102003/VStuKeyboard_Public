@@ -11,6 +11,7 @@ plugins {
     alias(libs.plugins.mikepenz.aboutlibraries)
     alias(libs.plugins.kotest)
     alias(libs.plugins.kotlinx.kover)
+    id("com.google.gms.google-services")
 }
 
 val projectMinSdk: String by project
@@ -161,7 +162,8 @@ dependencies {
     implementation(composeBom)
     // testImplementation(composeBom)
     // androidTestImplementation(composeBom)
-
+    implementation(platform("com.google.firebase:firebase-bom:34.13.0"))
+    implementation("com.google.firebase:firebase-analytics")
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.autofill)
@@ -208,6 +210,23 @@ dependencies {
     testImplementation(libs.turbine)
     androidTestImplementation(libs.androidx.test.ext)
     androidTestImplementation(libs.androidx.test.espresso.core)
+    implementation("com.burhanrashid52:photoeditor:3.0.2")
+    implementation("androidx.compose.foundation:foundation:1.6.0")
+    implementation ("androidx.room:room-runtime:2.6.1")
+    implementation ("androidx.room:room-ktx:2.6.1")
+    implementation("com.google.mediapipe:tasks-vision:0.10.14")
+    ksp ("androidx.room:room-compiler:2.6.1")
+    implementation("androidx.appcompat:appcompat:1.6.1")
+    implementation("com.google.mlkit:translate:17.0.2")
+    implementation(platform("com.google.firebase:firebase-bom:33.0.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.android.gms:play-services-auth:21.1.1")
+    implementation("com.google.firebase:firebase-firestore")
+    implementation("com.google.firebase:firebase-storage")
+    implementation("com.google.android.gms:play-services-ads:23.0.0")
+    implementation("io.coil-kt:coil-compose:2.6.0")
+    val billing_version = "7.0.0"
+    implementation("com.android.billingclient:billing-ktx:${billing_version}")
 }
 
 fun getGitCommitHash(short: Boolean = false): Provider<String> {

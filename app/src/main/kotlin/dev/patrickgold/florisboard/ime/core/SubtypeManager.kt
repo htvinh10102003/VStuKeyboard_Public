@@ -1,19 +1,3 @@
-/*
- * Copyright (C) 2021-2025 The FlorisBoard Contributors
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- * http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package dev.patrickgold.florisboard.ime.core
 
 import android.content.Context
@@ -61,9 +45,18 @@ class SubtypeManager(context: Context) {
         prefs.localization.subtypes.asFlow().collectLatestIn(scope) { listRaw ->
             flogDebug { listRaw }
             val list = if (listRaw.isNotBlank()) {
-                SubtypeJsonConfig.decodeFromString<List<Subtype>>(listRaw)
+                val decodedList = SubtypeJsonConfig.decodeFromString<List<Subtype>>(listRaw)
+                if (decodedList.isEmpty()) {
+                    val defaultList = listOf(Subtype.DEFAULT)
+                    persistNewSubtypeList(defaultList)
+                    defaultList
+                } else {
+                    decodedList
+                }
             } else {
-                emptyList()
+                val defaultList = listOf(Subtype.DEFAULT)
+                persistNewSubtypeList(defaultList)
+                defaultList
             }
             subtypes = list
             evaluateActiveSubtype(list)
@@ -76,28 +69,34 @@ class SubtypeManager(context: Context) {
     }
 
     /**
-     * Gets the active subtype and returns it. If the activeSubtypeId points to a non-existent
-     * subtype, this method tries to determine a new active subtype.
-     *
-     * @return The active subtype or null, if the subtype list is empty or no new active subtype
-     *  could be determined.
+     * 🔥 VSTU FIX: KHÓA CHẶT SUBTYPE.
+     * Ngăn chặn Android tự động "smart switch" sang tiếng Anh khi chuyển đổi qua lại giữa các app/ô text.
      */
     private fun evaluateActiveSubtype(list: List<Subtype>) = scope.launch {
         val activeSubtypeId = prefs.localization.activeSubtypeId.get()
-        val subtype = list.find { it.id == activeSubtypeId } ?: list.firstOrNull() ?: Subtype.DEFAULT
+
+        // 1. Tìm xem cái ID đang lưu có trong list không
+        var subtype = list.find { it.id == activeSubtypeId }
+
+        // 2. Nếu không tìm thấy (lỗi, hoặc bị mất), ƯU TIÊN TÌM TIẾNG VIỆT (vi-VN) trong list
+        if (subtype == null) {
+            subtype = list.find { it.primaryLocale.languageTag() == "vi-VN" || it.primaryLocale.language == "vi" }
+        }
+
+        // 3. Nếu list vẫn không có tiếng Việt, thì lấy cái đầu tiên, bí quá thì lấy DEFAULT.
+        if (subtype == null) {
+            subtype = list.firstOrNull() ?: Subtype.DEFAULT
+        }
+
+        // Cập nhật lại ID chuẩn xác
         if (subtype.id != activeSubtypeId) {
             prefs.localization.activeSubtypeId.set(subtype.id)
         }
+
+        // Chốt hạ Active Subtype, không cho phép đổi linh tinh
         activeSubtype = subtype
     }
 
-    /**
-     * Adds a given [subtype] to the subtype list, if it does not exist.
-     *
-     * @param subtype The subtype which should be added.
-     * @return True if the subtype was added, false otherwise. A return value of false indicates
-     *  that the subtype already exists.
-     */
     fun addSubtype(subtype: Subtype): Boolean {
         val subtypeToAdd = subtype.copy(id = System.currentTimeMillis())
         val subtypeList = subtypes
@@ -109,45 +108,20 @@ class SubtypeManager(context: Context) {
         return true
     }
 
-    /**
-     * Gets the currency set from the given subtype and returns it. Falls back to a default one if the subtype does not
-     * exist.
-     *
-     * @return The currency set or a fallback.
-     */
     fun getCurrencySet(subtypeToSearch: Subtype): CurrencySet {
         return keyboardManager.resources.currencySets.value[subtypeToSearch.currencySet] ?: CurrencySet.Fallback
     }
 
-    /**
-     * Gets a subtype by the given [id].
-     *
-     * @param id The id of the subtype you want to get.
-     * @return The subtype or null, if no matching subtype could be found.
-     */
     fun getSubtypeById(id: Long): Subtype? {
         val subtypeList = subtypes
         return subtypeList.find { it.id == id }
     }
 
-    /**
-     * Gets the default system subtype for a given [locale].
-     *
-     * @param locale The locale of the default system subtype to get.
-     * @return The default system locale or null, if no matching default system subtype could be
-     *  found.
-     */
     fun getSubtypePresetForLocale(locale: FlorisLocale): SubtypePreset? {
         val presets = keyboardManager.resources.subtypePresets.value
         return presets.find { it.locale == locale } ?: presets.find { it.locale.language == locale.language }
     }
 
-    /**
-     * Modifies an existing subtype with the newly provided details. In order to determine which
-     * subtype should be updated, the id must be the same.
-     *
-     * @param subtypeToModify The subtype with the new details but same id.
-     */
     fun modifySubtypeWithSameId(subtypeToModify: Subtype) {
         val subtypeList = subtypes
         val index = subtypeList.indexOfFirst { subtypeToModify.id == it.id }
@@ -163,12 +137,6 @@ class SubtypeManager(context: Context) {
         }
     }
 
-    /**
-     * Removes a given [subtypeToRemove]. Nothing happens if the given [subtypeToRemove] does not
-     * exist.
-     *
-     * @param subtypeToRemove The subtype which should be removed.
-     */
     fun removeSubtype(subtypeToRemove: Subtype) {
         val subtypeList = subtypes
         val indexToRemove = subtypeList.indexOf(subtypeToRemove)
@@ -185,11 +153,10 @@ class SubtypeManager(context: Context) {
         }
     }
 
-    /**
-     * Switch to the previous subtype in the subtype list if possible.
-     */
     fun switchToPrevSubtype() = scope.launch {
         val subtypeList = subtypes
+        if (subtypeList.size <= 1) return@launch // Khóa không cho đổi nếu chỉ có 1 ngôn ngữ
+
         val cachedActiveSubtype = activeSubtype
         var triggerNextSubtype = false
         var newActiveSubtype: Subtype = Subtype.DEFAULT
@@ -208,11 +175,10 @@ class SubtypeManager(context: Context) {
         activeSubtype = newActiveSubtype
     }
 
-    /**
-     * Switch to the next subtype in the subtype list if possible.
-     */
     fun switchToNextSubtype() = scope.launch {
         val subtypeList = subtypes
+        if (subtypeList.size <= 1) return@launch // Khóa không cho đổi nếu chỉ có 1 ngôn ngữ
+
         val cachedActiveSubtype = activeSubtype
         var triggerNextSubtype = false
         var newActiveSubtype: Subtype = Subtype.DEFAULT

@@ -1,22 +1,8 @@
-/*
- * Copyright (C) 2021-2025 The FlorisBoard Contributors
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- * http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package dev.patrickgold.florisboard.app.settings
 
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.filled.Extension
@@ -25,14 +11,17 @@ import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.SentimentSatisfiedAlt
 import androidx.compose.material.icons.filled.SmartButton
 import androidx.compose.material.icons.filled.Spellcheck
+import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Keyboard
 import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.LocalNavController
@@ -41,6 +30,7 @@ import dev.patrickgold.florisboard.lib.compose.FlorisScreen
 import dev.patrickgold.florisboard.lib.util.InputMethodUtils
 import dev.patrickgold.jetpref.datastore.model.collectAsState
 import dev.patrickgold.jetpref.datastore.ui.Preference
+import kotlinx.coroutines.launch
 import org.florisboard.lib.compose.FlorisErrorCard
 import org.florisboard.lib.compose.FlorisWarningCard
 import org.florisboard.lib.compose.stringRes
@@ -54,11 +44,17 @@ fun HomeScreen() = FlorisScreen {
     val navController = LocalNavController.current
     val context = LocalContext.current
 
-    content {
-        val isCollapsed by prefs.internal.homeIsBetaToolboxCollapsed.collectAsState()
+    // Biến trạng thái hiển thị Popup
+    var showAppLanguageDialog by remember { mutableStateOf(false) }
 
+    content {
         val isFlorisBoardEnabled by InputMethodUtils.observeIsFlorisboardEnabled(foregroundOnly = true)
         val isFlorisBoardSelected by InputMethodUtils.observeIsFlorisboardSelected(foregroundOnly = true)
+
+        // Móc thẳng vào hệ thống lưu trữ ngôn ngữ của FlorisBoard
+        val appLangPref = prefs.other.settingsLanguage
+        val currentLang by appLangPref.collectAsState()
+
         if (!isFlorisBoardEnabled) {
             FlorisErrorCard(
                 modifier = Modifier.padding(8.dp),
@@ -75,36 +71,15 @@ fun HomeScreen() = FlorisScreen {
             )
         }
 
-        /*Card(modifier = Modifier.padding(8.dp)) {
-            Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = "Welcome to the 0.4 alpha series!",
-                        style = MaterialTheme.typography.subtitle1,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Spacer(modifier = Modifier.weight(1.0f))
-                    IconButton(onClick = { this@content.prefs.internal.homeIsBetaToolboxCollapsed.set(!isCollapsed) }) {
-                        Icon(
-                            painter = painterResource(if (isCollapsed) {
-                                R.drawable.ic_keyboard_arrow_down
-                            } else {
-                                R.drawable.ic_keyboard_arrow_up
-                            }),
-                            contentDescription = null,
-                        )
-                    }
-                }
-                if (!isCollapsed) {
-                    Text("0.4 will be quite a big release and finally work on adding support for word suggestion and inline autocorrect within the keyboard UI, at first for Latin-based languages. Additionally general improvements and bug fixes will also be made.\n")
-                    Text("Currently the alpha releases are preparations for the suggestions implementation and general improvements and bug fixes.\n")
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Text("Note that this release does not contain support for word suggestions (will show the current word plus numbers as a placeholder).", color = Color.Red)
-                    Text("Please DO NOT file an issue for this. It is already more than known and a major goal for implementation in 0.4.0. Thank you!\n")
-                    Spacer(modifier = Modifier.height(16.dp))
-                }
-            }
-        }*/
+        // 🔥 1. CHÈN THẺ ĐĂNG NHẬP (USER PROFILE CARD) VÀO ĐÂY
+        UserProfileCard(onNavigateToSub = { navController.navigate(Routes.Settings.Subscription) })
+        Preference(
+            icon = Icons.Default.Translate,
+            title = stringRes(R.string.pref__other__settings_language__label),
+            onClick = { showAppLanguageDialog = true },
+        )
+
+        // 🔥 2. ĐÃ PHỤC HỒI LẠI TOÀN BỘ CÁC NÚT CÀI ĐẶT CỦA ÔNG
         Preference(
             icon = Icons.Default.Language,
             title = stringRes(R.string.settings__localization__title),
@@ -146,6 +121,11 @@ fun HomeScreen() = FlorisScreen {
             onClick = { navController.navigate(Routes.Settings.Media) },
         )
         Preference(
+            icon = Icons.Outlined.PhotoLibrary,
+            title = stringRes(R.string.sticker_manager__title),
+            onClick = { navController.navigate(Routes.Settings.StickerManager) },
+        )
+        Preference(
             icon = Icons.Outlined.Build,
             title = stringRes(R.string.settings__other__title),
             onClick = { navController.navigate(Routes.Settings.Other) },
@@ -155,5 +135,54 @@ fun HomeScreen() = FlorisScreen {
             title = stringRes(R.string.about__title),
             onClick = { navController.navigate(Routes.Settings.About) },
         )
+
+        // ===============================================
+        // HỘP THOẠI ĐỔI NGÔN NGỮ (ĐÃ FIX HARDCODE THÀNH STRINGRES)
+        // ===============================================
+        if (showAppLanguageDialog) {
+            val coroutineScope = rememberCoroutineScope()
+
+            AlertDialog(
+                onDismissRequest = { showAppLanguageDialog = false },
+                title = { Text(stringRes(R.string.settings__home__language_dialog_title), fontWeight = FontWeight.Bold) },
+                text = {
+                    Column {
+                        // Tên ngôn ngữ giữ nguyên tên gốc (tiếng Anh/Việt) cho user dễ chọn
+                        LanguageOption("Auto", currentLang == "auto") {
+                            coroutineScope.launch { appLangPref.set("auto") }
+                            showAppLanguageDialog = false
+                        }
+                        LanguageOption("English", currentLang == "en") {
+                            coroutineScope.launch { appLangPref.set("en") }
+                            showAppLanguageDialog = false
+                        }
+                        LanguageOption("Tiếng Việt", currentLang == "vi") {
+                            coroutineScope.launch { appLangPref.set("vi") }
+                            showAppLanguageDialog = false
+                        }
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = { showAppLanguageDialog = false }) {
+                        Text(stringRes(R.string.settings__home__language_dialog_close))
+                    }
+                }
+            )
+        }
+    }
+}
+
+@Composable
+fun LanguageOption(text: String, isSelected: Boolean, onClick: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(vertical = 12.dp)
+    ) {
+        RadioButton(selected = isSelected, onClick = onClick)
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(text = text, fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal)
     }
 }

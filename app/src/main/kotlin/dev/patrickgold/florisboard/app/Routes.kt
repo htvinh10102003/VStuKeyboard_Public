@@ -98,6 +98,8 @@ inline fun <reified T : Any> NavGraphBuilder.composableWithDeepLink(
 }
 
 object Routes {
+
+    const val Subscription = "subscription"
     object Setup {
         @Serializable
         object Screen
@@ -107,6 +109,9 @@ object Routes {
         @Serializable
         @Deeplink("settings/home")
         object Home
+        @Serializable
+        @Deeplink("settings/subscription")
+        object Subscription
 
         @Serializable
         @Deeplink("settings/localization")
@@ -199,7 +204,11 @@ object Routes {
         @Serializable
         @Deeplink("settings/about/third-party-licenses")
         object ThirdPartyLicenses
+        @Serializable
+        @Deeplink("settings/sticker-manager")
+        object StickerManager
     }
+
 
     object Devtools {
         @Serializable
@@ -288,6 +297,11 @@ object Routes {
                 val payload = navBackStack.toRoute<Settings.SubtypeEdit>()
                 SubtypeEditorScreen(payload.id)
             }
+            composableWithDeepLink(Settings.Subscription::class) {
+                dev.patrickgold.florisboard.app.settings.VStuSubscriptionScreen(
+                    onBack = { navController.popBackStack() }
+                )
+            }
 
             composableWithDeepLink(Settings.Theme::class) { ThemeScreen() }
             composableWithDeepLink(Settings.ThemeManager::class) { navBackStack ->
@@ -313,6 +327,9 @@ object Routes {
             composableWithDeepLink(Settings.Clipboard::class) { ClipboardScreen() }
 
             composableWithDeepLink(Settings.Media::class) { MediaScreen() }
+            composableWithDeepLink(Settings.StickerManager::class) {
+                dev.patrickgold.florisboard.app.settings.media.StickerManagerScreen()
+            }
 
             composableWithDeepLink(Settings.Other::class) { OtherScreen() }
             composableWithDeepLink(Settings.PhysicalKeyboard::class) { PhysicalKeyboardScreen() }

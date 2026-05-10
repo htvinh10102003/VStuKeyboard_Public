@@ -27,9 +27,11 @@ import androidx.room.Database
 import androidx.room.Delete
 import androidx.room.Entity
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.RoomDatabase
+import androidx.room.Transaction
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
 import androidx.room.Update
@@ -51,6 +53,7 @@ private const val SORT_BY_WORD_ASC = "${UserDictionary.Words.WORD} ASC"
 private const val SORT_BY_WORD_DESC = "${UserDictionary.Words.WORD} DESC"
 private const val SORT_BY_FREQ_ASC = "${UserDictionary.Words.FREQUENCY} ASC"
 private const val SORT_BY_FREQ_DESC = "${UserDictionary.Words.FREQUENCY} DESC"
+
 
 private val PROJECTIONS: Array<String> = arrayOf(
     UserDictionary.Words._ID,
@@ -77,6 +80,14 @@ data class UserDictionaryEntry(
     val locale: String?,
     @ColumnInfo(name = UserDictionary.Words.SHORTCUT)
     val shortcut: String?,
+)
+
+// BẢNG MỚI ĐỂ LƯU CẶP TỪ (BIGRAM)
+@Entity(tableName = "bigrams", primaryKeys = ["word1", "word2"])
+data class BigramEntry(
+    @ColumnInfo(name = "word1") val word1: String,
+    @ColumnInfo(name = "word2") val word2: String,
+    @ColumnInfo(name = "freq") val freq: Int
 )
 
 @Dao
@@ -129,6 +140,46 @@ interface UserDictionaryDao {
 
     @Query("DELETE FROM $WORDS_TABLE")
     fun deleteAll()
+
+    // ==========================================
+    // CÁC HÀM XỬ LÝ HỌC MÁY (COMPETITIVE & BIGRAM)
+    // ==========================================
+    @Transaction
+    fun boostWord(word: String) {
+        val boost = 50 // Gắn cứng giá trị trong này để Room không lỗi
+        val entries = queryExact(word)
+        for (entry in entries) {
+            val newFreq = (entry.freq + boost).coerceAtMost(FREQUENCY_MAX)
+            update(entry.copy(freq = newFreq))
+        }
+    }
+
+    @Transaction
+    fun penalizeWords(words: List<String>) {
+        val penalty = 5 // Gắn cứng giá trị phạt
+        for (word in words) {
+            val entries = queryExact(word)
+            for (entry in entries) {
+                val newFreq = (entry.freq - penalty).coerceAtLeast(FREQUENCY_MIN)
+                update(entry.copy(freq = newFreq))
+            }
+        }
+    }
+
+    @Query("SELECT word2 FROM bigrams WHERE word1 = :word1 ORDER BY freq DESC LIMIT :limit")
+    fun getNextWords(word1: String, limit: Int): List<String>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun insertBigram(bigram: BigramEntry)
+
+    @Query("UPDATE bigrams SET freq = freq + 1 WHERE word1 = :word1 AND word2 = :word2")
+    fun incrementBigram(word1: String, word2: String)
+
+    @Transaction
+    fun learnBigram(w1: String, w2: String) {
+        insertBigram(BigramEntry(w1, w2, 1))
+        incrementBigram(w1, w2)
+    }
 }
 
 interface UserDictionaryDatabase {
@@ -218,7 +269,8 @@ interface UserDictionaryDatabase {
     }
 }
 
-@Database(entities = [UserDictionaryEntry::class], version = 1)
+// ĐĂNG KÝ BẢNG MỚI VÀ TĂNG VERSION LÊN 2
+@Database(entities = [UserDictionaryEntry::class, BigramEntry::class], version = 2)
 @TypeConverters(FlorisUserDictionaryDatabase.Converters::class)
 abstract class FlorisUserDictionaryDatabase : RoomDatabase(), UserDictionaryDatabase {
     companion object {
@@ -459,6 +511,11 @@ class SystemUserDictionaryDatabase(context: Context) : UserDictionaryDatabase {
         override fun deleteAll() {
             // Unsupported action
         }
+
+        // BỔ SUNG HÀM CHO TỪ ĐIỂN HỆ THỐNG ĐỂ TRÁNH LỖI
+        override fun getNextWords(word1: String, limit: Int): List<String> = emptyList()
+        override fun insertBigram(bigram: BigramEntry) {}
+        override fun incrementBigram(word1: String, word2: String) {}
     }
 
     override fun userDictionaryDao(): UserDictionaryDao {

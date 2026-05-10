@@ -57,18 +57,19 @@ data class Subtype(
     val layoutMap: SubtypeLayoutMap,
 ) {
     companion object {
-        /**
-         * Subtype to use when prefs do not contain any valid subtypes.
-         */
         val DEFAULT = Subtype(
-            id = -1,
+            id = 1,
+            // 1. Trả về tiếng Anh (Mỹ)
             primaryLocale = FlorisLocale.from("en", "US"),
             secondaryLocales = emptyList(),
             nlpProviders = SubtypeNlpProviderMap(),
+
+            // 2. Trả về bộ gõ ký tự nối mặc định của tiếng Anh (không phải telex nữa)
             composer = extCoreComposer("appender"),
+
             currencySet = extCoreCurrencySet("dollar"),
             punctuationRule = extCorePunctuationRule("default"),
-            popupMapping = extCorePopupMapping("en"),
+            popupMapping = extCorePopupMapping("default"),
             layoutMap = SubtypeLayoutMap(characters = extCoreLayout("qwerty")),
         )
     }

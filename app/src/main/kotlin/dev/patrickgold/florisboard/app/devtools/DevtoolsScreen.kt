@@ -146,121 +146,121 @@ fun DevtoolsScreen() = FlorisScreen {
             )
         }
 
-        PreferenceGroup(title = stringRes(R.string.devtools__group_ime_window_tools__title)) {
-            SwitchPreference(
-                prefs.devtools.showWindowResizeHandleBoundaries,
-                title = stringRes(R.string.devtools__show_window_resize_handle_boundaries__label),
-                summary = stringRes(R.string.devtools__show_window_resize_handle_boundaries__summary),
-                enabledIf = { prefs.devtools.enabled isEqualTo true },
-            )
-            Preference(
-                title = stringRes(R.string.devtools__reset_window_config__label),
-                summary = stringRes(R.string.devtools__reset_window_config__summary),
-                onClick = {
-                    scope.launch {
-                        prefs.keyboard.windowConfig.reset().fold(
-                            onSuccess = {
-                                context.showLongToast(R.string.devtools__reset_window_config__toast_success)
-                            },
-                            onFailure = { error ->
-                                context.showLongToast(
-                                    R.string.devtools__reset_window_config__toast_failure,
-                                    "message" to "${error.localizedMessage}",
-                                )
-                            },
-                        )
-                    }
-                },
-                enabledIf = { prefs.devtools.enabled isEqualTo true },
-            )
-        }
+//        PreferenceGroup(title = stringRes(R.string.devtools__group_ime_window_tools__title)) {
+//            SwitchPreference(
+//                prefs.devtools.showWindowResizeHandleBoundaries,
+//                title = stringRes(R.string.devtools__show_window_resize_handle_boundaries__label),
+//                summary = stringRes(R.string.devtools__show_window_resize_handle_boundaries__summary),
+//                enabledIf = { prefs.devtools.enabled isEqualTo true },
+//            )
+//            Preference(
+//                title = stringRes(R.string.devtools__reset_window_config__label),
+//                summary = stringRes(R.string.devtools__reset_window_config__summary),
+//                onClick = {
+//                    scope.launch {
+//                        prefs.keyboard.windowConfig.reset().fold(
+//                            onSuccess = {
+//                                context.showLongToast(R.string.devtools__reset_window_config__toast_success)
+//                            },
+//                            onFailure = { error ->
+//                                context.showLongToast(
+//                                    R.string.devtools__reset_window_config__toast_failure,
+//                                    "message" to "${error.localizedMessage}",
+//                                )
+//                            },
+//                        )
+//                    }
+//                },
+//                enabledIf = { prefs.devtools.enabled isEqualTo true },
+//            )
+//        }
 
-        PreferenceGroup(title = stringRes(R.string.devtools__group_android__title)) {
-            Preference(
-                title = stringRes(R.string.devtools__android_settings_global__title),
-                onClick = {
-                    navController.navigate(
-                        Routes.Devtools.AndroidSettings(AndroidSettings.Global.groupId)
-                    )
-                },
-                enabledIf = { prefs.devtools.enabled isEqualTo true },
-            )
-            Preference(
-                title = stringRes(R.string.devtools__android_settings_secure__title),
-                onClick = {
-                    navController.navigate(
-                        Routes.Devtools.AndroidSettings(AndroidSettings.Secure.groupId)
-                    )
-                },
-                enabledIf = { prefs.devtools.enabled isEqualTo true },
-            )
-            Preference(
-                title = stringRes(R.string.devtools__android_settings_system__title),
-                onClick = {
-                    navController.navigate(
-                        Routes.Devtools.AndroidSettings(AndroidSettings.System.groupId)
-                    )
-                },
-                enabledIf = { prefs.devtools.enabled isEqualTo true },
-            )
-            Preference(
-                title = stringRes(R.string.devtools__android_locales__title),
-                onClick = { navController.navigate(Routes.Devtools.AndroidLocales) },
-                enabledIf = { prefs.devtools.enabled isEqualTo true },
-            )
-        }
+//        PreferenceGroup(title = stringRes(R.string.devtools__group_android__title)) {
+//            Preference(
+//                title = stringRes(R.string.devtools__android_settings_global__title),
+//                onClick = {
+//                    navController.navigate(
+//                        Routes.Devtools.AndroidSettings(AndroidSettings.Global.groupId)
+//                    )
+//                },
+//                enabledIf = { prefs.devtools.enabled isEqualTo true },
+//            )
+//            Preference(
+//                title = stringRes(R.string.devtools__android_settings_secure__title),
+//                onClick = {
+//                    navController.navigate(
+//                        Routes.Devtools.AndroidSettings(AndroidSettings.Secure.groupId)
+//                    )
+//                },
+//                enabledIf = { prefs.devtools.enabled isEqualTo true },
+//            )
+//            Preference(
+//                title = stringRes(R.string.devtools__android_settings_system__title),
+//                onClick = {
+//                    navController.navigate(
+//                        Routes.Devtools.AndroidSettings(AndroidSettings.System.groupId)
+//                    )
+//                },
+//                enabledIf = { prefs.devtools.enabled isEqualTo true },
+//            )
+//            Preference(
+//                title = stringRes(R.string.devtools__android_locales__title),
+//                onClick = { navController.navigate(Routes.Devtools.AndroidLocales) },
+//                enabledIf = { prefs.devtools.enabled isEqualTo true },
+//            )
+//        }
 
-        PreferenceGroup(title = "prefs.internal.version*") {
-            val versionOnInstall by prefs.internal.versionOnInstall.collectAsState()
-            Preference(
-                title = "prefs.internal.versionOnInstall",
-                summary = versionOnInstall,
-            )
-            val versionLastUse by prefs.internal.versionLastUse.collectAsState()
-            Preference(
-                title = "prefs.internal.versionLastUse",
-                summary = versionLastUse,
-            )
-            val versionLastChangelog by prefs.internal.versionLastChangelog.collectAsState()
-            Preference(
-                title = "prefs.internal.versionLastChangelog",
-                summary = versionLastChangelog,
-            )
-        }
+//        PreferenceGroup(title = "prefs.internal.version*") {
+//            val versionOnInstall by prefs.internal.versionOnInstall.collectAsState()
+//            Preference(
+//                title = "prefs.internal.versionOnInstall",
+//                summary = versionOnInstall,
+//            )
+//            val versionLastUse by prefs.internal.versionLastUse.collectAsState()
+//            Preference(
+//                title = "prefs.internal.versionLastUse",
+//                summary = versionLastUse,
+//            )
+//            val versionLastChangelog by prefs.internal.versionLastChangelog.collectAsState()
+//            Preference(
+//                title = "prefs.internal.versionLastChangelog",
+//                summary = versionLastChangelog,
+//            )
+//        }
 
-        PreferenceGroup(title = "ExtensionManager index paths") {
-            Preference(
-                title = "keyboardExtensions",
-                summary = extensionManager.keyboardExtensions.internalModuleDir.absolutePath,
-                onClick = {
-                    scope.launch {
-                        context.showLongToast(extensionManager.keyboardExtensions.internalModuleDir.absolutePath)
-                    }
-                },
-            )
-            Preference(
-                title = "themes",
-                summary = extensionManager.themes.internalModuleDir.absolutePath,
-                onClick = {
-                    scope.launch {
-                        context.showLongToast(extensionManager.themes.internalModuleDir.absolutePath)
-                    }
-                },
-            )
-        }
+//        PreferenceGroup(title = "ExtensionManager index paths") {
+//            Preference(
+//                title = "keyboardExtensions",
+//                summary = extensionManager.keyboardExtensions.internalModuleDir.absolutePath,
+//                onClick = {
+//                    scope.launch {
+//                        context.showLongToast(extensionManager.keyboardExtensions.internalModuleDir.absolutePath)
+//                    }
+//                },
+//            )
+//            Preference(
+//                title = "themes",
+//                summary = extensionManager.themes.internalModuleDir.absolutePath,
+//                onClick = {
+//                    scope.launch {
+//                        context.showLongToast(extensionManager.themes.internalModuleDir.absolutePath)
+//                    }
+//                },
+//            )
+//        }
 
-        if (showDialog) {
-            FlorisConfirmDeleteDialog(
-                onConfirm = {
-                    DictionaryManager.default().let {
-                        it.loadUserDictionariesIfNecessary()
-                        it.florisUserDictionaryDao()?.deleteAll()
-                    }
-                    setShowDialog(false)
-                },
-                onDismiss = { setShowDialog(false) },
-                what = FlorisUserDictionaryDatabase.DB_FILE_NAME,
-            )
-        }
+//        if (showDialog) {
+//            FlorisConfirmDeleteDialog(
+//                onConfirm = {
+//                    DictionaryManager.default().let {
+//                        it.loadUserDictionariesIfNecessary()
+//                        it.florisUserDictionaryDao()?.deleteAll()
+//                    }
+//                    setShowDialog(false)
+//                },
+//                onDismiss = { setShowDialog(false) },
+//                what = FlorisUserDictionaryDatabase.DB_FILE_NAME,
+//            )
+//        }
     }
 }

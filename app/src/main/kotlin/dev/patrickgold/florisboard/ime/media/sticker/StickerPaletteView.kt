@@ -1,129 +1,126 @@
 package dev.patrickgold.florisboard.ime.media
 
+
 import android.graphics.BitmapFactory
 import android.inputmethodservice.InputMethodService
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.ScrollableTabRow
+import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import java.io.File
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun StickerPaletteView() {
+fun StickerPaletteView(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val stickerDir = File(context.filesDir, "stickers")
+    val baseDir = File(context.filesDir, "vstu_stickers")
 
-    var stickerFiles by remember {
-        mutableStateOf(stickerDir.listFiles()?.filter { it.extension == "png" }?.sortedByDescending { it.lastModified() } ?: emptyList())
+    // 🔥 BÍ QUYẾT: Hút màu chữ trực tiếp từ hệ thống Theme Snygg của FlorisBoard
+    // Phải lấy ở ngoài này trước khi bị TabRow của Google ghi đè màu!
+    val florisTextColor = LocalContentColor.current
+
+    // Nạp lại danh sách thư mục mỗi khi mở tab Sticker trên bàn phím
+    var categories by remember { mutableStateOf(emptyList<File>()) }
+    var selectedTabIndex by remember { mutableIntStateOf(0) }
+    var stickerFiles by remember { mutableStateOf(emptyList<File>()) }
+
+    // Quét thư mục vật lý
+    LaunchedEffect(Unit) {
+        if (!baseDir.exists()) baseDir.mkdirs()
+        categories = baseDir.listFiles()?.filter { it.isDirectory }?.sortedBy { it.name } ?: emptyList()
     }
 
-    var fileToDelete by remember { mutableStateOf<File?>(null) }
+    // Tự động load ảnh khi user chuyển Tab con
+    LaunchedEffect(selectedTabIndex, categories) {
+        if (categories.isNotEmpty() && selectedTabIndex < categories.size) {
+            val currentCategory = categories[selectedTabIndex]
+            stickerFiles = currentCategory.listFiles()?.filter { it.extension == "png" }?.toList() ?: emptyList()
+        } else {
+            stickerFiles = emptyList()
+        }
+    }
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        // LỚP DƯỚI: DANH SÁCH STICKER
+    Column(modifier = modifier.fillMaxSize()) {
+        // --- THANH SUB-TAB (HIỂN THỊ CÁC BỘ STICKER) ---
+        if (categories.isNotEmpty()) {
+            ScrollableTabRow(
+                selectedTabIndex = selectedTabIndex,
+                edgePadding = 8.dp,
+                containerColor = Color.Transparent,
+                contentColor = florisTextColor, // 🔥 Ép TabRow dùng màu của FlorisBoard
+                divider = {}
+            ) {
+                categories.forEachIndexed { index, categoryDir ->
+                    Tab(
+                        selected = selectedTabIndex == index,
+                        onClick = { selectedTabIndex = index },
+                        text = {
+                            Text(
+                                text = categoryDir.name,
+                                color = florisTextColor, // 🔥 Ép chữ dùng màu của FlorisBoard
+                                fontWeight = if (selectedTabIndex == index) FontWeight.Bold else FontWeight.Normal,
+                                fontSize = 13.sp
+                            )
+                        }
+                    )
+                }
+            }
+        }
+
+        // --- LƯỚI HIỂN THỊ STICKER ĐỂ BẤM GỬI ---
         if (stickerFiles.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Text(
-                    text = "Chưa có sticker nào.\nBấm Share 1 tấm ảnh tách nền vào\n'Tạo Sticker VStu' nhé!",
-                    textAlign = TextAlign.Center,
-                    color = Color.Gray
+                    text = "Chưa có sticker nào trong bộ này.\nVào ứng dụng để thêm nhé!",
+                    color = florisTextColor.copy(alpha = 0.6f), // 🔥 Lấy màu FlorisBoard và làm mờ 60%
+                    fontSize = 13.sp,
+                    textAlign = TextAlign.Center
                 )
             }
         } else {
             LazyVerticalGrid(
                 columns = GridCells.Fixed(4),
                 contentPadding = PaddingValues(8.dp),
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.weight(1f).fillMaxWidth()
             ) {
                 items(stickerFiles) { file ->
-                    val bitmap = remember(file) { BitmapFactory.decodeFile(file.absolutePath)?.asImageBitmap() }
-
+                    val bitmap = remember(file) { BitmapFactory.decodeFile(file.absolutePath) }
                     if (bitmap != null) {
-                        Image(
-                            bitmap = bitmap,
-                            contentDescription = "Sticker",
+                        Box(
                             modifier = Modifier
                                 .padding(4.dp)
-                                .size(72.dp)
+                                .aspectRatio(1f)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(Color.Transparent)
-                                .combinedClickable(
-                                    onClick = {
-                                        val imeService = context as? InputMethodService
-                                        if (imeService != null) {
-                                            StickerSender.sendSticker(context, imeService, file)
-                                        }
-                                    },
-                                    onLongClick = {
-                                        fileToDelete = file
+                                .clickable {
+                                    val imeService = context as? InputMethodService
+                                    if (imeService != null) {
+                                        StickerSender.sendSticker(context, imeService, file)
                                     }
-                                )
-                        )
-                    }
-                }
-            }
-        }
-
-        // LỚP TRÊN (OVERLAY): HỘP THOẠI XÁC NHẬN XÓA TỰ CHẾ
-        if (fileToDelete != null) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.7f))
-                    // Bắt sự kiện chạm để không cho bấm xuyên qua lớp nền đen
-                    .pointerInput(Unit) { detectTapGestures { } },
-                contentAlignment = Alignment.Center
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth(0.85f)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(MaterialTheme.colorScheme.surface)
-                        .padding(20.dp)
-                ) {
-                    Text("Xóa Sticker?", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text("Bạn có chắc chắn muốn xóa sticker này khỏi VStuKeyboard không?", color = MaterialTheme.colorScheme.onSurface)
-                    Spacer(modifier = Modifier.height(24.dp))
-                    Row(
-                        horizontalArrangement = Arrangement.End,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        TextButton(onClick = { fileToDelete = null }) {
-                            Text("Hủy")
-                        }
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Button(
-                            onClick = {
-                                fileToDelete?.delete()
-                                stickerFiles = stickerDir.listFiles()?.filter { it.extension == "png" }?.sortedByDescending { it.lastModified() } ?: emptyList()
-                                fileToDelete = null
-                            }
+                                },
+                            contentAlignment = Alignment.Center
                         ) {
-                            Text("Xóa")
+                            Image(
+                                bitmap = bitmap.asImageBitmap(),
+                                contentDescription = null,
+                                modifier = Modifier.fillMaxSize(0.9f)
+                            )
                         }
                     }
                 }

@@ -68,7 +68,15 @@ fun CandidatesRow(modifier: Modifier = Modifier) {
     val subtypeManager by context.subtypeManager()
 
     val displayMode by prefs.suggestion.displayMode.collectAsState()
-    val candidates by nlpManager.activeCandidatesFlow.collectAsState()
+
+    // Đọc trạng thái Bật/Tắt đề xuất từ vựng từ hệ thống
+    val suggestionEnabled by prefs.suggestion.enabled.collectAsState()
+
+    // Lấy luồng dữ liệu (Nhưng chưa xử lý vội)
+    val rawCandidates by nlpManager.activeCandidatesFlow.collectAsState()
+
+    // 🔥 MA THUẬT Ở ĐÂY: Nếu đã tắt tính năng đề xuất -> Trả về danh sách rỗng!
+    val candidates = if (suggestionEnabled) rawCandidates else emptyList()
 
     SnyggRow(
         elementName = FlorisImeUi.SmartbarCandidatesRow.elementName,
@@ -117,8 +125,11 @@ fun CandidatesRow(modifier: Modifier = Modifier) {
                     candidate = candidate,
                     displayMode = displayMode,
                     onClick = {
-                        // Can't use candidate directly
+                        val selectedWord = candidates[n].text.toString()
                         keyboardManager.commitCandidate(candidates[n])
+                        val losers = candidates.filterIndexed { index, _ -> index != n }
+                        nlpManager.updateCompetitiveFrequencies(winner = candidates[n], losers = losers)
+                        nlpManager.learnWordAndCombo(selectedWord)
                     },
                     onLongPress = {
                         // Can't use candidate directly
