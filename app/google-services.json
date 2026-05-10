@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "734407017896",
+    "project_id": "vstukeyboard",
+    "storage_bucket": "vstukeyboard.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:734407017896:android:f3795a5885956bc3d3c99d",
+        "android_client_info": {
+          "package_name": "com.hotavinh.vnkeyboard"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBKrF1Jp83GsdgDQsKFjD5JHEsOjOPUyPY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

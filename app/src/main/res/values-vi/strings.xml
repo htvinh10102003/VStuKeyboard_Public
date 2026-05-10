@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="floris_app_name">VStuKeyboard</string>
+    <string name="app_name">VStuKeyboard</string>
+
+    <string name="settings__title">Cài đặt</string>
+    <string name="settings__preview_keyboard">Gõ thử bàn phím</string>
+    <string name="settings__help">Trợ giúp</string>
+    <string name="settings__default">Mặc định</string>
+    <string name="settings__system_default">Mặc định hệ thống</string>
+
+    <string name="settings__home__title">Chào mừng đến với {app_name}</string>
+    <string name="settings__home__ime_not_enabled">VStuKeyboard chưa được kích hoạt trên hệ thống. Bấm vào đây để khắc phục.</string>
+    <string name="settings__home__ime_not_selected">VStuKeyboard chưa được chọn làm bàn phím mặc định. Bấm vào đây để chọn.</string>
+
+    <string name="settings__localization__title">Ngôn ngữ &amp; Bố cục (Layouts)</string>
+    <string name="settings__theme__title">Giao diện (Theme)</string>
+    <string name="settings__keyboard__title">Bàn phím</string>
+    <string name="settings__smartbar__title">Thanh công cụ (Smartbar)</string>
+    <string name="settings__typing__title">Gõ phím &amp; Chính tả</string>
+    <string name="settings__gestures__title">Cử chỉ &amp; Vuốt (Gliding)</string>
+    <string name="settings__clipboard__title">Bảng nhớ tạm (Clipboard)</string>
+    <string name="settings__media__title">Emoji &amp; Nhãn dán</string>
+    <string name="settings__other__title">Khác</string>
+    <string name="about__title">Giới thiệu</string>
+
+    <string name="crash_dialog__title">Báo cáo lỗi VStuKeyboard</string>
+    <string name="action__ok">Đồng ý</string>
+    <string name="action__cancel">Hủy</string>
+    <string name="action__save">Lưu</string>
+    <string name="action__delete">Xóa</string>
+</resources>
