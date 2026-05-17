@@ -122,11 +122,18 @@ fun TierCard(tier: UserTier, currentTier: UserTier) {
     val isDowngrade = tier.ordinal < currentTier.ordinal
     val isUpgrade = tier.ordinal > currentTier.ordinal
 
-    val price = when(tier) {
-        UserTier.PHEN -> stringRes(R.string.sub_price_free)
-        UserTier.THUONG -> stringRes(R.string.sub_price_standard)
-        UserTier.PLUS -> stringRes(R.string.sub_price_plus)
-        UserTier.PRO -> stringRes(R.string.sub_price_pro)
+    // ==============================================================
+    // 🔥 VSTU FIX: THAY ĐỔI HIỂN THỊ GIÁ DỰA TRÊN TRẠNG THÁI NÂNG CẤP
+    // ==============================================================
+    val isUpgradingPlusToPro = currentTier == UserTier.PLUS && tier == UserTier.PRO
+
+    val price = when {
+        isUpgradingPlusToPro -> stringRes(R.string.sub_price_upgrade_to_pro)
+        tier == UserTier.PHEN -> stringRes(R.string.sub_price_free)
+        tier == UserTier.THUONG -> stringRes(R.string.sub_price_standard)
+        tier == UserTier.PLUS -> stringRes(R.string.sub_price_plus)
+        tier == UserTier.PRO -> stringRes(R.string.sub_price_pro)
+        else -> ""
     }
 
     Card(
@@ -144,6 +151,16 @@ fun TierCard(tier: UserTier, currentTier: UserTier) {
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
             Text(getTierDisplayName(tier), fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
+
+            // Xử lý vẽ UI giá tiền (Có thể vẽ gạch ngang giá gốc nếu cần)
+            if (isUpgradingPlusToPro) {
+                Text(
+                    text = stringRes(R.string.sub_price_pro), // Gạch ngang giá 199k
+                    textDecoration = androidx.compose.ui.text.style.TextDecoration.LineThrough,
+                    color = Color.Gray,
+                    fontSize = 14.sp
+                )
+            }
             Text(price, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, fontSize = 18.sp)
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp), thickness = 0.5.dp)
@@ -160,10 +177,10 @@ fun TierCard(tier: UserTier, currentTier: UserTier) {
             Button(
                 onClick = {
                     if (isUpgrade && activity != null) {
-                        // 🔥 ĐIỀU HƯỚNG THANH TOÁN CHUẨN XÁC DỰA VÀO GÓI
-                        val productId = when(tier) {
-                            UserTier.PLUS -> VStuBillingManager.ID_PLUS_LIFETIME
-                            UserTier.PRO -> VStuBillingManager.ID_PRO_LIFETIME
+                        val productId = when {
+                            isUpgradingPlusToPro -> "upgrade_plus_to_pro"
+                            tier == UserTier.PLUS -> VStuBillingManager.ID_PLUS_LIFETIME
+                            tier == UserTier.PRO -> VStuBillingManager.ID_PRO_LIFETIME
                             else -> null
                         }
 

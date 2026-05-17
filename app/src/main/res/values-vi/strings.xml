@@ -24,6 +24,7 @@
     <string name="sub_price_standard">Miễn phí</string>
     <string name="sub_price_plus">99.000đ</string>
     <string name="sub_price_pro">199.000đ</string>
+    <string name="sub_price_upgrade_to_pro">100.000đ</string>
     <string name="sub_action_downgrade">Gói thấp hơn</string>
     <string name="sticker_limit__dialog_title">Kho Sticker Đã Đầy!</string>
     <string name="sticker_limit__dialog_desc">Bạn đã dùng hết lượt lưu trữ. Xem 1 quảng cáo để nhận thêm 1 slot, hoặc nâng cấp Pro để lưu trữ không giới hạn!</string>    <string name="sticker_limit__action_upgrade">Nâng cấp ngay</string>
@@ -657,7 +658,7 @@ Màu nhấn cho cài đặt
     <string name="setup__grant_notification_permission__title">Cho phép Thông báo Báo cáo Sự cố</string>
     <string name="setup__grant_notification_permission__description">Từ Android 13 trở lên, ứng dụng phải xin phép để gửi thông báo. Trong VStuKeyboard, điều này chỉ được sử dụng để mở màn hình báo cáo sự cố khi xảy ra lỗi. Quyền này có thể thay đổi bất cứ lúc nào trong cài đặt hệ thống.
 </string>
-    <string name="setup__grant_notification_permission__btn">Cấp quyền</string>
+    <string name="setup__grant_notification_permission__btn">Cấp quyền</string>bằng cách chọn nó trong
 
     <string name="setup__finish_up__title">Hoàn tất</string>
     <string name="setup__finish_up__description_p1">{app_name} hiện đã được kích hoạt trong hệ thống và sẵn sàng để bạn tùy chỉnh.</string>

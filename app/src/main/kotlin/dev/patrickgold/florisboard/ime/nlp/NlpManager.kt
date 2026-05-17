@@ -115,50 +115,64 @@ class NlpManager(private val context: Context) {
     fun suggest(subtype: Subtype, content: EditorContent) {
         val reqTime = SystemClock.uptimeMillis()
         scope.launch {
-            val emojiSuggestions = if (prefs.emoji.suggestionEnabled.get()) {
-                emojiSuggestionProvider.suggest(subtype, content, prefs.emoji.suggestionCandidateMaxCount.get(), !prefs.suggestion.blockPossiblyOffensive.get(), keyboardManager.activeState.isIncognitoMode)
-            } else emptyList()
+            try {
+                val emojiSuggestions = if (prefs.emoji.suggestionEnabled.get()) {
+                    emojiSuggestionProvider.suggest(subtype, content, prefs.emoji.suggestionCandidateMaxCount.get(), !prefs.suggestion.blockPossiblyOffensive.get(), keyboardManager.activeState.isIncognitoMode)
+                } else emptyList()
 
-            val nativeSuggestions = getSuggestionProvider(subtype).suggest(
-                subtype, content, 8, !prefs.suggestion.blockPossiblyOffensive.get(), keyboardManager.activeState.isIncognitoMode
-            )
+                // 🔥 VSTU FIX LỚP 1: Bọc try-catch riêng cho nativeSuggestions
+                // Để nếu cỗ máy gốc của Florisboard chết vì Icon Zalo, nó không kéo sập cả hàm!
+                val nativeSuggestions = try {
+                    getSuggestionProvider(subtype).suggest(
+                        subtype, content, 8, !prefs.suggestion.blockPossiblyOffensive.get(), keyboardManager.activeState.isIncognitoMode
+                    )
+                } catch (e: Exception) {
+                    emptyList()
+                }
 
-            val suggestions = when {
-                emojiSuggestions.isNotEmpty() && prefs.emoji.suggestionType.get().prefix.isNotEmpty() -> emptyList()
+                val suggestions = when {
+                    emojiSuggestions.isNotEmpty() && prefs.emoji.suggestionType.get().prefix.isNotEmpty() -> emptyList()
 
-                subtype.primaryLocale.language == "vi" -> {
-                    val textBefore = content.textBeforeSelection ?: ""
-                    val isTypingNewWord = textBefore.isNotEmpty() && !textBefore.last().isLetterOrDigit()
+                    subtype.primaryLocale.language == "vi" -> {
+                        // 🔥 VSTU FIX LỚP 2: Lột sạch Icon Zalo (tàng hình) thành Dấu Cách ngay lúc đọc Text
+                        val rawText = content.textBeforeSelection?.toString() ?: ""
+                        val safeTextBefore = rawText.replace('\uFFFC', ' ')
 
-                    if (isTypingNewWord) {
-                        val words = textBefore.split(Regex("[^\\p{L}\\p{Nd}]+")).filter { it.isNotBlank() }
-                        if (words.isNotEmpty()) {
-                            val lastWord = words.last()
-                            val nextWordResults = florisDictDao.getNextWords(lastWord, 5).map { word ->
-                                WordSuggestionCandidate(
-                                    text = word,
-                                    secondaryText = "",
-                                    confidence = 1.0,
-                                    isEligibleForAutoCommit = false,
-                                    sourceProvider = null
-                                )
-                            }
-                            (nextWordResults + nativeSuggestions).distinctBy { it.text.toString() }.take(8)
-                        } else nativeSuggestions
-                    } else {
-                        nativeSuggestions
+                        val isTypingNewWord = safeTextBefore.isNotEmpty() && !safeTextBefore.last().isLetterOrDigit()
+
+                        if (isTypingNewWord) {
+                            val words = safeTextBefore.split(Regex("[^\\p{L}\\p{Nd}]+")).filter { it.isNotBlank() }
+                            if (words.isNotEmpty()) {
+                                val lastWord = words.last()
+                                val nextWordResults = florisDictDao.getNextWords(lastWord, 5).map { word ->
+                                    WordSuggestionCandidate(
+                                        text = word,
+                                        secondaryText = "",
+                                        confidence = 1.0,
+                                        isEligibleForAutoCommit = false,
+                                        sourceProvider = null
+                                    )
+                                }
+                                (nextWordResults + nativeSuggestions).distinctBy { it.text.toString() }.take(8)
+                            } else nativeSuggestions
+                        } else {
+                            nativeSuggestions
+                        }
+                    }
+                    else -> nativeSuggestions
+                }
+
+                internalSuggestionsGuard.withLock {
+                    if (internalSuggestions.first < reqTime) {
+                        internalSuggestions = reqTime to buildList {
+                            addAll(emojiSuggestions)
+                            addAll(suggestions)
+                        }
                     }
                 }
-                else -> nativeSuggestions
-            }
-
-            internalSuggestionsGuard.withLock {
-                if (internalSuggestions.first < reqTime) {
-                    internalSuggestions = reqTime to buildList {
-                        addAll(emojiSuggestions)
-                        addAll(suggestions)
-                    }
-                }
+            } catch (e: Exception) {
+                // 🔥 VSTU FIX LỚP 3: Phên dậu cuối cùng, bất kể lỗi gì thì Coroutine này vẫn SỐNG!
+                android.util.Log.e("VSTU_BUG", "Cỗ máy NLP được cứu khỏi Crash: ${e.message}")
             }
         }
     }

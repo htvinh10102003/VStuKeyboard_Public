@@ -28,6 +28,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState // 🔥 VSTU FIX
+import androidx.compose.foundation.verticalScroll // 🔥 VSTU FIX
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -67,7 +69,7 @@ import org.florisboard.lib.compose.stringRes
 fun SetupScreen() = FlorisScreen {
     title = stringRes(R.string.setup__title)
     navigationIconVisible = false
-    scrollable = false
+    scrollable = false // Giữ nguyên false để giữ thanh Appbar, ta sẽ scroll nội dung bên trong
 
     val navController = LocalNavController.current
     val context = LocalContext.current
@@ -122,6 +124,9 @@ private fun FlorisScreenScope.content(
         FlorisStepState.new(init = initStep)
     }
 
+    // 🔥 VSTU FIX: Tạo bộ nhớ đệm cho thanh cuộn
+    val scrollState = rememberScrollState()
+
     content {
         LaunchedEffect(isFlorisBoardEnabled, isFlorisBoardSelected, hasNotificationPermission) {
             stepState.setCurrentAuto(
@@ -155,10 +160,12 @@ private fun FlorisScreenScope.content(
                 }
             }
         }
+
         FlorisStepLayout(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 16.dp),
+                .verticalScroll(scrollState) // 🔥 VSTU FIX: Kích hoạt cuộn khi nội dung tràn viền
+                .padding(start = 16.dp, end = 16.dp, bottom = 32.dp), // Thêm padding đáy cho dễ nhìn
             stepState = stepState,
             header = {
                 StepText(stringRes(R.string.setup__intro_message))

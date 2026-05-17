@@ -70,6 +70,13 @@ private val DoubleSpacePeriodMatcher = """([^.!?‽\s]\s)""".toRegex()
 
 class KeyboardManager(context: Context) : InputKeyEventReceiver {
     private val prefs by FlorisPreferenceStore
+
+    // ================================================================
+    // 🔥 VSTU FIX: TRÍ NHỚ VÀ BỘ ĐẾM
+    // ================================================================
+    private var vstuBlindWord = ""
+    private var vstuLastTypingTime = 0L
+
     private val appContext by context.appContext()
     private val clipboardManager by context.clipboardManager()
     private val editorInstance by context.editorInstance()
@@ -150,6 +157,14 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
             }
             editorInstance.activeContentFlow.collectIn(scope) { content ->
                 resetSuggestions(content)
+                // ================================================================
+                // 🔥 CẢM BIẾN ZALO/MESSENGER (DO ÔNG PHÁT HIỆN RA)
+                // Bất cứ khi nào Khung chat bị xoá trắng (Do bấm Gửi hoặc xoá hết chữ)
+                // Toạ độ nhảy về 0 -> Bàn phím tự động rửa sạch trí nhớ!
+                // ================================================================
+                if (content.selection.end == 0) {
+                    vstuBlindWord = ""
+                }
             }
             prefs.devtools.enabled.asFlow().collectLatestIn(scope) {
                 reevaluateDebugFlags()
@@ -623,6 +638,36 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
 
     override fun onInputKeyUp(data: KeyData) = activeState.batchEdit {
         val windowController = FlorisImeService.windowControllerOrNull() ?: return@batchEdit
+        val ic = FlorisImeService.currentInputConnection()
+        val currentTime = System.currentTimeMillis()
+
+        // ================================================================
+        // 🔥 LƯỚI LỌC 1: RESET THEO THỜI GIAN (Bảo hiểm khi chạm màn hình)
+        // Nghỉ gõ 2 giây là tự động làm sạch não
+        // ================================================================
+        if (currentTime - vstuLastTypingTime > 2000) {
+            if (vstuBlindWord.isNotEmpty()) {
+                ic?.finishComposingText()
+                vstuBlindWord = ""
+            }
+        }
+        vstuLastTypingTime = currentTime
+
+        // ================================================================
+        // 🔥 LƯỚI LỌC 2: PHÍM NGẮT TỪ CHÍNH THỨC
+        // ================================================================
+        when (data.code) {
+            KeyCode.SPACE, KeyCode.ENTER, KeyCode.TAB, KeyCode.DELETE_WORD,
+            KeyCode.ARROW_DOWN, KeyCode.ARROW_LEFT, KeyCode.ARROW_RIGHT, KeyCode.ARROW_UP,
+            KeyCode.MOVE_START_OF_PAGE, KeyCode.MOVE_END_OF_PAGE,
+            KeyCode.MOVE_START_OF_LINE, KeyCode.MOVE_END_OF_LINE -> {
+                if (vstuBlindWord.isNotEmpty()) {
+                    ic?.finishComposingText()
+                    vstuBlindWord = ""
+                }
+            }
+        }
+
         when (data.code) {
             KeyCode.ARROW_DOWN,
             KeyCode.ARROW_LEFT,
@@ -658,7 +703,23 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
             KeyCode.COMPACT_LAYOUT_TO_LEFT -> windowController.actions.compactLayoutToLeft()
             KeyCode.COMPACT_LAYOUT_TO_RIGHT -> windowController.actions.compactLayoutToRight()
             KeyCode.TOGGLE_RESIZE_MODE -> windowController.editor.toggleEnabled()
-            KeyCode.DELETE -> handleBackwardDelete(OperationUnit.CHARACTERS)
+
+            // ================================================================
+            // 🔥 BACKSPACE MƯỢT MÀ TỪ BẢN GỐC CỦA ÔNG
+            // ================================================================
+            KeyCode.DELETE -> {
+                if (vstuBlindWord.isNotEmpty()) {
+                    vstuBlindWord = vstuBlindWord.dropLast(1)
+                    if (vstuBlindWord.isNotEmpty()) {
+                        ic?.setComposingText(vstuBlindWord, 1)
+                    } else {
+                        ic?.commitText("", 1) // Trí nhớ trống -> Xoá vùng composing
+                    }
+                } else {
+                    handleBackwardDelete(OperationUnit.CHARACTERS)
+                }
+            }
+
             KeyCode.DELETE_WORD -> handleBackwardDelete(OperationUnit.WORDS)
             KeyCode.ENTER -> handleEnter()
             KeyCode.FORWARD_DELETE -> handleForwardDelete(OperationUnit.CHARACTERS)
@@ -730,15 +791,50 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
                         }
                     }
                     else -> when (data.type) {
-                        KeyType.CHARACTER, KeyType.NUMERIC ->{
+                        KeyType.CHARACTER, KeyType.NUMERIC -> {
                             val text = data.asString(isForDisplay = false)
-                            if (!UCharacter.isUAlphabetic(UCharacter.codePointAt(text, 0))) {
-                                nlpManager.getAutoCommitCandidate()?.let { commitCandidate(it) }
+
+                            try {
+                                val isVietnamese = subtypeManager.activeSubtype.primaryLocale.language == "vi"
+
+                                // ================================================================
+                                // 🔥 TRÁI TIM CỦA CỖ MÁY: setComposingText ĐỘC QUYỀN
+                                // Bản này đã được cách ly hoàn toàn khỏi mọi biến số hệ thống!
+                                // ================================================================
+                                if (isVietnamese && text.length == 1 && text[0].isLetter() && activeState.imeUiMode == ImeUiMode.TEXT) {
+
+                                    val processed = dev.patrickgold.florisboard.ime.text.composing.VietnameseTelexEngine.process(vstuBlindWord, text[0])
+
+                                    if (processed != null && processed != vstuBlindWord + text) {
+                                        vstuBlindWord = processed // Ráp dấu thành công
+                                    } else {
+                                        vstuBlindWord += text // In chữ thô
+                                    }
+
+                                    ic?.setComposingText(vstuBlindWord, 1)
+                                    if (activeState.inputShiftState != InputShiftState.CAPS_LOCK && !inputEventDispatcher.isPressed(KeyCode.SHIFT)) {
+                                        activeState.inputShiftState = InputShiftState.UNSHIFTED
+                                    }
+                                    return@batchEdit
+                                }
+
+                                // NẾU GÕ SỐ / TIẾNG ANH / CHÈN KÝ TỰ LẠ
+                                if (vstuBlindWord.isNotEmpty()) {
+                                    ic?.finishComposingText()
+                                    vstuBlindWord = ""
+                                }
+
+                                if (!UCharacter.isUAlphabetic(UCharacter.codePointAt(text, 0))) {
+                                    nlpManager.getAutoCommitCandidate()?.let { commitCandidate(it) }
+                                }
+                                editorInstance.commitChar(text)
+
+                            } catch (e: Exception) {
+                                android.util.Log.e("VSTU_BUG", "Lỗi Telex: ${e.message}")
                             }
-                            editorInstance.commitChar(text)
                         }
                         else -> {
-                            flogError(LogTopic.KEY_EVENTS) { "Received unknown key: $data" }
+                            flogError(dev.patrickgold.florisboard.lib.devtools.LogTopic.KEY_EVENTS) { "Received unknown key: $data" }
                         }
                     }
                 }
@@ -861,14 +957,28 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
                 }
                 localSubtypePresets.addAll(keyboardExtension.subtypePresets)
             }
-            localSubtypePresets.sortBy { it.locale.displayName() }
+
+            // ================================================================
+            // 🔥 VSTU FIX: BỘ LỌC NGÔN NGỮ (CHỈ HIỂN THỊ VI & EN)
+            // ================================================================
+            val supportedLanguages = listOf("vi", "en")
+            val filteredPresets = localSubtypePresets.filter { preset ->
+                supportedLanguages.any { lang -> preset.locale.languageTag().startsWith(lang, ignoreCase = true) }
+            }.toMutableList()
+
+            filteredPresets.sortBy { it.locale.displayName() }
+
             for (languageCode in listOf("en-CA", "en-AU", "en-UK", "en-US")) {
-                val index: Int = localSubtypePresets.indexOfFirst { it.locale.languageTag() == languageCode }
+                val index: Int = filteredPresets.indexOfFirst { it.locale.languageTag() == languageCode }
                 if (index > 0) {
-                    localSubtypePresets.add(0, localSubtypePresets.removeAt(index))
+                    filteredPresets.add(0, filteredPresets.removeAt(index))
                 }
             }
-            subtypePresets.value = localSubtypePresets
+
+            // Gán danh sách đã lọc vào UI
+            subtypePresets.value = filteredPresets
+            // ================================================================
+
             composers.value = localComposers
             currencySets.value = localCurrencySets
             layouts.value = localLayouts

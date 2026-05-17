@@ -35,18 +35,44 @@ class WithRules(
 
     @Transient val ruleOrder = rules.keys.toList().sortedBy { it.length }.reversed()
 
+    // =================================================================
+    // 🔥 VSTU FIX: BỘ NHỚ ẢO (SHADOW BUFFER) - TRỊ TẬN GỐC ZALO/MESS
+    // =================================================================
+    companion object {
+        var vstuShadowWord = ""
+        var lastTypingTime = 0L
+    }
+
     override fun getActions(precedingText: String, toInsert: String): Pair<Int, String> {
+        val currentTime = System.currentTimeMillis()
+        // Nếu ông ngừng gõ quá 2 giây (có thể đã chuyển ô chat hoặc đổi chỗ con trỏ), reset bộ nhớ ảo
+        if (currentTime - lastTypingTime > 2000) {
+            vstuShadowWord = ""
+        }
+        lastTypingTime = currentTime
+
+        // Dọn dẹp rác (Icon) do app gửi về
+        var safePreceding = precedingText.replace('\uFFFC', ' ').replace('\u200B', ' ')
+
+        // 🚨 QUAN TRỌNG NHẤT: Nếu App nói dối là rỗng, nhưng mình BIẾT mình vừa gõ chữ -> Dùng chữ trong trí nhớ!
+        if (safePreceding.trim().isEmpty() && vstuShadowWord.isNotEmpty()) {
+            safePreceding = vstuShadowWord
+        }
+
+        // --- XỬ LÝ TELEX ---
         if (id == "telex" && toInsert.length == 1) {
-            val lastWord = precedingText.takeLastWhile { it.isLetter() }
+            val lastWord = safePreceding.takeLastWhile { it.isLetter() }
             if (lastWord.isNotEmpty()) {
                 val processedWord = VietnameseTelexEngine.process(lastWord, toInsert[0])
                 if (processedWord != null && processedWord != lastWord + toInsert) {
+                    vstuShadowWord = processedWord // Cập nhật trí nhớ
                     return lastWord.length to processedWord
                 }
             }
         }
 
-        val str = precedingText + toInsert
+        // --- XỬ LÝ CÁC LUẬT KHÁC (MACRO, VNI...) ---
+        val str = safePreceding + toInsert
         for (key in ruleOrder) {
             if (str.lowercase().endsWith(key)) {
                 val value = rules.getValue(key)
@@ -62,17 +88,26 @@ class WithRules(
                     else -> value
                 }
 
+                // Cập nhật trí nhớ sau khi biến đổi
+                vstuShadowWord = safePreceding.dropLast(key.length - 1) + result
                 return (key.length - 1) to result
             }
         }
+
+        // --- GHI NHỚ NẾU GÕ CHỮ MỚI ---
+        if (toInsert.length == 1 && toInsert[0].isLetter()) {
+            val lastWord = safePreceding.takeLastWhile { it.isLetter() }
+            vstuShadowWord = lastWord + toInsert
+        } else {
+            // Gõ dấu cách, số, hoặc ký tự đặc biệt thì xóa trí nhớ (ngắt từ)
+            vstuShadowWord = ""
+        }
+
         return 0 to toInsert
     }
 }
 
-/**
- * Lõi xử lý Tiếng Việt Telex (Smart Telex V4 - Stateless Robust Engine)
- * Xử lý hoàn hảo: Gõ tiếng Anh (const, test), Undo chuẩn xác, Không lưu state rác.
- */
+
 object VietnameseTelexEngine {
     private const val VOWELS = "aăâeêioôơuưy"
     private val TONE_MAP = listOf(
@@ -104,50 +139,26 @@ object VietnameseTelexEngine {
         return baseWord to currentTone
     }
 
-    // 🛡️ BỘ LỌC SMART TELEX: Kiểm tra hình thái từ Tiếng Việt siêu chuẩn xác
-    private fun isPlausibleVietnameseWord(word: String): Boolean {
-        val lower = extractBaseAndTone(word).first
-        if (lower.isEmpty()) return true
-
-        var pattern = ""
-        for (char in lower) {
-            if (char in VOWELS) {
-                if (pattern.isEmpty() || pattern.last() != 'V') pattern += 'V'
-            } else {
-                if (pattern.isEmpty() || pattern.last() != 'C') pattern += 'C'
-            }
-        }
-
-        // 1. Tiếng Việt chỉ có duy nhất 1 cụm nguyên âm liền nhau
-        if (pattern.contains("VCV")) return false
-
-        // 2. Kiểm tra phụ âm cuối (Chỉ chấp nhận 8 tổ hợp hợp lệ)
-        if (pattern.endsWith("C") && pattern.contains("V")) {
-            val finalConsonants = lower.takeLastWhile { it !in VOWELS }
-            val validFinals = listOf("c", "ch", "m", "n", "ng", "nh", "p", "t")
-            if (finalConsonants !in validFinals) return false
-        }
-
-        // 3. Kiểm tra phụ âm đầu
-        if (pattern.startsWith("C")) {
-            val initials = lower.takeWhile { it !in VOWELS }
-            val validInitials = listOf("b", "c", "ch", "d", "đ", "g", "gh", "gi", "h", "k", "kh", "l", "m", "n", "ng", "ngh", "nh", "p", "ph", "q", "qu", "r", "s", "t", "th", "tr", "v", "x")
-            if (initials !in validInitials) {
-                if (pattern == "C") return true // Cho phép gõ tắt
-                return false
-            }
-        }
-
-        return true
-    }
-
     fun process(word: String, key: Char): String? {
         if (!key.isLetter()) return null
 
         val lowerKey = key.lowercaseChar()
+
+        // 🔥 VSTU FIX: Tách rõ Dấu thanh và Phím ghép chữ
+        val isToneKey = lowerKey in listOf('s', 'f', 'r', 'x', 'j', 'z')
         val isModifier = lowerKey in listOf('s', 'f', 'r', 'x', 'j', 'z', 'a', 'e', 'o', 'w', 'd')
+
         val combinedWord = word + key
-        val isAllUpper = if (word.isEmpty()) key.isUpperCase() else if (isModifier) word.all { it.isUpperCase() } else combinedWord.all { it.isUpperCase() }
+
+        // 🔥 VSTU FIX: Chỉ kế thừa in hoa nếu gõ DẤU THANH
+        val isAllUpper = if (word.isEmpty()) {
+            key.isUpperCase()
+        } else if (isToneKey) {
+            word.all { it.isUpperCase() }
+        } else {
+            combinedWord.all { it.isUpperCase() }
+        }
+
         val isFirstUpper = if (word.isEmpty()) key.isUpperCase() else word.first().isUpperCase()
 
         val (baseWord, currentTone) = extractBaseAndTone(word)
@@ -284,27 +295,13 @@ object VietnameseTelexEngine {
             return result.toString()
         }
 
-        // --- QUYẾT ĐỊNH KẾT QUẢ ĐẦU RA (HOÀN TOÀN KHÔNG TRẠNG THÁI) ---
+        // --- QUYẾT ĐỊNH KẾT QUẢ ĐẦU RA ---
         if (isUndo) {
-            // Khi Undo (Gõ s s): Lột dấu từ gốc + Phím vừa gõ (VD: "té" + 's' -> "tes")
             val revertedWord = applyToneAndFormat(newBaseWord, newTone)
             return formatCase(revertedWord + lowerKey, isAllUpper, isFirstUpper)
         } else {
             val finalWord = applyToneAndFormat(newBaseWord, newTone)
-            val finalStr = formatCase(finalWord, isAllUpper, isFirstUpper)
-
-            // Auto-Revert: Nhận diện từ Tiếng Anh (const, test...) -> Phục hồi phím nguyên bản
-            if (!isPlausibleVietnameseWord(finalStr)) {
-                // Nếu bị lỗi do dấu thanh (VD: cón + t -> cónt), ta tự suy luận lại phím dấu
-                if (currentTone != 0) {
-                    val toneKey = when (currentTone) { 1->'s'; 2->'f'; 3->'r'; 4->'x'; 5->'j'; else->"" }
-                    return formatCase(baseWord + toneKey + lowerKey, isAllUpper, isFirstUpper)
-                }
-                // Nếu không có dấu thanh, cứ ráp thô 2 chữ lại với nhau
-                return formatCase(word + lowerKey, isAllUpper, isFirstUpper)
-            }
-
-            return finalStr
+            return formatCase(finalWord, isAllUpper, isFirstUpper)
         }
     }
 
@@ -316,4 +313,3 @@ object VietnameseTelexEngine {
         }
     }
 }
-

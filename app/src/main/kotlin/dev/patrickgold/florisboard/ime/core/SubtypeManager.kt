@@ -5,6 +5,7 @@ import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard.CurrencySet
 import dev.patrickgold.florisboard.keyboardManager
 import dev.patrickgold.florisboard.lib.FlorisLocale
+import dev.patrickgold.florisboard.lib.ext.ExtensionComponentName
 import dev.patrickgold.florisboard.lib.devtools.flogDebug
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -44,56 +45,91 @@ class SubtypeManager(context: Context) {
     init {
         prefs.localization.subtypes.asFlow().collectLatestIn(scope) { listRaw ->
             flogDebug { listRaw }
-            val list = if (listRaw.isNotBlank()) {
-                val decodedList = SubtypeJsonConfig.decodeFromString<List<Subtype>>(listRaw)
-                if (decodedList.isEmpty()) {
-                    val defaultList = listOf(Subtype.DEFAULT)
-                    persistNewSubtypeList(defaultList)
-                    defaultList
+
+            var list: List<Subtype>
+            try {
+                list = if (listRaw.isNotBlank()) {
+                    val decodedList = SubtypeJsonConfig.decodeFromString<List<Subtype>>(listRaw)
+                    if (decodedList.isEmpty()) {
+                        getVStuDefaultSubtypes()
+                    } else {
+                        decodedList
+                    }
                 } else {
-                    decodedList
+                    getVStuDefaultSubtypes()
                 }
-            } else {
-                val defaultList = listOf(Subtype.DEFAULT)
+                persistNewSubtypeList(list)
+            } catch (e: Exception) {
+                android.util.Log.e("VSTU_BUG", "🔥 LỖI PHÂN TÍCH SUBTYPE: ${e.message}, TỰ ĐỘNG KHÔI PHỤC HƯỚNG ĐỐI TƯỢNG!", e)
+                val defaultList = getVStuDefaultSubtypes()
+                list = defaultList
                 persistNewSubtypeList(defaultList)
-                defaultList
             }
+
             subtypes = list
             evaluateActiveSubtype(list)
         }
     }
 
-    private fun persistNewSubtypeList(list: List<Subtype>) = scope.launch {
-        val listRaw = SubtypeJsonConfig.encodeToString(list)
-        prefs.localization.subtypes.set(listRaw)
+    // =================================================================
+    // 🔥 VSTU FIX: KHỞI TẠO SONG SONG EN & VI BẰNG ĐỐI TƯỢNG KHÔNG DÙNG JSON STRING
+    // Tránh hoàn toàn mọi lỗi MissingFieldException hoặc Null Layout Map!
+    // =================================================================
+    private fun getVStuDefaultSubtypes(): List<Subtype> {
+        return listOf(
+//            // 1. Bàn phím Tiếng Anh Mặc Định
+//            Subtype(
+//                id = 1,
+//                primaryLocale = FlorisLocale.from("en", "US"),
+//                secondaryLocales = emptyList(),
+//                nlpProviders = SubtypeNlpProviderMap(),
+//                composer = ExtensionComponentName.from("org.florisboard.extensions.default:appender"),
+//                currencySet = ExtensionComponentName.from("org.florisboard.extensions.default:dollar"),
+//                punctuationRule = ExtensionComponentName.from("org.florisboard.extensions.default:default"),
+//                popupMapping = ExtensionComponentName.from("org.florisboard.extensions.default:default"),
+//                layoutMap = SubtypeLayoutMap() // Tự động nạp cấu hình QWERTY gốc, không bị Null
+//            ),
+            // 2. Bàn phím Tiếng Việt Telex Mặc Định
+            Subtype(
+                id = 2,
+                primaryLocale = FlorisLocale.from("vi", "VN"),
+                secondaryLocales = emptyList(),
+                nlpProviders = SubtypeNlpProviderMap(),
+                composer = ExtensionComponentName.from("org.florisboard.extensions.default:telex"),
+                currencySet = ExtensionComponentName.from("org.florisboard.extensions.default:vietnamese"),
+                punctuationRule = ExtensionComponentName.from("org.florisboard.extensions.default:default"),
+                popupMapping = ExtensionComponentName.from("org.florisboard.extensions.default:vietnamese"),
+                layoutMap = SubtypeLayoutMap() // Tự động nạp cấu hình QWERTY gốc, không bị Null
+            )
+        )
     }
 
-    /**
-     * 🔥 VSTU FIX: KHÓA CHẶT SUBTYPE.
-     * Ngăn chặn Android tự động "smart switch" sang tiếng Anh khi chuyển đổi qua lại giữa các app/ô text.
-     */
+    private fun persistNewSubtypeList(list: List<Subtype>) = scope.launch {
+        try {
+            val listRaw = SubtypeJsonConfig.encodeToString(list)
+            prefs.localization.subtypes.set(listRaw)
+        } catch (e: Exception) {
+            android.util.Log.e("VSTU_BUG", "Lỗi encode Subtype: ${e.message}")
+        }
+    }
+
     private fun evaluateActiveSubtype(list: List<Subtype>) = scope.launch {
         val activeSubtypeId = prefs.localization.activeSubtypeId.get()
 
-        // 1. Tìm xem cái ID đang lưu có trong list không
         var subtype = list.find { it.id == activeSubtypeId }
 
-        // 2. Nếu không tìm thấy (lỗi, hoặc bị mất), ƯU TIÊN TÌM TIẾNG VIỆT (vi-VN) trong list
         if (subtype == null) {
             subtype = list.find { it.primaryLocale.languageTag() == "vi-VN" || it.primaryLocale.language == "vi" }
         }
 
-        // 3. Nếu list vẫn không có tiếng Việt, thì lấy cái đầu tiên, bí quá thì lấy DEFAULT.
         if (subtype == null) {
             subtype = list.firstOrNull() ?: Subtype.DEFAULT
         }
 
-        // Cập nhật lại ID chuẩn xác
         if (subtype.id != activeSubtypeId) {
             prefs.localization.activeSubtypeId.set(subtype.id)
         }
 
-        // Chốt hạ Active Subtype, không cho phép đổi linh tinh
         activeSubtype = subtype
     }
 
@@ -155,7 +191,7 @@ class SubtypeManager(context: Context) {
 
     fun switchToPrevSubtype() = scope.launch {
         val subtypeList = subtypes
-        if (subtypeList.size <= 1) return@launch // Khóa không cho đổi nếu chỉ có 1 ngôn ngữ
+        if (subtypeList.size <= 1) return@launch
 
         val cachedActiveSubtype = activeSubtype
         var triggerNextSubtype = false
@@ -177,7 +213,7 @@ class SubtypeManager(context: Context) {
 
     fun switchToNextSubtype() = scope.launch {
         val subtypeList = subtypes
-        if (subtypeList.size <= 1) return@launch // Khóa không cho đổi nếu chỉ có 1 ngôn ngữ
+        if (subtypeList.size <= 1) return@launch
 
         val cachedActiveSubtype = activeSubtype
         var triggerNextSubtype = false

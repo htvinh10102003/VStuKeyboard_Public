@@ -16,6 +16,7 @@
 
 package dev.patrickgold.florisboard
 
+import android.text.InputType
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -392,7 +393,9 @@ class FlorisImeService : LifecycleInputMethodService() {
     }
 
     override fun onStartInput(info: EditorInfo?, restarting: Boolean) {
-        flogInfo { "restarting=$restarting info=${info?.debugSummarize()}" }
+        if (info != null) {
+            info.inputType = info.inputType and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS.inv()
+        }
         super.onStartInput(info, restarting)
         if (info == null) return
         val editorInfo = FlorisEditorInfo.wrap(info)
@@ -400,16 +403,36 @@ class FlorisImeService : LifecycleInputMethodService() {
     }
 
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
-        flogInfo { "restarting=$restarting info=${info?.debugSummarize()}" }
+        if (info != null) {
+            // Xóa mọi cờ cấm đoán của Zalo/Mess
+            info.inputType = info.inputType and android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS.inv()
+        }
         super.onStartInputView(info, restarting)
         if (info == null) return
         val editorInfo = FlorisEditorInfo.wrap(info)
+
         activeState.batchEdit {
             if (activeState.imeUiMode != ImeUiMode.CLIPBOARD || prefs.clipboard.historyHideOnNextTextField.get()) {
                 activeState.imeUiMode = ImeUiMode.TEXT
             }
             activeState.isSelectionMode = editorInfo.initialSelection.isSelectionMode
+
+            // Hàm này của FlorisBoard sẽ tự động tính toán và có thể TẮT công tắc
             editorInstance.handleStartInputView(editorInfo, isRestart = restarting)
+            currentInputConnection?.finishComposingText()
+            nlpManager.clearSuggestions()
+
+            // BẤT CHẤP Zalo đòi gì, tao ÉP BẬT chế độ gộp chữ (Composing)
+            activeState.isComposingEnabled = true
+
+            // Khóa chặt ngôn ngữ luôn là Tiếng Việt (tránh bị nhảy sang English)
+            if (subtypeManager.activeSubtype.primaryLocale.language != "vi") {
+                val viSubtype = subtypeManager.subtypes.find { it.primaryLocale.language == "vi" }
+                if (viSubtype != null) {
+                    subtypeManager.switchToSubtypeById(viSubtype.id)
+                }
+            }
+            // ======================================================
         }
     }
 
@@ -421,26 +444,50 @@ class FlorisImeService : LifecycleInputMethodService() {
     }
 
 
+    var vstuFakeComposingText = ""
+
     override fun onUpdateSelection(
-        oldSelStart: Int,
-        oldSelEnd: Int,
-        newSelStart: Int,
-        newSelEnd: Int,
-        candidatesStart: Int,
-        candidatesEnd: Int,
+        oldSelStart: Int, oldSelEnd: Int,
+        newSelStart: Int, newSelEnd: Int,
+        candidatesStart: Int, candidatesEnd: Int
     ) {
-        flogInfo { "old={start=$oldSelStart,end=$oldSelEnd} new={start=$newSelStart,end=$newSelEnd} composing={start=$candidatesStart,end=$candidatesEnd}" }
-        if (!prefs.suggestion.enabled.get()) {
-            return
-        }
-        super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
-        activeState.batchEdit {
-            activeState.isSelectionMode = (newSelEnd - newSelStart) != 0
-            editorInstance.handleSelectionUpdate(
-                oldSelection = EditorRange.normalized(oldSelStart, oldSelEnd),
-                newSelection = EditorRange.normalized(newSelStart, newSelEnd),
-                composing = EditorRange.normalized(candidatesStart, candidatesEnd),
-            )
+        android.util.Log.e("VSTU_BUG", "--- ZALO BÁO CÁO: Selection=$newSelStart->$newSelEnd | Composing=$candidatesStart->$candidatesEnd ---")
+        val tb = editorInstance.activeContent.textBeforeSelection
+        android.util.Log.e("VSTU_BUG", "--- TEXT TRƯỚC CON TRỎ ĐANG LÀ: [$tb] (Độ dài: ${tb?.length}) ---")
+        if (!prefs.suggestion.enabled.get()) return
+
+        try {
+            // Nếu Zalo ép mất gạch chân, dọn dẹp bộ nhớ đệm ngay
+            if (candidatesStart == -1 && candidatesEnd == -1) {
+                nlpManager.clearSuggestions()
+            }
+
+            super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
+            android.util.Log.e("VSTU_BUG", "--- ON_UPDATE_SELECTION: $oldSelStart->$oldSelEnd | $newSelStart->$newSelEnd | Composing: $candidatesStart->$candidatesEnd ---")
+
+            try {
+                activeState.batchEdit {
+                    activeState.isSelectionMode = (newSelEnd - newSelStart) != 0
+
+                    android.util.Log.e("VSTU_BUG", ">>> 4. FLORIS_IME: Bắt đầu gọi handleSelectionUpdate")
+                    editorInstance.handleSelectionUpdate(
+                        oldSelection = EditorRange.normalized(oldSelStart, oldSelEnd),
+                        newSelection = EditorRange.normalized(newSelStart, newSelEnd),
+                        composing = EditorRange.normalized(candidatesStart, candidatesEnd),
+                    )
+                    android.util.Log.e("VSTU_BUG", ">>> 5. FLORIS_IME: Gọi handleSelectionUpdate an toàn!")
+                }
+            } catch (e: Exception) {
+                android.util.Log.e("VSTU_BUG", "❌ LỖI CRASH TẠI ON_UPDATE_SELECTION: ${e.message}")
+                android.util.Log.e("VSTU_BUG", android.util.Log.getStackTraceString(e))
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            // 🔥 VSTU FIX: NẾU CỖ MÁY BỊ CRASH DO SPAN CỦA ZALO -> REBOOT NGAY LẬP TỨC!
+            // Thao tác này tương đương với việc ông Ẩn và Hiện lại bàn phím.
+            editorInstance.activeInfo?.let { info ->
+                editorInstance.handleStartInputView(info, isRestart = true)
+            }
         }
     }
 
@@ -583,4 +630,5 @@ class FlorisImeService : LifecycleInputMethodService() {
     override fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean {
         return keyboardManager.onHardwareKeyUp(keyCode, event) || super.onKeyUp(keyCode, event)
     }
+
 }

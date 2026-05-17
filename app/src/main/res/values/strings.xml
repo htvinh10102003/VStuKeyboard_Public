@@ -28,6 +28,7 @@
     <string name="sub_price_standard">Free</string>
     <string name="sub_price_plus">$3.99</string>
     <string name="sub_price_pro">$7.49</string>
+    <string name="sub_price_upgrade_to_pro">$3.99</string>
     <string name="sub_action_downgrade">Lower Plan</string>
 
     <string name="feature_limit">Store up to %1$s Stickers</string>
